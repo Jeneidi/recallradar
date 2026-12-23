@@ -1,50 +1,51 @@
 <!doctype html>
-<html lang="en" data-palette="rose">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RecallRadar | Early warning for medical-device recalls</title>
   <meta name="description" content="RecallRadar reads public FDA problem reports about medical devices and ranks each type of device by its chance of a serious recall in the next 12 months, with a reason for every flag.">
-  <meta name="theme-color" content="#1e1214">
-  <meta name="color-scheme" content="dark">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231e1214'/%3E%3Cg transform='translate(4 4) scale(.667)' fill='none' stroke='%23ff9db0' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 2v2'/%3E%3Cpath d='M5 2v2'/%3E%3Cpath d='M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1'/%3E%3Cpath d='M8 15a6 6 0 0 0 12 0v-3'/%3E%3Ccircle cx='20' cy='10' r='2'/%3E%3C/g%3E%3C/svg%3E">
+  <meta name="theme-color" content="#FF9EC4">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%23FF9EC4'/%3E%3Cg transform='translate(4 4) scale(.667)' fill='none' stroke='%23111' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 2v2'/%3E%3Cpath d='M5 2v2'/%3E%3Cpath d='M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1'/%3E%3Cpath d='M8 15a6 6 0 0 0 12 0v-3'/%3E%3Ccircle cx='20' cy='10' r='2'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="kit.css">
   <style>
-    .hero-sub { max-width: 50rem; }
-    .prose strong { color: var(--color-ivory); font-weight: 600; }
-    .data-note { margin-top: 1rem; color: var(--color-haze); font-size: .9rem; }
-    .metric-table { width: 100%; margin-top: 2rem; border-collapse: collapse; text-align: left; }
-    .metric-table th, .metric-table td { padding: .85rem .75rem; border-bottom: 1px solid var(--color-rule); }
-    .metric-table th { color: var(--color-haze); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; }
-    .metric-table td:last-child, .metric-table th:last-child { text-align: right; }
-    .metric-table .winner { color: var(--color-tungsten); font-weight: 700; }
-    .method-box { min-height: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; }
-    .method-box .mono { color: var(--color-tungsten); }
-    .demo-card { display: grid; gap: 1.25rem; }
-    .select-control { width: 100%; min-height: 3rem; padding: .75rem 1rem; border: 1px solid var(--color-rule); border-radius: var(--r); background: var(--panel); }
-    .select-control:focus { outline: none; border-color: var(--color-tungsten); box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-tungsten) 20%, transparent); }
-    .flag-list { display: grid; gap: .65rem; }
-    .flag-row { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) 5.25rem; gap: .8rem; align-items: center; padding: .8rem; border: 1px solid var(--color-rule); border-radius: var(--r); background: var(--panel); }
-    .flag-code { color: var(--color-tungsten); font-family: var(--font-mono); font-weight: 600; }
-    .flag-copy { min-width: 0; }
-    .flag-title { display: flex; flex-wrap: wrap; gap: .55rem; align-items: baseline; }
-    .flag-label { color: var(--color-haze); font-size: .78rem; }
-    .flag-reason { margin-top: .15rem; color: var(--soft); font-size: .83rem; }
-    .flag-score { text-align: right; color: var(--color-ivory); font-family: var(--font-mono); font-size: .88rem; }
-    .flag-score span { display: block; margin-top: .2rem; color: var(--color-haze); font-family: var(--font-sans); font-size: .72rem; }
-    .chart { display: grid; gap: .7rem; margin-top: 2rem; }
-    .chart-row { display: grid; grid-template-columns: 5.5rem 1fr; gap: .75rem; align-items: center; }
-    .chart-label { color: var(--color-haze); font-family: var(--font-mono); font-size: .78rem; }
-    .chart-bars { display: grid; gap: .3rem; }
-    .bar { height: .55rem; border-radius: 999px; background: var(--color-rule); overflow: hidden; }
-    .bar i { display: block; height: 100%; border-radius: inherit; background: var(--color-tungsten); }
-    .bar.volume i { background: var(--color-haze); }
-    .chart-legend { display: flex; gap: 1rem; margin-top: .85rem; color: var(--color-haze); font-size: .8rem; }
-    .legend-dot { display: inline-block; width: .55rem; height: .55rem; margin-right: .35rem; border-radius: 50%; background: var(--color-tungsten); }
-    .legend-dot.volume { background: var(--color-haze); }
+    /* Hospital pink, an infusion pump with a recall tag. */
+    :root { --field: #FF9EC4; }
+    .reads .prose { margin-top: 1.5rem; }
+    .reads .prose + .prose { margin-top: 0.75rem; font-weight: 700; }
+    .chain li { text-wrap: balance; }
+    /* The flag is the tag from the drawing: cut corners and a hole. */
+    .tag { position: relative; padding: 0.42em 0.6em 0.36em 1.55em; font-size: 1.5rem; clip-path: polygon(0 28%, 0.55em 0, 100% 0, 100% 100%, 0.55em 100%, 0 72%); }
+    .tag::before { content: ""; position: absolute; left: 0.55em; top: 50%; width: 0.5em; height: 0.5em; margin-top: -0.25em; background: var(--page); clip-path: circle(50%); }
+    .flag-list > :last-child { border-bottom: var(--rule); }
+    .flag-row { display: grid; grid-template-columns: 5rem minmax(0, 1fr) auto; gap: 0.5rem 1.25rem; align-items: start; padding-block: 1.1rem; border-top: var(--rule); }
+    .flag-code, .flag-score b { font-size: 2.5rem; font-stretch: 68%; font-weight: 800; line-height: 0.9; letter-spacing: -0.02em; }
+    .flag-title { display: flex; flex-wrap: wrap; gap: 0.4rem 0.8rem; align-items: center; }
+    .flag-label { font-weight: 700; }
+    .flag-reason { margin-top: 0.5rem; }
+    .data-note { color: var(--grey); font-size: 0.9375rem; }
+    .flag-score { text-align: right; font-size: 0.9375rem; }
+    .flag-score b { display: block; }
+    .metric-table { margin-top: 3rem; }
+    .metric-table .winner { font-weight: 800; }
+    #flag-list { margin-top: 1.5rem; }
+    .chart { display: grid; gap: 0.7rem; margin-top: 2.5rem; padding-top: 1rem; border-top: 5px solid var(--ink); }
+    .chart-row { display: grid; grid-template-columns: 5.5rem 1fr; gap: 0.75rem; align-items: center; }
+    .chart-label { font-weight: 700; font-stretch: 80%; font-variant-numeric: tabular-nums; }
+    .chart-bars { display: grid; gap: 3px; border-left: 2px solid var(--ink); }
+    .bar i { display: block; height: 12px; background: var(--ink); }
+    .bar.volume i { height: 8px; background: #A3A29B; }
+    .chart-legend { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin-top: 1rem; font-weight: 700; }
+    .legend-dot { display: inline-block; width: 1.75rem; height: 12px; margin-right: 0.5rem; background: var(--ink); }
+    .legend-dot.volume { height: 8px; background: #A3A29B; margin-bottom: 2px; }
+    @media (min-width: 900px) { .demo { grid-template-rows: auto 1fr; } .demo > :first-child { grid-row: 1 / span 2; } }
+    @media (max-width: 899px) { .demo > :nth-child(2) { order: -1; } .split.flip.demo > :last-child { order: 0; } }
     @media (max-width: 639px) {
-      .flag-row { grid-template-columns: 3.1rem minmax(0, 1fr); }
-      .flag-score { grid-column: 2; text-align: left; }
+      .flag-row { grid-template-columns: minmax(0, 1fr) auto; }
+      .flag-copy { grid-column: 1 / -1; grid-row: 2; }
+      .metric-table { font-size: 0.9375rem; }
     }
   </style>
 </head>
@@ -89,47 +90,101 @@
 
   <main id="main" tabindex="-1">
     <section class="hero wrap" id="top" aria-labelledby="title">
-      <div class="hero-bg" aria-hidden="true">
-        <video class="hero-bg-left" src="media/hero-left.mp4" poster="media/hero-left.jpg" muted loop playsinline preload="auto"></video>
-        <video class="hero-bg-right" src="media/hero-right.mp4" poster="media/hero-right.jpg" muted loop playsinline preload="auto"></video>
-      </div>
-      <p class="eyebrow">Healthcare, medical-device safety</p>
-      <h1 id="title" class="display"><span class="line"><span>Spot the medical devices</span></span><span class="line"><span>most likely to be recalled.</span></span></h1>
+      <div class="hero-text">
+      <h1 id="title" class="display">Spot medical devices likely to be recalled.</h1>
       <p class="lead hero-sub">RecallRadar ranks types of medical devices by their chance of a serious FDA recall in the next 12 months. On 2023 to 2024 data it never saw, it scored 0.959 out of 1.0 at ranking, versus 0.928 for ranking by past recalls alone.</p>
       <div class="hero-actions"><a class="btn btn-primary" href="#try">Try the demo</a><a class="btn btn-ghost" href="#how">See how it works</a></div>
+      </div>
+<svg class="hero-scene scene" viewBox="0 0 800 640" aria-hidden="true">
+<polygon class="solid" points="257,532 191,504 186,515 247,556"/>
+<rect class="solid" x="184" y="505" width="10" height="16"/><circle class="solid" cx="189" cy="527" r="14"/><circle cx="189" cy="527" r="5" fill="var(--field)" stroke="none"/>
+<polygon class="solid" points="253,557 418,533 418,521 251,531"/>
+<rect class="solid" x="413" y="523" width="10" height="16"/><circle class="solid" cx="418" cy="545" r="14"/><circle cx="418" cy="545" r="5" fill="var(--field)" stroke="none"/>
+<polygon class="solid" points="251,531 46,550 48,562 253,557"/>
+<rect class="solid" x="42" y="552" width="10" height="16"/><circle class="solid" cx="47" cy="574" r="17"/><circle cx="47" cy="574" r="5" fill="var(--field)" stroke="none"/>
+<polygon class="solid" points="250,557 446,577 448,565 254,531"/>
+<rect class="solid" x="442" y="567" width="10" height="16"/><circle class="solid" cx="447" cy="589" r="17"/><circle cx="447" cy="589" r="5" fill="var(--field)" stroke="none"/>
+<polygon class="solid" points="242,535 184,599 193,607 262,553"/>
+<rect class="solid" x="184" y="599" width="10" height="16"/><circle class="solid" cx="189" cy="621" r="17"/><circle cx="189" cy="621" r="5" fill="var(--field)" stroke="none"/>
+<rect class="solid" x="228" y="514" width="48" height="40"/>
+<rect class="solid" x="245" y="14" width="14" height="528"/>
+<path class="thick" style="stroke-width:9" d="M134 44V26H370V44"/>
+<circle class="solid" cx="252" cy="14" r="12"/>
+<path class="thick" d="M134 72V44"/>
+<path class="paper" style="stroke-width:7" d="M88.0 66H180.0L190.0 80V202L150 236H118L78.0 202V80Z"/>
+<path class="solid" d="M78.0 128H190.0V202L150 236H118L78.0 202Z"/>
+<path class="mid" d="M156.0 100H180.0" stroke="var(--ink)"/>
+<path class="mid" d="M156.0 122H180.0" stroke="var(--ink)"/>
+<path class="mid" d="M156.0 144H180.0" stroke="var(--field)"/>
+<path class="mid" d="M156.0 166H180.0" stroke="var(--field)"/>
+<circle cx="134" cy="78" r="4" fill="var(--field)" stroke="var(--ink)" stroke-width="3"/>
+<path class="thick" d="M370 72V44"/>
+<path class="paper" style="stroke-width:7" d="M324.0 66H416.0L426.0 80V202L386 236H354L314.0 202V80Z"/>
+<path class="solid" d="M314.0 186H426.0V202L386 236H354L314.0 202Z"/>
+<path class="mid" d="M392.0 100H416.0" stroke="var(--ink)"/>
+<path class="mid" d="M392.0 122H416.0" stroke="var(--ink)"/>
+<path class="mid" d="M392.0 144H416.0" stroke="var(--ink)"/>
+<path class="mid" d="M392.0 166H416.0" stroke="var(--ink)"/>
+<circle cx="370" cy="78" r="4" fill="var(--field)" stroke="var(--ink)" stroke-width="3"/>
+<path class="thick" d="M134 236V300"/><path class="thick" d="M370 236V300"/>
+<rect class="paper" x="124" y="240" width="20" height="34"/><rect class="solid" x="124" y="258" width="20" height="16"/>
+<rect class="paper" x="360" y="240" width="20" height="34"/><rect class="solid" x="360" y="258" width="20" height="16"/>
+<path class="thick" d="M372 470V505C372 570 480 590 560 570S690 545 810 600"/>
+<polygon class="face" style="stroke-width:7;stroke-linejoin:round" points="82,296 136,262 466,262 412,296"/>
+<polygon class="solid" points="412,296 466,262 466,452 412,486"/>
+<rect class="paper" style="stroke-width:7" x="82" y="296" width="330" height="190"/>
+<rect class="solid" x="102" y="316" width="196" height="104"/>
+<path d="M112 372H160L172 356L182 372H194L206 330L222 406L234 372H288" stroke="var(--field)" stroke-width="6"/>
+<rect class="solid" x="316" y="316" width="20" height="26"/>
+<rect class="solid" x="316" y="352" width="20" height="26"/>
+<rect class="solid" x="316" y="388" width="20" height="26"/>
+<rect class="solid" x="344" y="316" width="20" height="26"/>
+<rect class="solid" x="344" y="352" width="20" height="26"/>
+<rect class="solid" x="344" y="388" width="20" height="26"/>
+<rect class="solid" x="372" y="316" width="20" height="26"/>
+<rect class="solid" x="372" y="352" width="20" height="26"/>
+<rect class="face" x="372" y="388" width="20" height="26"/>
+<circle class="paper" style="stroke-width:7" cx="134" cy="453" r="19"/><path class="thick" d="M134 453L145 440"/>
+<rect class="solid" x="174" y="442" width="124" height="22"/><path class="mid" d="M316 444H392M316 460H372"/>
+<path class="mid" d="M364 250"/>
+<path class="mid" d="M443 300C468 262 494 276 502 309M443 300C460 330 480 334 496 323"/><circle class="solid" cx="443" cy="300" r="8" style="fill:var(--field)"/>
+<g transform="translate(499 316) rotate(22) scale(.98)">
+<path class="solid" style="stroke:var(--field);stroke-width:9;paint-order:stroke" d="M0 -34L44 -74H300V74H44L0 34Z"/>
+<circle cx="30" cy="0" r="13" fill="var(--field)" stroke="none"/>
+<path d="M0 -8L30 0L0 8" stroke="var(--field)" stroke-width="4"/>
+<text class="rev" x="172" y="43" font-size="118" textLength="226" lengthAdjust="spacingAndGlyphs" style="fill:var(--field)">RECALL</text></g>
+</svg>
+
     </section>
 
     <section class="section wrap" id="overview" aria-labelledby="overview-title">
       <div class="split">
         <div>
-          <p class="eyebrow">The problem</p>
           <h2 id="overview-title" class="h2">More reports can mean more users, not more danger.</h2>
           <p class="prose">When a medical device has a serious problem, the FDA can order a recall. In 2021, for example, Philips recalled millions of sleep apnea breathing machines because a foam part inside could break down. Hospitals and device makers want that kind of warning as early as possible.</p>
           <p class="prose">Patients, doctors and device makers file public problem reports with the FDA. But a popular device gets more reports simply because more people use it. So RecallRadar asks a simple question: do the patterns in those reports point to the next serious recall better than just counting them?</p>
         </div>
-        <div class="media" style="aspect-ratio:4/5;padding:1.5rem">
-<div class="method-box">
-<p class="mono">What the model reads</p>
-<div>
-<p class="h3">One device type. One quarter. One score you can check.</p>
-<p class="data-note">How many problem reports came in, the share that involved an injury or a death, how fast reports are growing, how many companies make that type of device, and its past recalls.</p></div>
-<p class="mono">No sign-up. Nothing hidden.</p></div></div>
+        <div class="reads">
+          <ol class="chain" aria-label="What the model reads">
+            <li>One device type</li>
+            <li>One quarter</li>
+            <li>One score you can check</li>
+          </ol>
+          <p class="prose">What the model reads. How many problem reports came in, the share that involved an injury or a death, how fast reports are growing, how many companies make that type of device, and its past recalls.</p>
+          <p class="prose">No sign-up. Nothing hidden.</p>
+        </div>
       </div>
       <div class="split flip">
-        <div class="media" style="aspect-ratio:3/2;padding:1.5rem">
-<div class="method-box">
-<p class="mono">Example flags, 2022 Q1</p>
+        <div><p class="label">Example flags, 2022 Q1</p>
 <div class="flag-list">
 <div class="flag-row"><span class="flag-code">FPA</span>
-<div class="flag-copy">
-<div class="flag-title"><b>Flagged</b><span class="flag-label">had a recall within 12 months</span></div>
-<p class="flag-reason">time since the last recall pushed the score upward</p></div><span class="flag-score">0.999<span>risk score</span></span></div>
+<div class="flag-copy"><div class="flag-title"><b class="stamp tag">Flagged</b><span class="flag-label">had a recall within 12 months</span></div>
+<p class="flag-reason">time since the last recall pushed the score upward</p></div><span class="flag-score"><b>0.999</b>risk score</span></div>
 <div class="flag-row"><span class="flag-code">LXH</span>
-<div class="flag-copy">
-<div class="flag-title"><b>Flagged</b><span class="flag-label">had a recall within 12 months</span></div>
-<p class="flag-reason">time since the last recall pushed the score upward</p></div><span class="flag-score">0.999<span>risk score</span></span></div></div></div></div>
+<div class="flag-copy"><div class="flag-title"><b class="stamp tag">Flagged</b><span class="flag-label">had a recall within 12 months</span></div>
+<p class="flag-reason">time since the last recall pushed the score upward</p></div><span class="flag-score"><b>0.999</b>risk score</span></div>
+</div></div>
         <div>
-<p class="eyebrow">What you get</p>
 <h3 class="h2">A ranked list with a reason for every flag.</h3>
 <p class="prose">The FDA names each type of device with a three-letter code, such as FPA. Each quarter, the model gives every device type a risk score from 0 to 1 (higher means more likely to be recalled) and ranks them. Next to each flag, it names the signal that pushed the score up, such as a recent recall.</p>
 <p class="prose">The results are saved in this page, so you can try it in 30 seconds with no account. No chatbot decides what gets flagged. Flags come only from the trained model and fixed, tested code.</p></div>
@@ -138,7 +193,6 @@
 
     <section class="section band center" id="results" aria-labelledby="results-title">
       <div class="wrap">
-        <p class="eyebrow">Tested on 2023 to 2024, data it never saw</p>
 <h2 id="results-title" class="h2">It ranks better than counting reports or past recalls.</h2>
 <p class="lead">The test covered 400 device types and quarters, and 187 of them (47%) really did have a serious recall within 12 months. The ranking score runs from 0 to 1, where 1.0 is a perfect ranking, so higher is better.</p>
 <p class="prose">Counting reports scored 0.491, barely better than random guessing on this test. Because about half the cases had a recall, the model and the past-recalls method both got all 50 of their top 50 picks right. The ranking score is what separates them.</p>
@@ -159,7 +213,6 @@
     <section class="section wrap" id="how" aria-labelledby="how-title">
       <div class="split">
 <div>
-<p class="eyebrow">How it works</p>
 <h2 id="how-title" class="h2">Five steps, each one checked.</h2>
 <p class="prose">The model stays small enough to explain. The testing is strict enough to catch the model accidentally peeking at the answer. Those checks run as code every time, not just as a promise on this page.</p></div>
 <ol class="steps">
@@ -181,22 +234,22 @@
     </section>
 
     <section class="section wrap" id="try" aria-labelledby="try-title">
-      <div class="split flip">
-<div class="card demo-card">
-<div><label class="label" for="quarter-select">Pick a quarter</label><select id="quarter-select" class="select-control" aria-describedby="demo-status"></select>
+      <div class="split flip demo">
+<div>
+<div><label class="label" for="quarter-select">Pick a quarter</label><select id="quarter-select" class="control" aria-describedby="demo-status"></select>
 <p id="demo-status" class="hint">Loading saved results...</p></div>
 <div id="flag-list" class="flag-list" aria-live="polite"></div></div>
 <div>
-<p class="eyebrow">Try it, no sign-up</p>
 <h2 id="try-title" class="h2">Pick a quarter, see the flags.</h2>
 <p class="prose">Choose a quarter to see the 10 device types the model ranked riskiest, each with its score and the reason behind it. The note "had a recall within 12 months" shows what really happened next. The model never saw it.</p>
+</div>
+<div>
 <p class="prose">The bars show, for each quarter, the share of the top 10 picks that really had a recall. RecallRadar is compared with ranking by number of reports.</p>
-<div id="backtest-chart" class="chart" aria-label="Share of top 10 picks that had a recall, by quarter"></div>
+<div id="backtest-chart" class="chart" role="group" aria-label="Share of top 10 picks that had a recall, by quarter"></div>
 <div class="chart-legend"><span><i class="legend-dot"></i>RecallRadar</span><span><i class="legend-dot volume"></i>Number of reports</span></div></div></div>
     </section>
 
     <section class="section wrap" id="technical" aria-labelledby="technical-title">
-      <p class="eyebrow">For engineers</p>
 <h2 id="technical-title" class="h2">Technical details</h2>
       <div class="cards">
         <div class="card">

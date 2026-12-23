@@ -15,10 +15,10 @@
       const label = item.label ? "had a recall within 12 months" : "no recall within 12 months";
       row.innerHTML = `
 <span class="flag-code">${item.code}</span>
-<div class="flag-copy"><div class="flag-title"><b>Flagged</b><span class="flag-label">${label}</span></div>
+<div class="flag-copy"><div class="flag-title"><b class="stamp tag">Flagged</b><span class="flag-label">${label}</span></div>
 <p class="flag-reason">${item.reason}</p>
 <p class="data-note">${item.report_count.toLocaleString()} problem reports, ${pct(item.death_share)} involved a death</p></div>
-<span class="flag-score">${formatScore(item.score)}<span>risk score</span></span>`;
+<span class="flag-score"><b>${formatScore(item.score)}</b>risk score</span>`;
       list.append(row);
     }
     status.textContent = `The 10 device types ranked riskiest in ${quarter}. Whether a recall followed is shown for checking only. The model never saw it.`;
