@@ -14,7 +14,6 @@ import lightgbm as lgb
 import numpy as np
 import pandas as pd
 import requests
-import shap
 from sklearn.metrics import average_precision_score
 
 from recallradar import FEATURE_COLUMNS, assert_no_future_leakage, precision_at_k, prior_recall_features
@@ -27,7 +26,7 @@ SITE = ROOT / "site"
 EVENT_URL = "https://api.fda.gov/device/event.json"
 RECALL_URL = "https://api.fda.gov/device/recall.json"
 HEADERS = {"User-Agent": "RecallRadar/1.0 (portfolio research project)"}
-YEARS = range(2015, 2025)
+TRAIN_CUTOFF = pd.Timestamp("2022-12-31")
 TOP_CODES_PER_QUARTER = 50
 
 
@@ -43,10 +42,10 @@ def fetch_json(url: str, params: dict[str, Any], refresh: bool = False) -> dict[
         return json.loads(path.read_text())
     for attempt in range(3):
         response = requests.get(url, params=params, headers=HEADERS, timeout=60)
-        if response.status_code == 404:
-            return {"results": []}
         if response.status_code == 200:
             payload = response.json()
+            if not payload.get("results"):
+                raise ValueError("empty openFDA response")
             path.write_text(json.dumps(payload))
             return payload
         if response.status_code in {429, 500, 502, 503, 504} and attempt < 2:
@@ -81,7 +80,10 @@ def distribution(period: dict[str, str], event_type: str | None, refresh: bool) 
         {"search": search, "count": "device.device_report_product_code.exact", "limit": 100},
         refresh,
     )
-    return {str(item["term"]): int(item["count"]) for item in payload.get("results", []) if item.get("term")}
+    counts = {str(item["term"]): int(item["count"]) for item in payload["results"] if item["term"]}
+    if not counts or (not event_type and len(counts) < TOP_CODES_PER_QUARTER):
+        raise ValueError(f"incomplete event counts for {search}")
+    return counts
 
 
 def manufacturer_count(args: tuple[dict[str, str], str, bool]) -> tuple[str, str, int]:
@@ -95,12 +97,15 @@ def manufacturer_count(args: tuple[dict[str, str], str, bool]) -> tuple[str, str
         {"search": search, "count": "device.manufacturer_d_name.exact", "limit": 100},
         refresh,
     )
-    count = len([item for item in payload.get("results", []) if item.get("term")])
+    count = sum(bool(item["term"]) for item in payload["results"])
+    if not count:
+        raise ValueError(f"missing manufacturer counts for {search}")
     return period["quarter"], code, count
 
 
 def fetch_recall_records(refresh: bool) -> list[dict[str, Any]]:
     records: list[dict[str, Any]] = []
+    seen = set()
     for year in range(2015, 2026):
         params_base = {
             "search": (
@@ -110,11 +115,20 @@ def fetch_recall_records(refresh: bool) -> list[dict[str, Any]]:
             "limit": 100,
         }
         first = fetch_json(RECALL_URL, {**params_base, "skip": 0}, refresh)
-        total = int(first.get("meta", {}).get("results", {}).get("total", 0))
+        total = int(first["meta"]["results"]["total"])
+        if total <= 0:
+            raise ValueError(f"missing recall data for {year}")
         for skip in range(0, total, 100):
             payload = first if skip == 0 else fetch_json(RECALL_URL, {**params_base, "skip": skip}, refresh)
-            records.extend(payload.get("results", []))
-        print(f"Fetched Class I and II recalls for {year} ({total} records)", flush=True)
+            page = payload["results"]
+            if len(page) != min(100, total - skip) or int(payload["meta"]["results"]["total"]) != total:
+                raise ValueError(f"incomplete recall page for {year} at {skip}")
+            for record in page:
+                if record["cfres_id"] in seen:
+                    raise ValueError("duplicate recall record")
+                seen.add(record["cfres_id"])
+            records.extend(page)
+        print(f"Fetched recalls for device classes I and II for {year} ({total} records)", flush=True)
     return records
 
 
@@ -136,6 +150,7 @@ def build_features(refresh: bool = False) -> pd.DataFrame:
         top_codes = sorted(all_counts, key=all_counts.get, reverse=True)[:TOP_CODES_PER_QUARTER]
         for code in top_codes:
             total = all_counts[code]
+            previous = previous_counts.get(code)
             raw_rows.append(
                 {
                     "quarter": period["quarter"],
@@ -143,15 +158,15 @@ def build_features(refresh: bool = False) -> pd.DataFrame:
                     "quarter_end": period["end"],
                     "code": code,
                     "report_count": total,
-                    "injury_count": injury_counts.get(code, 0),
-                    "death_count": death_counts.get(code, 0),
-                    "injury_share": injury_counts.get(code, 0) / total,
-                    "death_share": death_counts.get(code, 0) / total,
-                    "report_growth": (total - previous_counts.get(code, 0)) / max(previous_counts.get(code, 0), 1),
+                    "injury_count": injury_counts.get(code, np.nan),
+                    "death_count": death_counts.get(code, np.nan),
+                    "injury_share": injury_counts.get(code, np.nan) / total,
+                    "death_share": death_counts.get(code, np.nan) / total,
+                    "report_growth": (total - previous) / previous if previous else np.nan,
                 }
             )
             candidates.append((period, code))
-            previous_counts[code] = total
+        previous_counts = all_counts
 
     manufacturers: dict[tuple[str, str], int] = {}
     with ThreadPoolExecutor(max_workers=2) as pool:
@@ -162,25 +177,26 @@ def build_features(refresh: bool = False) -> pd.DataFrame:
             if index % 100 == 0 or index == len(futures):
                 print(f"Fetched manufacturer counts ({index}/{len(futures)})", flush=True)
 
-    recalls = fetch_recall_records(refresh)
-    recall_dates: dict[str, list[pd.Timestamp]] = {}
-    for record in recalls:
-        code = record.get("product_code")
-        date = record.get("event_date_initiated")
-        if code and date:
-            recall_dates.setdefault(str(code), []).append(pd.Timestamp(date))
-    for dates in recall_dates.values():
-        dates.sort()
+    # Several products can share a single recall event for the same code.
+    events = {}
+    for record in fetch_recall_records(refresh):
+        code = record["product_code"]
+        start = pd.Timestamp(record["event_date_initiated"])
+        known = pd.Timestamp(record.get("event_date_posted") or record.get("event_date_created"))
+        if not code or pd.isna(start) or pd.isna(known):
+            raise ValueError("missing recall code or date")
+        events.setdefault(code, {})[record["res_event_number"]] = (start, known)
 
     rows: list[dict[str, Any]] = []
     for row in raw_rows:
         end = pd.Timestamp(row["quarter_end"])
-        start = pd.Timestamp(row["quarter_start"])
-        dates = recall_dates.get(row["code"], [])
+        recalls = events.get(row["code"], {}).values()
+        dates = [start for start, known in recalls if known <= end]
         label_start = end + pd.Timedelta(days=1)
         label_end = end + pd.DateOffset(months=12)
-        prior_start = start - pd.DateOffset(months=12)
-        forward = [date for date in dates if label_start <= date <= label_end]
+        prior_start = label_start - pd.DateOffset(months=12)
+        forward = any(label_start <= start <= label_end and (label_end > TRAIN_CUTOFF or known <= TRAIN_CUTOFF)
+                      for start, known in recalls)
         prior_count, time_since_last_recall_days, last_recall_date = prior_recall_features(dates, end, prior_start)
         rows.append(
             {
@@ -189,7 +205,7 @@ def build_features(refresh: bool = False) -> pd.DataFrame:
                 "prior_recall_count": prior_count,
                 "time_since_last_recall_days": time_since_last_recall_days,
                 "last_recall_date": last_recall_date,
-                "label": int(bool(forward)),
+                "label": int(forward),
                 "label_window_start": label_start.strftime("%Y-%m-%d"),
                 "label_window_end": label_end.strftime("%Y-%m-%d"),
                 "feature_date_max": row["quarter_end"],
@@ -197,30 +213,27 @@ def build_features(refresh: bool = False) -> pd.DataFrame:
         )
     frame = pd.DataFrame(rows)
     assert_no_future_leakage(frame)
-    PROCESSED.mkdir(parents=True, exist_ok=True)
-    frame.to_csv(PROCESSED / "features.csv", index=False)
     return frame
 
 
-def bootstrap_ci(y: np.ndarray, scores: np.ndarray, metric: str, seed: int = 42) -> list[float]:
-    rng = np.random.default_rng(seed)
-    values: list[float] = []
+def paired_interval(test: pd.DataFrame) -> list[float]:
+    """Resample whole codes together for both rankings, keeping repeated quarters together."""
+    groups = list(test.groupby("code").indices.values())
+    rng = np.random.default_rng(42)
+    y, full, history = (test[col].to_numpy() for col in ("label", "model", "history"))
+    differences = []
     for _ in range(1000):
-        indices = rng.integers(0, len(y), len(y))
-        sample_y = y[indices]
-        sample_scores = scores[indices]
-        if metric == "pr_auc":
-            if len(np.unique(sample_y)) < 2:
-                continue
-            values.append(float(average_precision_score(sample_y, sample_scores)))
-        else:
-            values.append(float(precision_at_k(sample_y, sample_scores, 50)[0]))
-    return [float(np.percentile(values, 2.5)), float(np.percentile(values, 97.5))]
+        idx = np.concatenate([groups[i] for i in rng.integers(len(groups), size=len(groups))])
+        if len(np.unique(y[idx])) == 2:
+            differences.append(average_precision_score(y[idx], full[idx]) -
+                               average_precision_score(y[idx], history[idx]))
+    return np.percentile(differences, [2.5, 97.5]).round(6).tolist()
 
 
 def shap_reason(values: np.ndarray, feature_names: list[str]) -> str:
-    positive = [(abs(float(value)), index) for index, value in enumerate(values) if value > 0]
-    index = max(positive, default=(0.0, int(np.argmax(np.abs(values)))))[1]
+    if max(values) <= 0:
+        return "no feature pushed the score upward"
+    index = int(np.argmax(values))
     phrases = {
         "report_count": "report volume pushed the score upward",
         "injury_share": "the injury share pushed the score upward",
@@ -234,131 +247,97 @@ def shap_reason(values: np.ndarray, feature_names: list[str]) -> str:
 
 
 def run_model(frame: pd.DataFrame) -> dict[str, Any]:
-    frame = frame.copy()
-    frame["year"] = pd.to_datetime(frame["quarter_start"]).dt.year
-    train = frame[frame["year"] <= 2021]
-    validation = frame[frame["year"] == 2022]
-    test = frame[frame["year"] >= 2023]
-    model = lgb.LGBMClassifier(
-        n_estimators=150,
-        learning_rate=0.05,
-        num_leaves=15,
-        min_child_samples=10,
-        subsample=0.9,
-        colsample_bytree=0.9,
-        random_state=42,
-        verbosity=-1,
-    )
-    model.fit(train[FEATURE_COLUMNS], train["label"])
-    frame["score"] = model.predict_proba(frame[FEATURE_COLUMNS])[:, 1]
+    assert_no_future_leakage(frame)
+    expected = {p["quarter"]: TOP_CODES_PER_QUARTER for p in quarter_rows()}
+    if len(frame) != sum(expected.values()) or frame.groupby("quarter").code.nunique().to_dict() != expected:
+        raise ValueError("incomplete or duplicate code-quarter rows")
+    train = frame[pd.to_datetime(frame["label_window_end"]) <= TRAIN_CUTOFF]
+    test = frame[pd.to_datetime(frame["quarter_start"]) > TRAIN_CUTOFF].reset_index(drop=True)
+    if any(set(rows["label"]) != {0, 1} for rows in (train, test)):
+        raise ValueError("training and test sets must each contain both labels")
 
-    test_y = test["label"].to_numpy()
-    test_score = frame.loc[test.index, "score"].to_numpy()
-    volume_score = test["report_count"].to_numpy(dtype=float)
-    prior_score = test["prior_recall_count"].to_numpy(dtype=float)
-    model_top = precision_at_k(test_y, test_score, 50)
-    volume_top = precision_at_k(test_y, volume_score, 50)
-    prior_top = precision_at_k(test_y, prior_score, 50)
-
-    explainer = shap.TreeExplainer(model)
-    shap_values = explainer.shap_values(frame[FEATURE_COLUMNS])
-    if isinstance(shap_values, list):
-        shap_values = shap_values[1]
-
-    demo_quarters: dict[str, list[dict[str, Any]]] = {}
-    for quarter, group in frame[frame["year"] >= 2022].groupby("quarter", sort=False):
-        selected = group.sort_values("score", ascending=False).head(10)
-        items = []
-        for index, row in selected.iterrows():
-            items.append(
-                {
-                    "code": row["code"],
-                    "score": round(float(row["score"]), 6),
-                    "label": int(row["label"]),
-                    "report_count": int(row["report_count"]),
-                    "injury_share": round(float(row["injury_share"]), 6),
-                    "death_share": round(float(row["death_share"]), 6),
-                    "report_growth": round(float(row["report_growth"]), 6),
-                    "manufacturer_count": int(row["manufacturer_count"]),
-                    "reason": shap_reason(shap_values[index], FEATURE_COLUMNS),
-                }
-            )
-        demo_quarters[quarter] = items
-
-    backtest = []
-    for quarter, group in frame[frame["year"] >= 2022].groupby("quarter", sort=False):
-        y = group["label"].to_numpy()
-        backtest.append(
-            {
-                "quarter": quarter,
-                "model_precision_at_10": round(precision_at_k(y, group["score"].to_numpy(), 10)[0], 6),
-                "volume_precision_at_10": round(precision_at_k(y, group["report_count"].to_numpy(), 10)[0], 6),
-            }
+    def fit(columns):
+        data = lgb.Dataset(train[columns], label=train["label"])
+        return lgb.train(
+            dict(objective="binary", learning_rate=0.05, num_leaves=15, min_child_samples=10,
+                 colsample_bytree=0.9, seed=42, num_threads=1, verbosity=-1),
+            data, num_boost_round=150,
         )
 
-    result = {
+    history = ["prior_recall_count", "time_since_last_recall_days"]
+    baseline = fit(history)
+    model = fit(FEATURE_COLUMNS)
+    test["history"] = baseline.predict(test[history], num_threads=1)
+    test["model"] = model.predict(test[FEATURE_COLUMNS], num_threads=1)
+    # LightGBM returns one SHAP value per feature, followed by the expected value.
+    contributions = model.predict(test[FEATURE_COLUMNS], pred_contrib=True, num_threads=1)[:, :-1]
+    scores = {"model": test.model, "history": test.history,
+              "prior_recall": test.prior_recall_count, "volume": test.report_count}
+    metrics = {
+        "average_precision": {key: round(float(average_precision_score(test.label, score)), 6)
+                              for key, score in scores.items()},
+        "hits_at_50": {key: precision_at_k(test.label, score, 50)[1] for key, score in scores.items()},
+        "model_minus_history_ci_95": paired_interval(test),
+    }
+
+    demo_quarters = {}
+    backtest = []
+    for quarter, group in test.groupby("quarter", sort=False):
+        items = []
+        for index, row in group.nlargest(10, "model").iterrows():
+            items.append({
+                "code": row["code"],
+                "score": round(float(row["model"]), 6),
+                "label": int(row["label"]),
+                "report_count": int(row["report_count"]),
+                "death_share": None if pd.isna(row["death_share"]) else round(float(row["death_share"]), 6),
+                "reason": shap_reason(contributions[index], FEATURE_COLUMNS),
+            })
+        demo_quarters[quarter] = items
+        backtest.append({
+            "quarter": quarter,
+            "model_precision_at_10": precision_at_k(group.label, group.model, 10)[0],
+            "volume_precision_at_10": precision_at_k(group.label, group.report_count, 10)[0],
+        })
+
+    return {
         "project": "RecallRadar",
-        "recorded_with": "Python, LightGBM and SHAP",
-        "recorded_date": pd.Timestamp.utcnow().strftime("%Y-%m-%d"),
+        "recorded_with": "Python and LightGBM",
+        "recorded_date": pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%d"),
         "data": {
-            "rows": int(len(frame)),
+            "rows": len(frame),
             "quarters": int(frame["quarter"].nunique()),
             "unique_codes": int(frame["code"].nunique()),
-            "train_rows": int(len(train)),
-            "validation_rows": int(len(validation)),
-            "test_rows": int(len(test)),
+            "train_rows": len(train),
+            "gap_rows": len(frame) - len(train) - len(test),
+            "test_rows": len(test),
+            "test_codes": int(test["code"].nunique()),
             "test_positive_rows": int(test["label"].sum()),
             "top_codes_per_quarter": TOP_CODES_PER_QUARTER,
         },
-        "metrics": {
-            "headline": {
-                "metric": "precision_at_50",
-                "model": round(float(model_top[0]), 6),
-                "model_hits": int(model_top[1]),
-                "volume_baseline": round(float(volume_top[0]), 6),
-                "volume_hits": int(volume_top[1]),
-                "prior_recall_baseline": round(float(prior_top[0]), 6),
-                "prior_recall_hits": int(prior_top[1]),
-                "model_ci_95": [round(x, 6) for x in bootstrap_ci(test_y, test_score, "precision_at_50")],
-            },
-            "pr_auc": {
-                "model": round(float(average_precision_score(test_y, test_score)), 6),
-                "volume_baseline": round(float(average_precision_score(test_y, volume_score)), 6),
-                "prior_recall_baseline": round(float(average_precision_score(test_y, prior_score)), 6),
-                "model_ci_95": [round(x, 6) for x in bootstrap_ci(test_y, test_score, "pr_auc", 43)],
-            },
-        },
+        "metrics": metrics,
         "backtest": backtest,
         "demo_quarters": demo_quarters,
-        "leakage_guard": "Every feature_date_max is before label_window_start for every row.",
+        "predictions": test[["quarter", "code", "label", "model", "history",
+                             "prior_recall_count", "report_count"]].to_dict("records"),
     }
-    SITE.mkdir(parents=True, exist_ok=True)
-    (SITE / "results.json").write_text(json.dumps(result, indent=2))
-    return result
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--refresh", action="store_true", help="ignore the local API response cache")
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument("--refresh", action="store_true", help="ignore the local API response cache")
+    source.add_argument("--offline", action="store_true", help="use the checked-in feature table")
     args = parser.parse_args()
-    frame = build_features(refresh=args.refresh)
+    path = PROCESSED / "features.csv"
+    frame = pd.read_csv(path, float_precision="round_trip") if args.offline else build_features(args.refresh)
     result = run_model(frame)
-    headline = result["metrics"]["headline"]
-    pr_auc = result["metrics"]["pr_auc"]
-    print(f"Rows: {result['data']['rows']}; train: {result['data']['train_rows']}; test: {result['data']['test_rows']}")
-    print(f"Leakage guard: {result['leakage_guard']}")
-    print(
-        "Precision@50: "
-        f"model={headline['model']:.6f} ({headline['model_hits']}/50), "
-        f"volume={headline['volume_baseline']:.6f} ({headline['volume_hits']}/50), "
-        f"prior_recall={headline['prior_recall_baseline']:.6f} ({headline['prior_recall_hits']}/50), "
-        f"95% CI={headline['model_ci_95']}"
-    )
-    print(
-        "PR-AUC: "
-        f"model={pr_auc['model']:.6f}, volume={pr_auc['volume_baseline']:.6f}, "
-        f"prior_recall={pr_auc['prior_recall_baseline']:.6f}, 95% CI={pr_auc['model_ci_95']}"
-    )
+    output = json.dumps(result, indent=2, allow_nan=False)
+    if not args.offline:
+        frame.to_csv(path, index=False)
+    (SITE / "results.json").write_text(output + "\n")
+    print(json.dumps(result["data"], indent=2))
+    print(json.dumps(result["metrics"], indent=2))
 
 
 if __name__ == "__main__":

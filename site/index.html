@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RecallRadar | Early warning for medical-device recalls</title>
-  <meta name="description" content="RecallRadar reads public FDA problem reports about medical devices and ranks each type of device by its chance of a serious recall in the next 12 months, with a reason for every flag.">
+  <title>RecallRadar | Medical device recall rankings</title>
+  <meta name="description" content="Compare medical device recall rankings from FDA incident reports and recall history with rankings from recall history alone. Explore the 2023 and 2024 results.">
   <meta name="theme-color" content="#FF9EC4">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%23FF9EC4'/%3E%3Cg transform='translate(4 4) scale(.667)' fill='none' stroke='%23111' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 2v2'/%3E%3Cpath d='M5 2v2'/%3E%3Cpath d='M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1'/%3E%3Cpath d='M8 15a6 6 0 0 0 12 0v-3'/%3E%3Ccircle cx='20' cy='10' r='2'/%3E%3C/g%3E%3C/svg%3E">
@@ -91,8 +91,8 @@
   <main id="main" tabindex="-1">
     <section class="hero wrap" id="top" aria-labelledby="title">
       <div class="hero-text">
-      <h1 id="title" class="display">Spot medical devices likely to be recalled.</h1>
-      <p class="lead hero-sub">RecallRadar ranks types of medical devices by their chance of a serious FDA recall in the next 12 months. On 2023 to 2024 data it never saw, it scored 0.959 out of 1.0 at ranking, versus 0.928 for ranking by past recalls alone.</p>
+      <h1 id="title" class="display">Which device types should reviewers check first?</h1>
+      <p class="lead hero-sub">RecallRadar ranks medical device types so safety reviewers know which to check first for a possible recall within 12 months. In 2023 and 2024, FDA problem reports plus past recalls earned a ranking score of 0.965 out of 1. Past recalls alone scored 0.950. The gap could be due to chance.</p>
       <div class="hero-actions"><a class="btn btn-primary" href="#try">Try the demo</a><a class="btn btn-ghost" href="#how">See how it works</a></div>
       </div>
 <svg class="hero-scene scene" viewBox="0 0 800 640" aria-hidden="true">
@@ -160,52 +160,53 @@
     <section class="section wrap" id="overview" aria-labelledby="overview-title">
       <div class="split">
         <div>
-          <h2 id="overview-title" class="h2">More reports can mean more users, not more danger.</h2>
-          <p class="prose">When a medical device has a serious problem, the FDA can order a recall. In 2021, for example, Philips recalled millions of sleep apnea breathing machines because a foam part inside could break down. Hospitals and device makers want that kind of warning as early as possible.</p>
-          <p class="prose">Patients, doctors and device makers file public problem reports with the FDA. But a popular device gets more reports simply because more people use it. So RecallRadar asks a simple question: do the patterns in those reports point to the next serious recall better than just counting them?</p>
+          <h2 id="overview-title" class="h2">Which list puts future recalls closer to the top?</h2>
+          <p class="prose">A device type can have many problem reports because many people use it. Report counts alone cannot tell a reviewer how often a device fails.</p>
+          <p class="prose">Each quarter, RecallRadar ranks only the 50 device types with the most FDA reports. We checked which ones had a recall in the next year. A list scores higher when those types appear closer to the top.</p>
         </div>
         <div class="reads">
           <ol class="chain" aria-label="What the model reads">
             <li>One device type</li>
             <li>One quarter</li>
-            <li>One score you can check</li>
+            <li>One place on the list</li>
           </ol>
-          <p class="prose">What the model reads. How many problem reports came in, the share that involved an injury or a death, how fast reports are growing, how many companies make that type of device, and its past recalls.</p>
-          <p class="prose">No sign-up. Nothing hidden.</p>
+          <p class="prose">Both methods count recent recalls and check how long ago the last one happened. One also counts reports and manufacturer names. It checks how report counts change and what share mention injury or death.</p>
+          <p class="prose">The demo shows saved test results.</p>
         </div>
       </div>
       <div class="split flip">
-        <div><p class="label">Example flags, 2022 Q1</p>
+        <div><p class="label">Example flags, 2023 Q1</p>
 <div class="flag-list">
-<div class="flag-row"><span class="flag-code">FPA</span>
-<div class="flag-copy"><div class="flag-title"><b class="stamp tag">Flagged</b><span class="flag-label">had a recall within 12 months</span></div>
-<p class="flag-reason">time since the last recall pushed the score upward</p></div><span class="flag-score"><b>0.999</b>risk score</span></div>
-<div class="flag-row"><span class="flag-code">LXH</span>
-<div class="flag-copy"><div class="flag-title"><b class="stamp tag">Flagged</b><span class="flag-label">had a recall within 12 months</span></div>
-<p class="flag-reason">time since the last recall pushed the score upward</p></div><span class="flag-score"><b>0.999</b>risk score</span></div>
+<div class="flag-row"><span class="flag-code">FRN</span>
+<div class="flag-copy"><div class="flag-title"><b class="stamp tag">Review</b><span class="flag-label">matching recall within 12 months</span></div>
+<p class="flag-reason">Time since the last recall raised this type’s priority.</p></div><span class="flag-score"><b>0.999</b>priority score</span></div>
+<div class="flag-row"><span class="flag-code">GEI</span>
+<div class="flag-copy"><div class="flag-title"><b class="stamp tag">Review</b><span class="flag-label">matching recall within 12 months</span></div>
+<p class="flag-reason">Time since the last recall raised this type’s priority.</p></div><span class="flag-score"><b>0.999</b>priority score</span></div>
 </div></div>
         <div>
-<h3 class="h2">A ranked list with a reason for every flag.</h3>
-<p class="prose">The FDA names each type of device with a three-letter code, such as FPA. Each quarter, the model gives every device type a risk score from 0 to 1 (higher means more likely to be recalled) and ranks them. Next to each flag, it names the signal that pushed the score up, such as a recent recall.</p>
-<p class="prose">The results are saved in this page, so you can try it in 30 seconds with no account. No chatbot decides what gets flagged. Flags come only from the trained model and fixed, tested code.</p></div>
+<h3 class="h2">Why check this device type?</h3>
+<p class="prose">Each three-letter FDA code stands for a type of device. “Review” marks a type the tool picked for a closer look. The note gives the biggest reason it moved up the list.</p>
+<p class="prose">A priority score near 1 means reviewers should see that type near the top. We didn’t test whether the score predicts the odds of a recall.</p></div>
       </div>
     </section>
 
     <section class="section band center" id="results" aria-labelledby="results-title">
       <div class="wrap">
-<h2 id="results-title" class="h2">It ranks better than counting reports or past recalls.</h2>
-<p class="lead">The test covered 400 device types and quarters, and 187 of them (47%) really did have a serious recall within 12 months. The ranking score runs from 0 to 1, where 1.0 is a perfect ranking, so higher is better.</p>
-<p class="prose">Counting reports scored 0.491, barely better than random guessing on this test. Because about half the cases had a recall, the model and the past-recalls method both got all 50 of their top 50 picks right. The ranking score is what separates them.</p>
+<h2 id="results-title" class="h2">Both lists found 50 matches in their top 50.</h2>
+<p class="lead">We checked 66 device types across several quarters, for 400 entries in all. A matching recall followed 187 entries (47%). We counted only recalls of devices in class I or II. Device class describes the product. Recall severity describes how much harm the problem could cause.</p>
+<p class="prose">The list using problem reports scored slightly higher overall. The gap could be due to chance.</p>
         <div class="stats">
-<div class="stat"><b>0.959</b><span>RecallRadar ranking score</span></div>
-<div class="stat"><b>0.928</b><span>Ranking by past recalls alone</span></div>
+<div class="stat"><b>0.965</b><span>Reports and recall history</span></div>
+<div class="stat"><b>0.950</b><span>Recall history alone</span></div>
 <div class="stat"><b>0.491</b><span>Ranking by number of reports</span></div></div>
         <table class="metric-table">
 <thead>
-<tr><th>Method</th><th>Ranking score</th><th>Top 50 picks that had a recall</th></tr></thead>
+<tr><th>Method</th><th>Ranking score</th><th>Matches in the top 50</th></tr></thead>
 <tbody>
-<tr class="winner"><td>RecallRadar model</td><td>0.959</td><td>50 of 50</td></tr>
-<tr><td>Last year's recall count</td><td>0.928</td><td>50 of 50</td></tr>
+<tr class="winner"><td>Reports and recall history</td><td>0.965</td><td>50 of 50</td></tr>
+<tr><td>Recall history alone</td><td>0.950</td><td>50 of 50</td></tr>
+<tr><td>Number of recalls in the prior 12 months</td><td>0.889</td><td>50 of 50</td></tr>
 <tr><td>Number of reports</td><td>0.491</td><td>35 of 50</td></tr></tbody></table>
       </div>
     </section>
@@ -213,24 +214,24 @@
     <section class="section wrap" id="how" aria-labelledby="how-title">
       <div class="split">
 <div>
-<h2 id="how-title" class="h2">Five steps, each one checked.</h2>
-<p class="prose">The model stays small enough to explain. The testing is strict enough to catch the model accidentally peeking at the answer. Those checks run as code every time, not just as a promise on this page.</p></div>
+<h2 id="how-title" class="h2">How the test works.</h2>
+<p class="prose">Both methods used the same past examples and settings. We gave one method an extra source of information, the FDA problem reports.</p></div>
 <ol class="steps">
 <li>
 <div><b>Collect the reports</b>
-<p>Pull 40 quarters (10 years) of public FDA problem reports and serious recall records.</p></div></li>
+<p>Collect 40 quarters of incident reports from 2015 through 2024 and follow recalls through 2025.</p></div></li>
 <li>
 <div><b>Sum up each device type</b>
 <p>For each device type and quarter, record the report patterns, its past recalls and the time since its last recall.</p></div></li>
 <li>
 <div><b>Mark what happened next</b>
-<p>Note whether a serious recall started in the next 12 months. An automatic check proves the model only sees information from before that window.</p></div></li>
+<p>Check that the information used for each ranking came from earlier dates. Then look for a matching recall in the next 12 months.</p></div></li>
 <li>
-<div><b>Learn, then explain</b>
-<p>Build the model on data through 2021, tune it on 2022, and test it on 2023 to 2024. Each flag gets a plain reason.</p></div></li>
+<div><b>Test the rankings</b>
+<p>Both methods learned from records through 2021. We used 2022 to see which recalls followed. We tested both methods on 2023 and 2024 and showed one reason for each pick.</p></div></li>
 <li>
-<div><b>Compare honestly</b>
-<p>Score it against two simple methods: ranking by number of reports and ranking by past recalls.</p></div></li></ol></div>
+<div><b>Compare the rankings</b>
+<p>Compare both methods on the same entries. Also rank by report count alone and by recent recall count alone.</p></div></li></ol></div>
     </section>
 
     <section class="section wrap" id="try" aria-labelledby="try-title">
@@ -241,10 +242,10 @@
 <div id="flag-list" class="flag-list" aria-live="polite"></div></div>
 <div>
 <h2 id="try-title" class="h2">Pick a quarter, see the flags.</h2>
-<p class="prose">Choose a quarter to see the 10 device types the model ranked riskiest, each with its score and the reason behind it. The note "had a recall within 12 months" shows what really happened next. The model never saw it.</p>
+<p class="prose">See the 10 highest scores in each test quarter. A match means a recall for that code began within 12 months in the records we checked.</p>
 </div>
 <div>
-<p class="prose">The bars show, for each quarter, the share of the top 10 picks that really had a recall. RecallRadar is compared with ranking by number of reports.</p>
+<p class="prose">Each bar shows the share of the top 10 picks with a matching recall. Compare RecallRadar with simply counting reports.</p>
 <div id="backtest-chart" class="chart" role="group" aria-label="Share of top 10 picks that had a recall, by quarter"></div>
 <div class="chart-legend"><span><i class="legend-dot"></i>RecallRadar</span><span><i class="legend-dot volume"></i>Number of reports</span></div></div></div>
     </section>
@@ -254,26 +255,26 @@
       <div class="cards">
         <div class="card">
 <p class="h3">Data</p>
-<p>openFDA Device Adverse Event API (MAUDE) for event counts and openFDA Device Recall API for Class I or II recall labels, both CC0 and keyless. 40 quarters, 2015 to 2024, top 50 product codes by report volume per quarter: 2,000 code-quarter rows, 127 unique codes.</p></div>
+<p>The openFDA adverse event and device recall APIs supplied 2,000 rows across 127 product codes. The report list can include any device class. A recall outside device class I or II will not count as a match.</p></div>
         <div class="card">
 <p class="h3">Features and label</p>
-<p>report_count, injury_share, death_share, report_growth, manufacturer_count, prior_recall_count (previous 12 months) and time_since_last_recall_days. Label is 1 when a new recall starts for the code in the next 12 months. A leakage assertion (and test) requires every feature_date_max to precede label_window_start.</p></div>
+<p>History starts in 2015. Each code gets a count of distinct recall events in the past 12 months and the time since the last one. The API returns up to 100 manufacturer names per code. Missing entries in the top 100 report lists leave shares or growth unknown.</p></div>
         <div class="card">
 <p class="h3">Model</p>
-<p>One LightGBM classifier (150 trees). Time split: train through 2021 (1,400 rows), validate on 2022 (200), test on 2023 to 2024 (400 rows, 187 positive). The reason string is the largest positive SHAP contribution from TreeExplainer. No LLM call anywhere.</p></div>
+<p>Both LightGBM models use 150 boosting rounds and 1,400 training rows. The 200 rows in 2022 are excluded. Training labels use records posted by the end of 2022 or created by then when posting dates are missing. LightGBM supplies the SHAP values for each explanation.</p></div>
         <div class="card">
 <p class="h3">Metrics</p>
-<p>PR-AUC (average precision): 0.959 vs 0.928 for the prior-year recall-count baseline and 0.491 for raw report count. Model 1,000-resample bootstrap 95% CI: 0.934 to 0.977. Precision@50 saturates at a 47% positive rate: 50/50, 50/50, 35/50. The demo chart is per-quarter precision@10, model vs volume.</p></div>
+<p>Adding incident reports raised average precision by 0.015580 on this split. The 95% interval for that difference ran from -0.006310 to 0.043710. Each of 1,000 bootstrap samples kept quarters for a device code together and compared both models on the same sample.</p></div>
         <div class="card">
 <p class="h3">Limitations</p>
-<p>Only the top 50 volume codes per quarter, so not full surveillance. MAUDE is noisy, product-code definitions change, and a recall label is not causal. The model ties the prior-recall baseline at precision@50. No production MLOps, monitoring, model registry or regulated approval workflow.</p></div>
+<p>This is one historical test of high-volume codes. The same recall can count in several quarters. Posting dates limit which recalls enter each quarter’s history. Creation dates fill gaps, so public availability is uncertain. Clinical use and performance on new codes were never tested.</p></div>
       </div>
     </section>
 
     <section class="section band center" aria-labelledby="cta-title">
 <div class="wrap">
 <h2 id="cta-title" class="h2">See the code and the limits.</h2>
-<p class="prose">The GitHub project includes every step, the checks and tests, the data table, and the exact results this page shows.</p>
+<p class="prose">GitHub includes the information behind the rankings, all 400 predictions and the code to check the scores.</p>
 <div class="hero-actions"><a class="btn btn-primary" href="https://github.com/Jeneidi/recallradar" target="_blank" rel="noopener">View on GitHub</a><a class="btn btn-ghost" href="https://mjeneidi.com" target="_blank" rel="noopener">More projects</a></div></div></section>
   </main>
 

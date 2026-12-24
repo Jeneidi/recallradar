@@ -1,53 +1,50 @@
 # RecallRadar
 
-A model that flags which FDA medical-device product codes are most likely to start a Class I or II recall in the next 12 months, explains each flag, and tests whether it beats report volume alone.
+Which medical device types should a reviewer check first for a possible recall in the next year?
+RecallRadar ranks them each quarter using FDA incident reports and past recalls. On 2023 and 2024 data, it scored **0.965 average precision** versus **0.950** for the same model using recall history alone.
+Only the 50 most reported types each quarter were tested. The difference could be due to chance.
 
-Live demo: https://recallradar.mjeneidi.com
+[Try the saved rankings](https://recallradar.mjeneidi.com)
 
-## The problem
+## What the test measured
 
-Device makers and hospital systems watch MAUDE adverse-event reports for early signs of a recall. Report volume mostly follows how widely a device is used, so a useful signal has to be evaluated against the plain answer: rank the biggest report counts first.
+Each row pairs an FDA product code with a quarter. A positive label means a recall in the selected records began for that code in the following 12 months. The query filters on **device class I or II**. [Device class](https://www.fda.gov/about-fda/cdrh-transparency/overview-medical-device-classification-and-reclassification) describes the device. It does not measure [recall severity](https://www.fda.gov/medical-devices/postmarket-requirements-devices/recalls-corrections-and-removals-devices). The report list includes all classes, so a zero can mean a recall fell outside the filter.
 
-RecallRadar turns that question into a time-ordered experiment for a regulated environment. It builds one row per product code per quarter, keeps the prediction path deterministic, and exposes structured outputs with validation and guardrails. There is no LLM summarization in the flag itself. The reason panel is a SHAP explanation from the trained model.
+The test pooled 400 rows from 66 codes. Of those rows, 187 (47%) had a matching recall. A code can appear in several quarters and one recall can count toward several labels.
 
-## The result
+| Ranking method | Average precision | Matches in the top 50 |
+| --- | ---: | ---: |
+| Reports and recall history | 0.965102 | 50 |
+| Recall history alone | 0.949522 | 50 |
+| Prior 12 months' recall count | 0.889084 | 50 |
+| Quarterly report count | 0.491496 | 35 |
 
-On the held-out 2023 to 2024 set of 400 code-quarter rows (187, or 47%, later started a Class I or II recall within 12 months), RecallRadar reached a PR-AUC of **0.959**, against **0.928** for the prior-recall baseline and **0.491** for raw report volume. The model's 1,000-resample bootstrap 95% interval was **0.934 to 0.977**. Exact values: 0.958812, 0.927835, 0.491496.
+[Average precision](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html) rewards rankings that put matches near the top. It averages precision at each score threshold, weighted by the share of positives newly found there. The top 50 alone could not separate the first three methods. Ties keep the original row order for fixed cutoffs.
 
-PR-AUC is the headline because the top-50 cutoff saturates on this split: the model and the prior-recall baseline both hit 50 of 50 (precision@50 of 1.0), while report volume hit 35 of 50. On this split, adverse-event patterns add ranking signal beyond recall history. This is a useful signal-detection demo, not a claim that the model should make a clinical or regulatory decision.
+The gain over the history model was 0.015580. Its 95% bootstrap interval ran from -0.006310 to 0.043710. The pipeline resamples codes 1,000 times, keeping each code's quarters together and using the same draw for both models. The interval includes zero. This is one time split with a fixed seed. It does not measure variation across training runs or future years.
 
 ## How it works
 
-1. The data pipeline reads openFDA MAUDE events and Class I or II recalls for 40 quarters from 2015 through 2024.
-2. Each code-quarter row records report count, injury share, death share, report growth, manufacturer count, prior recall count, and time since the last recall.
-3. A row is labeled 1 when a new recall starts for that product code in the following 12 months.
-4. One LightGBM model trains through 2021, validates on 2022, and is tested only on 2023 to 2024. It combines adverse-event patterns with prior recall history, and SHAP turns each score into a reason.
-5. The static dashboard ranks recorded runs, compares precision@10 with the volume baseline, and shows the held-out precision@50 and PR-AUC results against both baselines.
+1. The pipeline fetches quarterly [FDA MAUDE report counts](https://open.fda.gov/apis/device/event/) and [device recall records](https://open.fda.gov/apis/device/recall/). The table covers 40 quarters from 2015 through 2024, with 2,000 rows and 127 codes. Recall follow-up extends through 2025.
+2. Both LightGBM models use the number of distinct recall events in the previous 12 months and days since the last one. History starts in 2015. A value of -1 means there is no earlier eligible event.
+3. The full model also uses report volume, injury and death shares, growth since the previous quarter and the number of manufacturer names returned (up to 100). A code missing from a top 100 list has an unknown share or growth rate. LightGBM handles those blanks as missing values.
+4. Both models use the same settings and 1,400 training rows through 2021. The 200 rows in 2022 are set aside so the training outcomes can arrive. There was no tuning on 2022. The pipeline checks dates and evaluates both models on the same 2023 and 2024 rows.
+5. The dashboard shows the top 10 per test quarter. Each reason names the largest positive SHAP contribution to the model score. The score orders rows. Its accuracy as a probability was never tested.
 
-## Data and license
+History uses initiation dates only after the record's posting date, or its creation date when posting is missing. Training labels use records known by the end of 2022 under that rule. Creation and report receipt dates are proxies. The data cannot reconstruct exactly what was public each quarter. This retrospective test does not establish cause, performance on new codes or suitability for clinical decisions.
 
-The event data comes from the [openFDA Device Adverse Event API](https://api.fda.gov/device/event.json) and the label data comes from the [openFDA Device Recall API](https://api.fda.gov/device/recall.json). Both are free public endpoints with openFDA's CC0 license terms. The build uses no API key. Raw API responses stay in the ignored local cache. The small feature table and the precomputed dashboard JSON are included for the static demo.
+## Reproduce the results
 
-## Evaluation method
-
-The split is strict in time: training ends in 2021, validation is 2022, and testing is 2023 to 2024. The headline is precision among the top 50 flagged code-quarter rows. Baselines rank by raw report count and by the prior year's recall count. The model receives the same prior recall count plus time since last recall, alongside the adverse-event features. PR-AUC is reported beside the headline, with a 1,000-resample bootstrap interval for the model. A leakage assertion and test cover ensure prior-recall dates never pass the feature date. This is a hypothesis-testing mindset around a simple operational question, not a causal claim. The project treats MAUDE as a noisy event signal, not as a clinical signal-processing system.
-
-## How to run
+With Python 3.11 and the listed packages installed, the tests and model run need no network or API key.
 
 ```bash
 uv venv .venv --python 3.11
 uv pip install --python .venv/bin/python -r requirements.txt
 .venv/bin/python -m pytest -q
-.venv/bin/python pipeline.py
+.venv/bin/python pipeline.py --offline
 python3 -m http.server 8000 --bind 127.0.0.1 --directory site
 ```
 
-The exact test gate is `.venv/bin/python -m pytest -q`. The pipeline reads the verified endpoints, caches responses in `data/cache`, writes `data/processed/features.csv`, and refreshes `site/results.json`.
+The offline run fits both models from [the feature table](data/processed/features.csv) and writes [all test predictions and metrics](site/results.json). Tests recompute scores from those predictions without training. To rebuild the table from openFDA, omit `--offline`. Add `--refresh` to bypass the local cache. Raw responses are excluded from Git and live data can change. The tests do not check the live API.
 
-## Limitations
-
-The dataset keeps the top 50 report-volume codes per quarter, so it is a portfolio demo rather than a complete device surveillance system. MAUDE reports are noisy, product-code definitions can change, and a recall label does not establish that the reports caused the recall. The model ties the prior-recall baseline on precision@50, while its PR-AUC is higher on this held-out set. The static site does not include production MLOps, model monitoring, a model registry, or an approval workflow for a regulated deployment. No LLM call was needed or used.
-
-## Credits
-
-Built by Mohammad Jeneidi with Python, pandas, LightGBM, SHAP, scikit-learn, and the Project Site Kit. Public data is from the U.S. Food and Drug Administration's openFDA program.
+Built by Mohammad Jeneidi.

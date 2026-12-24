@@ -1,62 +1,37 @@
 {
   "project": "RecallRadar",
-  "recorded_with": "Python, LightGBM and SHAP",
-  "recorded_date": "2026-10-12",
+  "recorded_with": "Python and LightGBM",
+  "recorded_date": "2026-12-24",
   "data": {
     "rows": 2000,
     "quarters": 40,
     "unique_codes": 127,
     "train_rows": 1400,
-    "validation_rows": 200,
+    "gap_rows": 200,
     "test_rows": 400,
+    "test_codes": 66,
     "test_positive_rows": 187,
     "top_codes_per_quarter": 50
   },
   "metrics": {
-    "headline": {
-      "metric": "precision_at_50",
-      "model": 1.0,
-      "model_hits": 50,
-      "volume_baseline": 0.7,
-      "volume_hits": 35,
-      "prior_recall_baseline": 1.0,
-      "prior_recall_hits": 50,
-      "model_ci_95": [
-        1.0,
-        1.0
-      ]
+    "average_precision": {
+      "model": 0.965102,
+      "history": 0.949522,
+      "prior_recall": 0.889084,
+      "volume": 0.491496
     },
-    "pr_auc": {
-      "model": 0.958812,
-      "volume_baseline": 0.491496,
-      "prior_recall_baseline": 0.927835,
-      "model_ci_95": [
-        0.934307,
-        0.976997
-      ]
-    }
+    "hits_at_50": {
+      "model": 50,
+      "history": 50,
+      "prior_recall": 50,
+      "volume": 35
+    },
+    "model_minus_history_ci_95": [
+      -0.00631,
+      0.04371
+    ]
   },
   "backtest": [
-    {
-      "quarter": "2022 Q1",
-      "model_precision_at_10": 1.0,
-      "volume_precision_at_10": 0.5
-    },
-    {
-      "quarter": "2022 Q2",
-      "model_precision_at_10": 1.0,
-      "volume_precision_at_10": 0.4
-    },
-    {
-      "quarter": "2022 Q3",
-      "model_precision_at_10": 0.9,
-      "volume_precision_at_10": 0.6
-    },
-    {
-      "quarter": "2022 Q4",
-      "model_precision_at_10": 0.9,
-      "volume_precision_at_10": 0.5
-    },
     {
       "quarter": "2023 Q1",
       "model_precision_at_10": 1.0,
@@ -99,1350 +74,4263 @@
     }
   ],
   "demo_quarters": {
-    "2022 Q1": [
+    "2023 Q1": [
       {
-        "code": "FPA",
-        "score": 0.999311,
+        "code": "FRN",
+        "score": 0.999457,
         "label": 1,
-        "report_count": 2750,
-        "injury_share": 0.034545,
-        "death_share": 0.001455,
-        "report_growth": 0.102204,
-        "manufacturer_count": 54,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "LXH",
-        "score": 0.999056,
-        "label": 1,
-        "report_count": 1153,
-        "injury_share": 0.095403,
-        "death_share": 0.0,
-        "report_growth": -0.016212,
-        "manufacturer_count": 67,
+        "report_count": 46123,
+        "death_share": 0.000304,
         "reason": "time since the last recall pushed the score upward"
       },
       {
         "code": "GEI",
-        "score": 0.998878,
+        "score": 0.999176,
         "label": 1,
-        "report_count": 1396,
-        "injury_share": 0.191977,
-        "death_share": 0.002149,
-        "report_growth": -0.006406,
-        "manufacturer_count": 80,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "FRN",
-        "score": 0.998797,
-        "label": 1,
-        "report_count": 369720,
-        "injury_share": 0.000495,
-        "death_share": 4.6e-05,
-        "report_growth": 1.977435,
-        "manufacturer_count": 57,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "LPH",
-        "score": 0.998706,
-        "label": 1,
-        "report_count": 1139,
-        "injury_share": 0.904302,
-        "death_share": 0.002634,
-        "report_growth": -0.266581,
-        "manufacturer_count": 27,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "JWH",
-        "score": 0.998581,
-        "label": 1,
-        "report_count": 2150,
-        "injury_share": 0.788372,
-        "death_share": 0.0,
-        "report_growth": 0.04572,
-        "manufacturer_count": 35,
+        "report_count": 1760,
+        "death_share": 0.002273,
         "reason": "time since the last recall pushed the score upward"
       },
       {
         "code": "CBK",
-        "score": 0.9981,
+        "score": 0.998896,
         "label": 1,
-        "report_count": 3540,
-        "injury_share": 0.053107,
-        "death_share": 0.009322,
-        "report_growth": 0.034483,
-        "manufacturer_count": 40,
+        "report_count": 5239,
+        "death_share": 0.006108,
         "reason": "time since the last recall pushed the score upward"
       },
       {
-        "code": "FMI",
-        "score": 0.997384,
+        "code": "FPA",
+        "score": 0.998698,
         "label": 1,
-        "report_count": 1090,
-        "injury_share": 0.0,
-        "death_share": 0.0,
-        "report_growth": -0.061154,
-        "manufacturer_count": 58,
-        "reason": "time since the last recall pushed the score upward"
+        "report_count": 2953,
+        "death_share": null,
+        "reason": "recent recall history pushed the score upward"
       },
       {
-        "code": "FMF",
-        "score": 0.987347,
+        "code": "OWB",
+        "score": 0.998022,
         "label": 1,
-        "report_count": 1476,
-        "injury_share": 0.0,
-        "death_share": 0.0,
-        "report_growth": 0.237217,
-        "manufacturer_count": 45,
-        "reason": "time since the last recall pushed the score upward"
+        "report_count": 2012,
+        "death_share": null,
+        "reason": "recent recall history pushed the score upward"
+      },
+      {
+        "code": "DSP",
+        "score": 0.997777,
+        "label": 1,
+        "report_count": 2130,
+        "death_share": 0.012207,
+        "reason": "recent recall history pushed the score upward"
+      },
+      {
+        "code": "JWH",
+        "score": 0.997396,
+        "label": 1,
+        "report_count": 2239,
+        "death_share": null,
+        "reason": "recent recall history pushed the score upward"
       },
       {
         "code": "DZE",
-        "score": 0.987028,
+        "score": 0.995798,
         "label": 1,
-        "report_count": 113252,
-        "injury_share": 0.992601,
-        "death_share": 0.0,
-        "report_growth": -0.059478,
-        "manufacturer_count": 38,
-        "reason": "time since the last recall pushed the score upward"
-      }
-    ],
-    "2022 Q2": [
-      {
-        "code": "LXH",
-        "score": 0.998939,
-        "label": 1,
-        "report_count": 1319,
-        "injury_share": 0.091736,
-        "death_share": 0.0,
-        "report_growth": 0.143972,
-        "manufacturer_count": 66,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "JWH",
-        "score": 0.998824,
-        "label": 1,
-        "report_count": 2148,
-        "injury_share": 0.787709,
-        "death_share": 0.0,
-        "report_growth": -0.00093,
-        "manufacturer_count": 31,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "CBK",
-        "score": 0.998808,
-        "label": 1,
-        "report_count": 3515,
-        "injury_share": 0.04808,
-        "death_share": 0.009388,
-        "report_growth": -0.007062,
-        "manufacturer_count": 43,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "FPA",
-        "score": 0.998752,
-        "label": 1,
-        "report_count": 3730,
-        "injury_share": 0.036461,
-        "death_share": 0.0,
-        "report_growth": 0.356364,
-        "manufacturer_count": 59,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "LPH",
-        "score": 0.998171,
-        "label": 1,
-        "report_count": 1396,
-        "injury_share": 0.899713,
-        "death_share": 0.0,
-        "report_growth": 0.225637,
-        "manufacturer_count": 31,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "GEI",
-        "score": 0.998004,
-        "label": 1,
-        "report_count": 1625,
-        "injury_share": 0.233231,
-        "death_share": 0.006769,
-        "report_growth": 0.16404,
-        "manufacturer_count": 96,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "FRN",
-        "score": 0.997725,
-        "label": 1,
-        "report_count": 373076,
-        "injury_share": 0.000684,
-        "death_share": 5.4e-05,
-        "report_growth": 0.009077,
-        "manufacturer_count": 52,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "BZD",
-        "score": 0.995316,
-        "label": 1,
-        "report_count": 34785,
-        "injury_share": 0.034986,
-        "death_share": 0.001495,
-        "report_growth": 2.442696,
-        "manufacturer_count": 42,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "FMF",
-        "score": 0.990249,
-        "label": 1,
-        "report_count": 1096,
-        "injury_share": 0.0,
-        "death_share": 0.0,
-        "report_growth": -0.257453,
-        "manufacturer_count": 43,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "NBW",
-        "score": 0.98611,
-        "label": 1,
-        "report_count": 1853,
-        "injury_share": 0.11279,
-        "death_share": 0.0,
-        "report_growth": -0.185495,
-        "manufacturer_count": 18,
-        "reason": "time since the last recall pushed the score upward"
-      }
-    ],
-    "2022 Q3": [
-      {
-        "code": "FPA",
-        "score": 0.999235,
-        "label": 1,
-        "report_count": 4230,
-        "injury_share": 0.026714,
-        "death_share": 0.000709,
-        "report_growth": 0.134048,
-        "manufacturer_count": 52,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "CBK",
-        "score": 0.998962,
-        "label": 1,
-        "report_count": 4018,
-        "injury_share": 0.03335,
-        "death_share": 0.006969,
-        "report_growth": 0.143101,
-        "manufacturer_count": 47,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "JWH",
-        "score": 0.998486,
-        "label": 1,
-        "report_count": 2128,
-        "injury_share": 0.804511,
-        "death_share": 0.0,
-        "report_growth": -0.009311,
-        "manufacturer_count": 33,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "GEI",
-        "score": 0.998161,
-        "label": 1,
-        "report_count": 1520,
-        "injury_share": 0.207237,
-        "death_share": 0.006579,
-        "report_growth": -0.064615,
-        "manufacturer_count": 92,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "FMI",
-        "score": 0.997494,
-        "label": 1,
-        "report_count": 1230,
-        "injury_share": 0.0,
-        "death_share": 0.0,
-        "report_growth": 0.12844,
-        "manufacturer_count": 53,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "FRN",
-        "score": 0.995879,
-        "label": 1,
-        "report_count": 92548,
-        "injury_share": 0.002669,
-        "death_share": 0.00027,
-        "report_growth": -0.751933,
-        "manufacturer_count": 49,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "BZD",
-        "score": 0.995108,
-        "label": 1,
-        "report_count": 33982,
-        "injury_share": 0.058678,
-        "death_share": 0.003855,
-        "report_growth": -0.023085,
-        "manufacturer_count": 43,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "FMF",
-        "score": 0.988427,
-        "label": 1,
-        "report_count": 1373,
-        "injury_share": 0.0,
-        "death_share": 0.0,
-        "report_growth": 0.252737,
-        "manufacturer_count": 44,
+        "report_count": 122728,
+        "death_share": null,
         "reason": "time since the last recall pushed the score upward"
       },
       {
         "code": "NAY",
-        "score": 0.986181,
+        "score": 0.994761,
         "label": 1,
-        "report_count": 1489,
-        "injury_share": 0.216924,
-        "death_share": 0.010074,
-        "report_growth": -0.098122,
-        "manufacturer_count": 5,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "GAM",
-        "score": 0.982773,
-        "label": 0,
-        "report_count": 1438,
-        "injury_share": 0.223922,
-        "death_share": 0.00765,
-        "report_growth": 0.235395,
-        "manufacturer_count": 12,
-        "reason": "time since the last recall pushed the score upward"
-      }
-    ],
-    "2022 Q4": [
-      {
-        "code": "GEI",
-        "score": 0.999357,
-        "label": 1,
-        "report_count": 1562,
-        "injury_share": 0.191421,
-        "death_share": 0.005122,
-        "report_growth": 0.027632,
-        "manufacturer_count": 100,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "FPA",
-        "score": 0.999336,
-        "label": 1,
-        "report_count": 2683,
-        "injury_share": 0.039881,
-        "death_share": 0.001864,
-        "report_growth": -0.365721,
-        "manufacturer_count": 79,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "CBK",
-        "score": 0.999233,
-        "label": 1,
-        "report_count": 4901,
-        "injury_share": 0.032442,
-        "death_share": 0.006121,
-        "report_growth": 0.219761,
-        "manufacturer_count": 51,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "JWH",
-        "score": 0.998857,
-        "label": 1,
-        "report_count": 1936,
-        "injury_share": 0.804752,
-        "death_share": 0.00155,
-        "report_growth": -0.090226,
-        "manufacturer_count": 33,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "OWB",
-        "score": 0.998614,
-        "label": 1,
-        "report_count": 1586,
-        "injury_share": 0.0,
-        "death_share": 0.0,
-        "report_growth": 0.852804,
-        "manufacturer_count": 15,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "DSP",
-        "score": 0.998007,
-        "label": 1,
-        "report_count": 1442,
-        "injury_share": 0.0,
-        "death_share": 0.006241,
-        "report_growth": 0.064993,
-        "manufacturer_count": 9,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "HWC",
-        "score": 0.997975,
-        "label": 0,
-        "report_count": 1308,
-        "injury_share": 0.745413,
-        "death_share": 0.0,
-        "report_growth": 0.081886,
-        "manufacturer_count": 44,
-        "reason": "time since the last recall pushed the score upward"
+        "report_count": 1742,
+        "death_share": 0.009759,
+        "reason": "recent recall history pushed the score upward"
       },
       {
         "code": "LXH",
-        "score": 0.99776,
-        "label": 1,
-        "report_count": 1310,
-        "injury_share": 0.0,
-        "death_share": 0.0,
-        "report_growth": -0.006823,
-        "manufacturer_count": 58,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "BZD",
-        "score": 0.99549,
-        "label": 1,
-        "report_count": 11897,
-        "injury_share": 0.064638,
-        "death_share": 0.007985,
-        "report_growth": -0.649903,
-        "manufacturer_count": 49,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "FRN",
-        "score": 0.993586,
-        "label": 1,
-        "report_count": 52676,
-        "injury_share": 0.003873,
-        "death_share": 0.000418,
-        "report_growth": -0.430825,
-        "manufacturer_count": 68,
-        "reason": "time since the last recall pushed the score upward"
-      }
-    ],
-    "2023 Q1": [
-      {
-        "code": "FPA",
-        "score": 0.999328,
-        "label": 1,
-        "report_count": 2953,
-        "injury_share": 0.0,
-        "death_share": 0.0,
-        "report_growth": 0.100634,
-        "manufacturer_count": 66,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "GEI",
-        "score": 0.999313,
-        "label": 1,
-        "report_count": 1760,
-        "injury_share": 0.194886,
-        "death_share": 0.002273,
-        "report_growth": 0.126761,
-        "manufacturer_count": 99,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "OWB",
-        "score": 0.998603,
-        "label": 1,
-        "report_count": 2012,
-        "injury_share": 0.0,
-        "death_share": 0.0,
-        "report_growth": 0.2686,
-        "manufacturer_count": 11,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "CBK",
-        "score": 0.998439,
-        "label": 1,
-        "report_count": 5239,
-        "injury_share": 0.036648,
-        "death_share": 0.006108,
-        "report_growth": 0.068966,
-        "manufacturer_count": 39,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "JWH",
-        "score": 0.998385,
-        "label": 1,
-        "report_count": 2239,
-        "injury_share": 0.787405,
-        "death_share": 0.0,
-        "report_growth": 0.156508,
-        "manufacturer_count": 33,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "FRN",
-        "score": 0.998058,
-        "label": 1,
-        "report_count": 46123,
-        "injury_share": 0.005442,
-        "death_share": 0.000304,
-        "report_growth": -0.124402,
-        "manufacturer_count": 63,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "DSP",
-        "score": 0.998011,
-        "label": 1,
-        "report_count": 2130,
-        "injury_share": 0.0,
-        "death_share": 0.012207,
-        "report_growth": 0.477115,
-        "manufacturer_count": 11,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "LXH",
-        "score": 0.996163,
+        "score": 0.994445,
         "label": 1,
         "report_count": 1549,
-        "injury_share": 0.0,
-        "death_share": 0.0,
-        "report_growth": 0.182443,
-        "manufacturer_count": 56,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "FMF",
-        "score": 0.995653,
-        "label": 1,
-        "report_count": 1505,
-        "injury_share": 0.0,
-        "death_share": 0.0,
-        "report_growth": 0.168478,
-        "manufacturer_count": 46,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "DZE",
-        "score": 0.990729,
-        "label": 1,
-        "report_count": 122728,
-        "injury_share": 0.992667,
-        "death_share": 0.0,
-        "report_growth": -0.080303,
-        "manufacturer_count": 45,
+        "death_share": null,
         "reason": "time since the last recall pushed the score upward"
       }
     ],
     "2023 Q2": [
       {
-        "code": "GEI",
-        "score": 0.999312,
-        "label": 1,
-        "report_count": 1772,
-        "injury_share": 0.217833,
-        "death_share": 0.0,
-        "report_growth": 0.006818,
-        "manufacturer_count": 99,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
         "code": "FPA",
-        "score": 0.999195,
+        "score": 0.999493,
         "label": 1,
         "report_count": 2997,
-        "injury_share": 0.039373,
         "death_share": 0.002336,
-        "report_growth": 0.0149,
-        "manufacturer_count": 73,
         "reason": "time since the last recall pushed the score upward"
       },
       {
         "code": "FRN",
-        "score": 0.999037,
+        "score": 0.999363,
         "label": 1,
         "report_count": 51871,
-        "injury_share": 0.003952,
         "death_share": 0.000655,
-        "report_growth": 0.124623,
-        "manufacturer_count": 49,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "OWB",
-        "score": 0.998537,
-        "label": 1,
-        "report_count": 1938,
-        "injury_share": 0.0,
-        "death_share": 0.0,
-        "report_growth": -0.036779,
-        "manufacturer_count": 10,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "JWH",
-        "score": 0.998054,
-        "label": 1,
-        "report_count": 2352,
-        "injury_share": 0.83801,
-        "death_share": 0.0,
-        "report_growth": 0.050469,
-        "manufacturer_count": 32,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "DSP",
-        "score": 0.998033,
-        "label": 1,
-        "report_count": 1685,
-        "injury_share": 0.0,
-        "death_share": 0.005935,
-        "report_growth": -0.20892,
-        "manufacturer_count": 14,
         "reason": "time since the last recall pushed the score upward"
       },
       {
         "code": "CBK",
-        "score": 0.997916,
+        "score": 0.999255,
         "label": 1,
         "report_count": 4858,
-        "injury_share": 0.027583,
         "death_share": 0.00494,
-        "report_growth": -0.072724,
-        "manufacturer_count": 36,
         "reason": "time since the last recall pushed the score upward"
       },
       {
-        "code": "LXH",
-        "score": 0.997115,
+        "code": "GEI",
+        "score": 0.999137,
         "label": 1,
-        "report_count": 1167,
-        "injury_share": 0.0,
-        "death_share": 0.0,
-        "report_growth": -0.246611,
-        "manufacturer_count": 59,
+        "report_count": 1772,
+        "death_share": null,
         "reason": "time since the last recall pushed the score upward"
+      },
+      {
+        "code": "DSP",
+        "score": 0.998249,
+        "label": 1,
+        "report_count": 1685,
+        "death_share": 0.005935,
+        "reason": "recent recall history pushed the score upward"
+      },
+      {
+        "code": "OWB",
+        "score": 0.997744,
+        "label": 1,
+        "report_count": 1938,
+        "death_share": null,
+        "reason": "recent recall history pushed the score upward"
       },
       {
         "code": "GCJ",
-        "score": 0.996804,
+        "score": 0.997715,
         "label": 1,
         "report_count": 1591,
-        "injury_share": 0.075424,
-        "death_share": 0.0,
-        "report_growth": 0.628454,
-        "manufacturer_count": 43,
+        "death_share": null,
         "reason": "time since the last recall pushed the score upward"
       },
       {
+        "code": "JWH",
+        "score": 0.996622,
+        "label": 1,
+        "report_count": 2352,
+        "death_share": null,
+        "reason": "recent recall history pushed the score upward"
+      },
+      {
         "code": "FMF",
-        "score": 0.995564,
+        "score": 0.995804,
         "label": 1,
         "report_count": 1247,
-        "injury_share": 0.0,
-        "death_share": 0.0,
-        "report_growth": -0.171429,
-        "manufacturer_count": 46,
+        "death_share": null,
+        "reason": "time since the last recall pushed the score upward"
+      },
+      {
+        "code": "NAY",
+        "score": 0.995211,
+        "label": 1,
+        "report_count": 4680,
+        "death_share": 0.003632,
         "reason": "time since the last recall pushed the score upward"
       }
     ],
     "2023 Q3": [
       {
-        "code": "FPA",
-        "score": 0.999361,
+        "code": "FRN",
+        "score": 0.999423,
         "label": 1,
-        "report_count": 2612,
-        "injury_share": 0.050536,
-        "death_share": 0.001914,
-        "report_growth": -0.128462,
-        "manufacturer_count": 75,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "GCJ",
-        "score": 0.999334,
-        "label": 1,
-        "report_count": 1549,
-        "injury_share": 0.0,
-        "death_share": 0.003228,
-        "report_growth": -0.026398,
-        "manufacturer_count": 53,
+        "report_count": 47079,
+        "death_share": 0.00051,
         "reason": "time since the last recall pushed the score upward"
       },
       {
         "code": "GEI",
-        "score": 0.999183,
+        "score": 0.999301,
         "label": 1,
         "report_count": 1775,
-        "injury_share": 0.188169,
         "death_share": 0.00338,
-        "report_growth": 0.001693,
-        "manufacturer_count": 100,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "FRN",
-        "score": 0.999095,
-        "label": 1,
-        "report_count": 47079,
-        "injury_share": 0.003101,
-        "death_share": 0.00051,
-        "report_growth": -0.092383,
-        "manufacturer_count": 75,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "EOQ",
-        "score": 0.998959,
-        "label": 1,
-        "report_count": 1336,
-        "injury_share": 0.106287,
-        "death_share": 0.006737,
-        "report_growth": 0.09329,
-        "manufacturer_count": 21,
         "reason": "time since the last recall pushed the score upward"
       },
       {
         "code": "JWH",
-        "score": 0.99895,
+        "score": 0.99906,
         "label": 1,
         "report_count": 2063,
-        "injury_share": 0.852157,
-        "death_share": 0.0,
-        "report_growth": -0.122874,
-        "manufacturer_count": 43,
+        "death_share": null,
         "reason": "time since the last recall pushed the score upward"
       },
       {
         "code": "CBK",
-        "score": 0.998439,
+        "score": 0.999031,
         "label": 1,
         "report_count": 8260,
-        "injury_share": 0.01937,
         "death_share": 0.004964,
-        "report_growth": 0.700288,
-        "manufacturer_count": 41,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "DSP",
-        "score": 0.998152,
-        "label": 1,
-        "report_count": 1569,
-        "injury_share": 0.0,
-        "death_share": 0.011472,
-        "report_growth": -0.068843,
-        "manufacturer_count": 10,
         "reason": "time since the last recall pushed the score upward"
       },
       {
         "code": "OWB",
-        "score": 0.998079,
+        "score": 0.998384,
         "label": 1,
         "report_count": 1754,
-        "injury_share": 0.0,
-        "death_share": 0.0,
-        "report_growth": -0.094943,
-        "manufacturer_count": 20,
+        "death_share": null,
+        "reason": "recent recall history pushed the score upward"
+      },
+      {
+        "code": "DSP",
+        "score": 0.998306,
+        "label": 1,
+        "report_count": 1569,
+        "death_share": 0.011472,
+        "reason": "recent recall history pushed the score upward"
+      },
+      {
+        "code": "GCJ",
+        "score": 0.997659,
+        "label": 1,
+        "report_count": 1549,
+        "death_share": 0.003228,
         "reason": "time since the last recall pushed the score upward"
       },
       {
-        "code": "FMI",
-        "score": 0.996748,
+        "code": "FPA",
+        "score": 0.997411,
         "label": 1,
-        "report_count": 1354,
-        "injury_share": 0.0,
-        "death_share": 0.0,
-        "report_growth": -0.002211,
-        "manufacturer_count": 59,
+        "report_count": 2612,
+        "death_share": 0.001914,
         "reason": "time since the last recall pushed the score upward"
+      },
+      {
+        "code": "DZE",
+        "score": 0.99669,
+        "label": 1,
+        "report_count": 134124,
+        "death_share": null,
+        "reason": "time since the last recall pushed the score upward"
+      },
+      {
+        "code": "GDW",
+        "score": 0.992673,
+        "label": 1,
+        "report_count": 3645,
+        "death_share": 0.005487,
+        "reason": "the injury share pushed the score upward"
       }
     ],
     "2023 Q4": [
       {
+        "code": "FRN",
+        "score": 0.999557,
+        "label": 1,
+        "report_count": 20765,
+        "death_share": 0.000963,
+        "reason": "time since the last recall pushed the score upward"
+      },
+      {
         "code": "FPA",
-        "score": 0.999334,
+        "score": 0.999328,
         "label": 1,
         "report_count": 2354,
-        "injury_share": 0.0,
         "death_share": 0.005523,
-        "report_growth": -0.098775,
-        "manufacturer_count": 62,
+        "reason": "recent recall history pushed the score upward"
+      },
+      {
+        "code": "CBK",
+        "score": 0.999258,
+        "label": 1,
+        "report_count": 6571,
+        "death_share": 0.005326,
         "reason": "time since the last recall pushed the score upward"
       },
       {
         "code": "GEI",
-        "score": 0.999232,
+        "score": 0.999054,
         "label": 1,
         "report_count": 1869,
-        "injury_share": 0.192081,
         "death_share": 0.004815,
-        "report_growth": 0.052958,
-        "manufacturer_count": 99,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "GCJ",
-        "score": 0.998969,
-        "label": 1,
-        "report_count": 1741,
-        "injury_share": 0.0,
-        "death_share": 0.002298,
-        "report_growth": 0.123951,
-        "manufacturer_count": 45,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "FRN",
-        "score": 0.998799,
-        "label": 1,
-        "report_count": 20765,
-        "injury_share": 0.006501,
-        "death_share": 0.000963,
-        "report_growth": -0.558933,
-        "manufacturer_count": 55,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "CBK",
-        "score": 0.998773,
-        "label": 1,
-        "report_count": 6571,
-        "injury_share": 0.022371,
-        "death_share": 0.005326,
-        "report_growth": -0.204479,
-        "manufacturer_count": 39,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "EOQ",
-        "score": 0.998291,
-        "label": 1,
-        "report_count": 1392,
-        "injury_share": 0.106322,
-        "death_share": 0.002874,
-        "report_growth": 0.041916,
-        "manufacturer_count": 16,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "JWH",
-        "score": 0.998223,
-        "label": 1,
-        "report_count": 2293,
-        "injury_share": 0.80942,
-        "death_share": 0.0,
-        "report_growth": 0.111488,
-        "manufacturer_count": 33,
         "reason": "time since the last recall pushed the score upward"
       },
       {
         "code": "DSP",
-        "score": 0.997852,
+        "score": 0.998496,
         "label": 1,
         "report_count": 1596,
-        "injury_share": 0.0,
         "death_share": 0.004386,
-        "report_growth": 0.017208,
-        "manufacturer_count": 14,
+        "reason": "recent recall history pushed the score upward"
+      },
+      {
+        "code": "EOQ",
+        "score": 0.998029,
+        "label": 1,
+        "report_count": 1392,
+        "death_share": 0.002874,
         "reason": "recent recall history pushed the score upward"
       },
       {
         "code": "OWB",
-        "score": 0.997762,
+        "score": 0.997571,
         "label": 1,
         "report_count": 1900,
-        "injury_share": 0.0,
         "death_share": 0.002105,
-        "report_growth": 0.083238,
-        "manufacturer_count": 16,
-        "reason": "time since the last recall pushed the score upward"
+        "reason": "recent recall history pushed the score upward"
+      },
+      {
+        "code": "JWH",
+        "score": 0.997566,
+        "label": 1,
+        "report_count": 2293,
+        "death_share": null,
+        "reason": "recent recall history pushed the score upward"
       },
       {
         "code": "NAY",
-        "score": 0.976197,
+        "score": 0.996143,
         "label": 1,
         "report_count": 2547,
-        "injury_share": 0.146054,
         "death_share": 0.00746,
-        "report_growth": 0.320373,
-        "manufacturer_count": 7,
         "reason": "time since the last recall pushed the score upward"
+      },
+      {
+        "code": "BZD",
+        "score": 0.994232,
+        "label": 1,
+        "report_count": 10365,
+        "death_share": 0.013411,
+        "reason": "the injury share pushed the score upward"
       }
     ],
     "2024 Q1": [
       {
-        "code": "GCJ",
-        "score": 0.999361,
-        "label": 1,
-        "report_count": 1725,
-        "injury_share": 0.0,
-        "death_share": 0.002319,
-        "report_growth": -0.00919,
-        "manufacturer_count": 52,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "GEI",
-        "score": 0.999324,
-        "label": 1,
-        "report_count": 2197,
-        "injury_share": 0.13564,
-        "death_share": 0.002731,
-        "report_growth": 0.175495,
-        "manufacturer_count": 99,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
         "code": "FRN",
-        "score": 0.99919,
+        "score": 0.999472,
         "label": 1,
         "report_count": 16850,
-        "injury_share": 0.010801,
         "death_share": 0.002552,
-        "report_growth": -0.188538,
-        "manufacturer_count": 69,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "JWH",
-        "score": 0.998808,
-        "label": 1,
-        "report_count": 2188,
-        "injury_share": 0.826325,
-        "death_share": 0.00457,
-        "report_growth": -0.045792,
-        "manufacturer_count": 32,
         "reason": "time since the last recall pushed the score upward"
       },
       {
         "code": "FPA",
-        "score": 0.998687,
+        "score": 0.999471,
         "label": 1,
         "report_count": 2243,
-        "injury_share": 0.062416,
-        "death_share": 0.0,
-        "report_growth": -0.047154,
-        "manufacturer_count": 62,
+        "death_share": null,
         "reason": "time since the last recall pushed the score upward"
       },
       {
-        "code": "OWB",
-        "score": 0.998537,
+        "code": "GEI",
+        "score": 0.999371,
         "label": 1,
-        "report_count": 2031,
-        "injury_share": 0.0,
-        "death_share": 0.0,
-        "report_growth": 0.068947,
-        "manufacturer_count": 12,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "EOQ",
-        "score": 0.998499,
-        "label": 1,
-        "report_count": 1466,
-        "injury_share": 0.093452,
-        "death_share": 0.004775,
-        "report_growth": 0.053161,
-        "manufacturer_count": 16,
+        "report_count": 2197,
+        "death_share": 0.002731,
         "reason": "time since the last recall pushed the score upward"
       },
       {
         "code": "LXH",
-        "score": 0.997846,
+        "score": 0.999014,
         "label": 1,
         "report_count": 1394,
-        "injury_share": 0.0,
-        "death_share": 0.0,
-        "report_growth": 0.194516,
-        "manufacturer_count": 61,
-        "reason": "time since the last recall pushed the score upward"
+        "death_share": null,
+        "reason": "recent recall history pushed the score upward"
       },
       {
         "code": "CBK",
-        "score": 0.996913,
+        "score": 0.99898,
         "label": 1,
         "report_count": 6741,
-        "injury_share": 0.026554,
         "death_share": 0.006527,
-        "report_growth": 0.025871,
-        "manufacturer_count": 33,
         "reason": "time since the last recall pushed the score upward"
       },
       {
+        "code": "JWH",
+        "score": 0.998667,
+        "label": 1,
+        "report_count": 2188,
+        "death_share": 0.00457,
+        "reason": "recent recall history pushed the score upward"
+      },
+      {
+        "code": "EOQ",
+        "score": 0.998641,
+        "label": 1,
+        "report_count": 1466,
+        "death_share": 0.004775,
+        "reason": "time since the last recall pushed the score upward"
+      },
+      {
+        "code": "OWB",
+        "score": 0.998128,
+        "label": 1,
+        "report_count": 2031,
+        "death_share": null,
+        "reason": "recent recall history pushed the score upward"
+      },
+      {
         "code": "DSP",
-        "score": 0.99537,
+        "score": 0.997515,
         "label": 1,
         "report_count": 1750,
-        "injury_share": 0.0,
         "death_share": 0.002286,
-        "report_growth": 0.096491,
-        "manufacturer_count": 14,
+        "reason": "recent recall history pushed the score upward"
+      },
+      {
+        "code": "DZE",
+        "score": 0.994736,
+        "label": 1,
+        "report_count": 141558,
+        "death_share": null,
         "reason": "time since the last recall pushed the score upward"
       }
     ],
     "2024 Q2": [
       {
-        "code": "GCJ",
-        "score": 0.999361,
-        "label": 1,
-        "report_count": 1637,
-        "injury_share": 0.0,
-        "death_share": 0.0,
-        "report_growth": -0.051014,
-        "manufacturer_count": 49,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
         "code": "GEI",
-        "score": 0.999321,
+        "score": 0.999501,
         "label": 1,
         "report_count": 2069,
-        "injury_share": 0.144998,
         "death_share": 0.002417,
-        "report_growth": -0.058261,
-        "manufacturer_count": 99,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "FPA",
-        "score": 0.999162,
-        "label": 1,
-        "report_count": 13887,
-        "injury_share": 0.056888,
-        "death_share": 0.000288,
-        "report_growth": 5.191262,
-        "manufacturer_count": 68,
         "reason": "time since the last recall pushed the score upward"
       },
       {
         "code": "FRN",
-        "score": 0.999162,
+        "score": 0.999449,
         "label": 1,
         "report_count": 14359,
-        "injury_share": 0.014346,
         "death_share": 0.001811,
-        "report_growth": -0.147834,
-        "manufacturer_count": 73,
+        "reason": "time since the last recall pushed the score upward"
+      },
+      {
+        "code": "FPA",
+        "score": 0.999128,
+        "label": 1,
+        "report_count": 13887,
+        "death_share": 0.000288,
         "reason": "time since the last recall pushed the score upward"
       },
       {
         "code": "CBK",
-        "score": 0.999156,
+        "score": 0.999084,
         "label": 1,
         "report_count": 4219,
-        "injury_share": 0.087699,
         "death_share": 0.01351,
-        "report_growth": -0.374128,
-        "manufacturer_count": 40,
         "reason": "time since the last recall pushed the score upward"
       },
       {
         "code": "EOQ",
-        "score": 0.998637,
+        "score": 0.998853,
         "label": 1,
         "report_count": 1428,
-        "injury_share": 0.132353,
         "death_share": 0.006303,
-        "report_growth": -0.025921,
-        "manufacturer_count": 16,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "JWH",
-        "score": 0.99852,
-        "label": 1,
-        "report_count": 2933,
-        "injury_share": 0.888851,
-        "death_share": 0.0,
-        "report_growth": 0.340494,
-        "manufacturer_count": 35,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "OWB",
-        "score": 0.998417,
-        "label": 1,
-        "report_count": 1723,
-        "injury_share": 0.0,
-        "death_share": 0.0,
-        "report_growth": -0.151649,
-        "manufacturer_count": 15,
         "reason": "time since the last recall pushed the score upward"
       },
       {
         "code": "LXH",
-        "score": 0.99776,
+        "score": 0.998724,
         "label": 1,
         "report_count": 2131,
-        "injury_share": 0.0,
-        "death_share": 0.0,
-        "report_growth": 0.528694,
-        "manufacturer_count": 55,
-        "reason": "time since the last recall pushed the score upward"
+        "death_share": null,
+        "reason": "recent recall history pushed the score upward"
+      },
+      {
+        "code": "OWB",
+        "score": 0.998384,
+        "label": 1,
+        "report_count": 1723,
+        "death_share": null,
+        "reason": "recent recall history pushed the score upward"
       },
       {
         "code": "DSP",
-        "score": 0.997577,
+        "score": 0.998248,
         "label": 1,
         "report_count": 1797,
-        "injury_share": 0.0,
         "death_share": 0.005008,
-        "report_growth": 0.026857,
-        "manufacturer_count": 19,
+        "reason": "recent recall history pushed the score upward"
+      },
+      {
+        "code": "GCJ",
+        "score": 0.997443,
+        "label": 1,
+        "report_count": 1637,
+        "death_share": null,
         "reason": "time since the last recall pushed the score upward"
+      },
+      {
+        "code": "JWH",
+        "score": 0.996725,
+        "label": 1,
+        "report_count": 2933,
+        "death_share": null,
+        "reason": "recent recall history pushed the score upward"
       }
     ],
     "2024 Q3": [
       {
-        "code": "GEI",
-        "score": 0.999211,
-        "label": 1,
-        "report_count": 1902,
-        "injury_share": 0.169821,
-        "death_share": 0.002629,
-        "report_growth": -0.080715,
-        "manufacturer_count": 99,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "FPA",
-        "score": 0.999163,
-        "label": 1,
-        "report_count": 19124,
-        "injury_share": 0.075978,
-        "death_share": 0.0,
-        "report_growth": 0.377115,
-        "manufacturer_count": 72,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
         "code": "FRN",
-        "score": 0.999119,
+        "score": 0.999472,
         "label": 1,
         "report_count": 12485,
-        "injury_share": 0.011053,
         "death_share": 0.001201,
-        "report_growth": -0.13051,
-        "manufacturer_count": 92,
         "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "GCJ",
-        "score": 0.998785,
-        "label": 1,
-        "report_count": 1446,
-        "injury_share": 0.0,
-        "death_share": 0.0,
-        "report_growth": -0.116677,
-        "manufacturer_count": 40,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "JWH",
-        "score": 0.998731,
-        "label": 1,
-        "report_count": 2812,
-        "injury_share": 0.922831,
-        "death_share": 0.0,
-        "report_growth": -0.041255,
-        "manufacturer_count": 32,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "EOQ",
-        "score": 0.998458,
-        "label": 1,
-        "report_count": 1497,
-        "injury_share": 0.101536,
-        "death_share": 0.008684,
-        "report_growth": 0.048319,
-        "manufacturer_count": 18,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "OWB",
-        "score": 0.998173,
-        "label": 1,
-        "report_count": 2050,
-        "injury_share": 0.0,
-        "death_share": 0.0,
-        "report_growth": 0.189785,
-        "manufacturer_count": 19,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "BSZ",
-        "score": 0.998158,
-        "label": 1,
-        "report_count": 1605,
-        "injury_share": 0.0,
-        "death_share": 0.0,
-        "report_growth": 0.085193,
-        "manufacturer_count": 7,
-        "reason": "recent recall history pushed the score upward"
       },
       {
         "code": "LXH",
-        "score": 0.997727,
+        "score": 0.999464,
         "label": 1,
         "report_count": 1447,
-        "injury_share": 0.0,
-        "death_share": 0.0,
-        "report_growth": -0.320976,
-        "manufacturer_count": 51,
+        "death_share": null,
         "reason": "time since the last recall pushed the score upward"
       },
-      {
-        "code": "DSP",
-        "score": 0.997467,
-        "label": 1,
-        "report_count": 1870,
-        "injury_share": 0.0,
-        "death_share": 0.007487,
-        "report_growth": 0.040623,
-        "manufacturer_count": 20,
-        "reason": "time since the last recall pushed the score upward"
-      }
-    ],
-    "2024 Q4": [
       {
         "code": "GEI",
-        "score": 0.999235,
+        "score": 0.999358,
         "label": 1,
-        "report_count": 1730,
-        "injury_share": 0.152601,
-        "death_share": 0.004046,
-        "report_growth": -0.090431,
-        "manufacturer_count": 99,
-        "reason": "time since the last recall pushed the score upward"
-      },
-      {
-        "code": "FRN",
-        "score": 0.999112,
-        "label": 1,
-        "report_count": 14037,
-        "injury_share": 0.013251,
-        "death_share": 0.002066,
-        "report_growth": 0.124309,
-        "manufacturer_count": 89,
+        "report_count": 1902,
+        "death_share": 0.002629,
         "reason": "time since the last recall pushed the score upward"
       },
       {
         "code": "FPA",
-        "score": 0.999028,
+        "score": 0.999269,
         "label": 1,
-        "report_count": 11955,
-        "injury_share": 0.112756,
-        "death_share": 0.000502,
-        "report_growth": -0.374869,
-        "manufacturer_count": 83,
+        "report_count": 19124,
+        "death_share": null,
         "reason": "time since the last recall pushed the score upward"
       },
       {
         "code": "JWH",
-        "score": 0.998224,
+        "score": 0.998897,
         "label": 1,
-        "report_count": 2895,
-        "injury_share": 0.901554,
-        "death_share": 0.0,
-        "report_growth": 0.029516,
-        "manufacturer_count": 35,
-        "reason": "time since the last recall pushed the score upward"
+        "report_count": 2812,
+        "death_share": null,
+        "reason": "recent recall history pushed the score upward"
       },
       {
-        "code": "BSZ",
-        "score": 0.998194,
+        "code": "GCJ",
+        "score": 0.99882,
         "label": 1,
-        "report_count": 1557,
-        "injury_share": 0.0,
-        "death_share": 0.0,
-        "report_growth": -0.029907,
-        "manufacturer_count": 10,
-        "reason": "time since the last recall pushed the score upward"
+        "report_count": 1446,
+        "death_share": null,
+        "reason": "recent recall history pushed the score upward"
       },
       {
-        "code": "OWB",
-        "score": 0.997762,
+        "code": "EOQ",
+        "score": 0.998641,
         "label": 1,
-        "report_count": 2138,
-        "injury_share": 0.0,
-        "death_share": 0.001871,
-        "report_growth": 0.042927,
-        "manufacturer_count": 15,
+        "report_count": 1497,
+        "death_share": 0.008684,
         "reason": "time since the last recall pushed the score upward"
       },
       {
         "code": "CBK",
-        "score": 0.997682,
+        "score": 0.998487,
         "label": 1,
-        "report_count": 4894,
-        "injury_share": 0.0,
-        "death_share": 0.004495,
-        "report_growth": 0.091923,
-        "manufacturer_count": 31,
+        "report_count": 4482,
+        "death_share": 0.009594,
         "reason": "time since the last recall pushed the score upward"
       },
       {
-        "code": "NAY",
-        "score": 0.997373,
+        "code": "OWB",
+        "score": 0.998421,
         "label": 1,
-        "report_count": 3671,
-        "injury_share": 0.148461,
-        "death_share": 0.00681,
-        "report_growth": 0.115466,
-        "manufacturer_count": 6,
+        "report_count": 2050,
+        "death_share": null,
+        "reason": "recent recall history pushed the score upward"
+      },
+      {
+        "code": "BSZ",
+        "score": 0.997045,
+        "label": 1,
+        "report_count": 1605,
+        "death_share": null,
+        "reason": "recent recall history pushed the score upward"
+      }
+    ],
+    "2024 Q4": [
+      {
+        "code": "FRN",
+        "score": 0.999406,
+        "label": 1,
+        "report_count": 14037,
+        "death_share": 0.002066,
         "reason": "time since the last recall pushed the score upward"
+      },
+      {
+        "code": "GEI",
+        "score": 0.999379,
+        "label": 1,
+        "report_count": 1730,
+        "death_share": 0.004046,
+        "reason": "time since the last recall pushed the score upward"
+      },
+      {
+        "code": "FPA",
+        "score": 0.999338,
+        "label": 1,
+        "report_count": 11955,
+        "death_share": 0.000502,
+        "reason": "time since the last recall pushed the score upward"
+      },
+      {
+        "code": "EOQ",
+        "score": 0.998474,
+        "label": 1,
+        "report_count": 1660,
+        "death_share": 0.005422,
+        "reason": "recent recall history pushed the score upward"
+      },
+      {
+        "code": "BSZ",
+        "score": 0.99808,
+        "label": 1,
+        "report_count": 1557,
+        "death_share": null,
+        "reason": "recent recall history pushed the score upward"
+      },
+      {
+        "code": "OWB",
+        "score": 0.997571,
+        "label": 1,
+        "report_count": 2138,
+        "death_share": 0.001871,
+        "reason": "recent recall history pushed the score upward"
+      },
+      {
+        "code": "JWH",
+        "score": 0.997187,
+        "label": 1,
+        "report_count": 2895,
+        "death_share": null,
+        "reason": "recent recall history pushed the score upward"
+      },
+      {
+        "code": "CBK",
+        "score": 0.996945,
+        "label": 1,
+        "report_count": 4894,
+        "death_share": 0.004495,
+        "reason": "recent recall history pushed the score upward"
       },
       {
         "code": "DZE",
-        "score": 0.995058,
+        "score": 0.995754,
         "label": 1,
         "report_count": 216155,
-        "injury_share": 0.998062,
-        "death_share": 0.0,
-        "report_growth": 0.191488,
-        "manufacturer_count": 63,
+        "death_share": null,
         "reason": "time since the last recall pushed the score upward"
       },
       {
-        "code": "FOZ",
-        "score": 0.993783,
+        "code": "GDW",
+        "score": 0.995115,
         "label": 1,
-        "report_count": 1403,
-        "injury_share": 0.0,
-        "death_share": 0.0,
-        "report_growth": 0.145306,
-        "manufacturer_count": 51,
-        "reason": "time since the last recall pushed the score upward"
+        "report_count": 3047,
+        "death_share": 0.005251,
+        "reason": "the injury share pushed the score upward"
       }
     ]
   },
-  "leakage_guard": "Every feature_date_max is before label_window_start for every row."
+  "predictions": [
+    {
+      "quarter": "2023 Q1",
+      "code": "DZE",
+      "label": 1,
+      "model": 0.9957984387388178,
+      "history": 0.8045553490154609,
+      "prior_recall_count": 1,
+      "report_count": 122728
+    },
+    {
+      "quarter": "2023 Q1",
+      "code": "QBJ",
+      "label": 0,
+      "model": 0.5795480795091881,
+      "history": 0.9093765002656433,
+      "prior_recall_count": 0,
+      "report_count": 69621
+    },
+    {
+      "quarter": "2023 Q1",
+      "code": "OZP",
+      "label": 0,
+      "model": 0.033166634252126174,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 48392
+    },
+    {
+      "quarter": "2023 Q1",
+      "code": "FRN",
+      "label": 1,
+      "model": 0.9994574291467103,
+      "history": 0.9992716012239478,
+      "prior_recall_count": 5,
+      "report_count": 46123
+    },
+    {
+      "quarter": "2023 Q1",
+      "code": "QFG",
+      "label": 1,
+      "model": 0.83782319486373,
+      "history": 0.6373056094442506,
+      "prior_recall_count": 1,
+      "report_count": 43185
+    },
+    {
+      "quarter": "2023 Q1",
+      "code": "MDS",
+      "label": 0,
+      "model": 0.019555277675181747,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 10368
+    },
+    {
+      "quarter": "2023 Q1",
+      "code": "OYC",
+      "label": 0,
+      "model": 0.022197905085141842,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 8957
+    },
+    {
+      "quarter": "2023 Q1",
+      "code": "OZO",
+      "label": 0,
+      "model": 0.03439471879915332,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 8586
+    },
+    {
+      "quarter": "2023 Q1",
+      "code": "QLG",
+      "label": 1,
+      "model": 0.8251084621383478,
+      "history": 0.9093765002656433,
+      "prior_recall_count": 0,
+      "report_count": 8348
+    },
+    {
+      "quarter": "2023 Q1",
+      "code": "FTR",
+      "label": 0,
+      "model": 0.005241856082168326,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 7529
+    },
+    {
+      "quarter": "2023 Q1",
+      "code": "DTB",
+      "label": 0,
+      "model": 0.0013251709939194308,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 6159
+    },
+    {
+      "quarter": "2023 Q1",
+      "code": "LZG",
+      "label": 0,
+      "model": 0.9512556085524806,
+      "history": 0.6990735856978567,
+      "prior_recall_count": 1,
+      "report_count": 6119
+    },
+    {
+      "quarter": "2023 Q1",
+      "code": "BZD",
+      "label": 1,
+      "model": 0.9784833044994994,
+      "history": 0.7185022663302308,
+      "prior_recall_count": 1,
+      "report_count": 5979
+    },
+    {
+      "quarter": "2023 Q1",
+      "code": "LGW",
+      "label": 0,
+      "model": 0.0014784679324182015,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 5941
+    },
+    {
+      "quarter": "2023 Q1",
+      "code": "LWS",
+      "label": 0,
+      "model": 0.001152953721333006,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 5910
+    },
+    {
+      "quarter": "2023 Q1",
+      "code": "CBK",
+      "label": 1,
+      "model": 0.9988955697123049,
+      "history": 0.9991602217712473,
+      "prior_recall_count": 8,
+      "report_count": 5239
+    },
+    {
+      "quarter": "2023 Q1",
+      "code": "NVN",
+      "label": 0,
+      "model": 0.0012898586939484608,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 4515
+    },
+    {
+      "quarter": "2023 Q1",
+      "code": "GDW",
+      "label": 1,
+      "model": 0.8761442091218686,
+      "history": 0.8721133167171584,
+      "prior_recall_count": 1,
+      "report_count": 3449
+    },
+    {
+      "quarter": "2023 Q1",
+      "code": "MKJ",
+      "label": 0,
+      "model": 0.010141009432186196,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 3419
+    },
+    {
+      "quarter": "2023 Q1",
+      "code": "LWP",
+      "label": 0,
+      "model": 0.0012802754235900458,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 3287
+    },
+    {
+      "quarter": "2023 Q1",
+      "code": "PZE",
+      "label": 0,
+      "model": 0.007149509109710181,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 3194
+    },
+    {
+      "quarter": "2023 Q1",
+      "code": "MVK",
+      "label": 0,
+      "model": 0.003652989537350046,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 3133
+    },
+    {
+      "quarter": "2023 Q1",
+      "code": "MGB",
+      "label": 0,
+      "model": 0.002506327702490217,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 3037
+    },
+    {
+      "quarter": "2023 Q1",
+      "code": "DSQ",
+      "label": 0,
+      "model": 0.01418671508657005,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 3030
+    },
+    {
+      "quarter": "2023 Q1",
+      "code": "FPA",
+      "label": 1,
+      "model": 0.9986984425001243,
+      "history": 0.9991777027244659,
+      "prior_recall_count": 8,
+      "report_count": 2953
+    },
+    {
+      "quarter": "2023 Q1",
+      "code": "FWM",
+      "label": 0,
+      "model": 0.002222289298056866,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 2937
+    },
+    {
+      "quarter": "2023 Q1",
+      "code": "FDS",
+      "label": 1,
+      "model": 0.5375565251211143,
+      "history": 0.7629614599859491,
+      "prior_recall_count": 1,
+      "report_count": 2828
+    },
+    {
+      "quarter": "2023 Q1",
+      "code": "PKU",
+      "label": 0,
+      "model": 0.05413556261431913,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 2785
+    },
+    {
+      "quarter": "2023 Q1",
+      "code": "NIK",
+      "label": 0,
+      "model": 0.0021644726730203354,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 2680
+    },
+    {
+      "quarter": "2023 Q1",
+      "code": "FDF",
+      "label": 1,
+      "model": 0.298609351944157,
+      "history": 0.7629614599859491,
+      "prior_recall_count": 1,
+      "report_count": 2560
+    },
+    {
+      "quarter": "2023 Q1",
+      "code": "JWH",
+      "label": 1,
+      "model": 0.9973956829760636,
+      "history": 0.9991777027244659,
+      "prior_recall_count": 8,
+      "report_count": 2239
+    },
+    {
+      "quarter": "2023 Q1",
+      "code": "DSP",
+      "label": 1,
+      "model": 0.9977774626098257,
+      "history": 0.9992716012239478,
+      "prior_recall_count": 8,
+      "report_count": 2130
+    },
+    {
+      "quarter": "2023 Q1",
+      "code": "NBW",
+      "label": 1,
+      "model": 0.9630379591520191,
+      "history": 0.5523535109626414,
+      "prior_recall_count": 1,
+      "report_count": 2095
+    },
+    {
+      "quarter": "2023 Q1",
+      "code": "FTL",
+      "label": 1,
+      "model": 0.1666935996031497,
+      "history": 0.8335731206262775,
+      "prior_recall_count": 1,
+      "report_count": 2019
+    },
+    {
+      "quarter": "2023 Q1",
+      "code": "OWB",
+      "label": 1,
+      "model": 0.9980224507176874,
+      "history": 0.9992716012239478,
+      "prior_recall_count": 10,
+      "report_count": 2012
+    },
+    {
+      "quarter": "2023 Q1",
+      "code": "NVY",
+      "label": 0,
+      "model": 0.002348446708243566,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 1962
+    },
+    {
+      "quarter": "2023 Q1",
+      "code": "NPT",
+      "label": 0,
+      "model": 0.04033825226317215,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 1957
+    },
+    {
+      "quarter": "2023 Q1",
+      "code": "NVZ",
+      "label": 0,
+      "model": 0.002482647814485787,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 1801
+    },
+    {
+      "quarter": "2023 Q1",
+      "code": "GEI",
+      "label": 1,
+      "model": 0.999176224265005,
+      "history": 0.9940058396401765,
+      "prior_recall_count": 7,
+      "report_count": 1760
+    },
+    {
+      "quarter": "2023 Q1",
+      "code": "QKP",
+      "label": 0,
+      "model": 0.15079911972210702,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 1748
+    },
+    {
+      "quarter": "2023 Q1",
+      "code": "NAY",
+      "label": 1,
+      "model": 0.9947613010135146,
+      "history": 0.9992716012239478,
+      "prior_recall_count": 6,
+      "report_count": 1742
+    },
+    {
+      "quarter": "2023 Q1",
+      "code": "HHS",
+      "label": 0,
+      "model": 0.011850398985302614,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 1731
+    },
+    {
+      "quarter": "2023 Q1",
+      "code": "FET",
+      "label": 1,
+      "model": 0.7163686696032063,
+      "history": 0.7478153994904193,
+      "prior_recall_count": 0,
+      "report_count": 1700
+    },
+    {
+      "quarter": "2023 Q1",
+      "code": "QJR",
+      "label": 0,
+      "model": 0.08808216040137161,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 1693
+    },
+    {
+      "quarter": "2023 Q1",
+      "code": "LXH",
+      "label": 1,
+      "model": 0.9944450369655681,
+      "history": 0.9663249665433042,
+      "prior_recall_count": 3,
+      "report_count": 1549
+    },
+    {
+      "quarter": "2023 Q1",
+      "code": "FMF",
+      "label": 1,
+      "model": 0.9911723072186001,
+      "history": 0.9789595653296254,
+      "prior_recall_count": 3,
+      "report_count": 1505
+    },
+    {
+      "quarter": "2023 Q1",
+      "code": "MCM",
+      "label": 0,
+      "model": 0.0024093855502968597,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 1470
+    },
+    {
+      "quarter": "2023 Q1",
+      "code": "LPH",
+      "label": 1,
+      "model": 0.9197887674203087,
+      "history": 0.9921646938879221,
+      "prior_recall_count": 4,
+      "report_count": 1318
+    },
+    {
+      "quarter": "2023 Q1",
+      "code": "HTO",
+      "label": 1,
+      "model": 0.7902484039202508,
+      "history": 0.5866350759855635,
+      "prior_recall_count": 1,
+      "report_count": 1228
+    },
+    {
+      "quarter": "2023 Q1",
+      "code": "GAM",
+      "label": 1,
+      "model": 0.9813203383134359,
+      "history": 0.9658875912118238,
+      "prior_recall_count": 2,
+      "report_count": 1190
+    },
+    {
+      "quarter": "2023 Q2",
+      "code": "DZE",
+      "label": 0,
+      "model": 0.9561442799547086,
+      "history": 0.7194252770298905,
+      "prior_recall_count": 2,
+      "report_count": 143880
+    },
+    {
+      "quarter": "2023 Q2",
+      "code": "QBJ",
+      "label": 0,
+      "model": 0.5075475939405013,
+      "history": 0.6288791446885419,
+      "prior_recall_count": 0,
+      "report_count": 60576
+    },
+    {
+      "quarter": "2023 Q2",
+      "code": "FRN",
+      "label": 1,
+      "model": 0.9993627381183621,
+      "history": 0.9991602217712473,
+      "prior_recall_count": 7,
+      "report_count": 51871
+    },
+    {
+      "quarter": "2023 Q2",
+      "code": "QFG",
+      "label": 1,
+      "model": 0.8772068578325198,
+      "history": 0.6727075766246187,
+      "prior_recall_count": 1,
+      "report_count": 45822
+    },
+    {
+      "quarter": "2023 Q2",
+      "code": "OZP",
+      "label": 0,
+      "model": 0.006442037282486903,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 34158
+    },
+    {
+      "quarter": "2023 Q2",
+      "code": "QLG",
+      "label": 1,
+      "model": 0.03268620991913573,
+      "history": 0.6373056094442506,
+      "prior_recall_count": 1,
+      "report_count": 11161
+    },
+    {
+      "quarter": "2023 Q2",
+      "code": "LGW",
+      "label": 0,
+      "model": 0.0013724677209972147,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 9751
+    },
+    {
+      "quarter": "2023 Q2",
+      "code": "OZO",
+      "label": 0,
+      "model": 0.004366746864548723,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 8635
+    },
+    {
+      "quarter": "2023 Q2",
+      "code": "FTR",
+      "label": 0,
+      "model": 0.0025741524972075253,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 7208
+    },
+    {
+      "quarter": "2023 Q2",
+      "code": "DTB",
+      "label": 0,
+      "model": 0.0021541608128367367,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 6855
+    },
+    {
+      "quarter": "2023 Q2",
+      "code": "LWS",
+      "label": 0,
+      "model": 0.0012276877339355186,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 6253
+    },
+    {
+      "quarter": "2023 Q2",
+      "code": "OYC",
+      "label": 0,
+      "model": 0.007121018506214652,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 5343
+    },
+    {
+      "quarter": "2023 Q2",
+      "code": "LZG",
+      "label": 0,
+      "model": 0.9640075688101575,
+      "history": 0.749815849356404,
+      "prior_recall_count": 1,
+      "report_count": 5273
+    },
+    {
+      "quarter": "2023 Q2",
+      "code": "NVN",
+      "label": 0,
+      "model": 0.0010918328098715605,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 4902
+    },
+    {
+      "quarter": "2023 Q2",
+      "code": "CBK",
+      "label": 1,
+      "model": 0.9992552411037758,
+      "history": 0.9992716012239478,
+      "prior_recall_count": 10,
+      "report_count": 4858
+    },
+    {
+      "quarter": "2023 Q2",
+      "code": "NAY",
+      "label": 1,
+      "model": 0.9952106244571388,
+      "history": 0.9992716012239478,
+      "prior_recall_count": 6,
+      "report_count": 4680
+    },
+    {
+      "quarter": "2023 Q2",
+      "code": "BZD",
+      "label": 1,
+      "model": 0.9946186633817279,
+      "history": 0.9203256106885935,
+      "prior_recall_count": 3,
+      "report_count": 4277
+    },
+    {
+      "quarter": "2023 Q2",
+      "code": "GDW",
+      "label": 1,
+      "model": 0.9834953344685122,
+      "history": 0.7084768156481064,
+      "prior_recall_count": 1,
+      "report_count": 3910
+    },
+    {
+      "quarter": "2023 Q2",
+      "code": "DSQ",
+      "label": 0,
+      "model": 0.021937593405875914,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 3481
+    },
+    {
+      "quarter": "2023 Q2",
+      "code": "MKJ",
+      "label": 0,
+      "model": 0.009416092688009439,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 3440
+    },
+    {
+      "quarter": "2023 Q2",
+      "code": "LWP",
+      "label": 0,
+      "model": 0.0013779614886808463,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 3315
+    },
+    {
+      "quarter": "2023 Q2",
+      "code": "MGB",
+      "label": 0,
+      "model": 0.0021014161895682297,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 3303
+    },
+    {
+      "quarter": "2023 Q2",
+      "code": "MVK",
+      "label": 0,
+      "model": 0.0035562944005299883,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 3269
+    },
+    {
+      "quarter": "2023 Q2",
+      "code": "FPA",
+      "label": 1,
+      "model": 0.9994925185993188,
+      "history": 0.9991799494483558,
+      "prior_recall_count": 8,
+      "report_count": 2997
+    },
+    {
+      "quarter": "2023 Q2",
+      "code": "FWM",
+      "label": 0,
+      "model": 0.0019904577434136307,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 2812
+    },
+    {
+      "quarter": "2023 Q2",
+      "code": "NIK",
+      "label": 0,
+      "model": 0.0021644726730203354,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 2808
+    },
+    {
+      "quarter": "2023 Q2",
+      "code": "PZE",
+      "label": 0,
+      "model": 0.003917807206572332,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 2729
+    },
+    {
+      "quarter": "2023 Q2",
+      "code": "FDF",
+      "label": 1,
+      "model": 0.19978240606877706,
+      "history": 0.8491508234328727,
+      "prior_recall_count": 0,
+      "report_count": 2598
+    },
+    {
+      "quarter": "2023 Q2",
+      "code": "JWH",
+      "label": 1,
+      "model": 0.9966215219095961,
+      "history": 0.9991602217712473,
+      "prior_recall_count": 5,
+      "report_count": 2352
+    },
+    {
+      "quarter": "2023 Q2",
+      "code": "FDS",
+      "label": 1,
+      "model": 0.5827208850645669,
+      "history": 0.8491508234328727,
+      "prior_recall_count": 0,
+      "report_count": 2137
+    },
+    {
+      "quarter": "2023 Q2",
+      "code": "FTL",
+      "label": 0,
+      "model": 0.0847620518864901,
+      "history": 0.593255290338698,
+      "prior_recall_count": 1,
+      "report_count": 2087
+    },
+    {
+      "quarter": "2023 Q2",
+      "code": "NPT",
+      "label": 0,
+      "model": 0.03665358521126698,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 2027
+    },
+    {
+      "quarter": "2023 Q2",
+      "code": "NVZ",
+      "label": 0,
+      "model": 0.0021200375984290667,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 1940
+    },
+    {
+      "quarter": "2023 Q2",
+      "code": "OWB",
+      "label": 1,
+      "model": 0.997743842312766,
+      "history": 0.9991602217712473,
+      "prior_recall_count": 13,
+      "report_count": 1938
+    },
+    {
+      "quarter": "2023 Q2",
+      "code": "NVY",
+      "label": 0,
+      "model": 0.0025260997491902606,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 1901
+    },
+    {
+      "quarter": "2023 Q2",
+      "code": "FET",
+      "label": 1,
+      "model": 0.7493508943439382,
+      "history": 0.7478153994904193,
+      "prior_recall_count": 0,
+      "report_count": 1880
+    },
+    {
+      "quarter": "2023 Q2",
+      "code": "NBW",
+      "label": 1,
+      "model": 0.9908919245215483,
+      "history": 0.7974472316827478,
+      "prior_recall_count": 0,
+      "report_count": 1798
+    },
+    {
+      "quarter": "2023 Q2",
+      "code": "GEI",
+      "label": 1,
+      "model": 0.9991367317269926,
+      "history": 0.9992716012239478,
+      "prior_recall_count": 9,
+      "report_count": 1772
+    },
+    {
+      "quarter": "2023 Q2",
+      "code": "DSP",
+      "label": 1,
+      "model": 0.9982488392636638,
+      "history": 0.9992716012239478,
+      "prior_recall_count": 10,
+      "report_count": 1685
+    },
+    {
+      "quarter": "2023 Q2",
+      "code": "GCJ",
+      "label": 1,
+      "model": 0.9977151857114575,
+      "history": 0.9667541703773486,
+      "prior_recall_count": 3,
+      "report_count": 1591
+    },
+    {
+      "quarter": "2023 Q2",
+      "code": "MCM",
+      "label": 0,
+      "model": 0.002505232720902559,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 1411
+    },
+    {
+      "quarter": "2023 Q2",
+      "code": "FMI",
+      "label": 1,
+      "model": 0.9779340997172877,
+      "history": 0.7974472316827478,
+      "prior_recall_count": 0,
+      "report_count": 1357
+    },
+    {
+      "quarter": "2023 Q2",
+      "code": "PKU",
+      "label": 0,
+      "model": 0.07052628040306091,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 1330
+    },
+    {
+      "quarter": "2023 Q2",
+      "code": "LPH",
+      "label": 1,
+      "model": 0.9521561735900801,
+      "history": 0.9685165852903832,
+      "prior_recall_count": 4,
+      "report_count": 1325
+    },
+    {
+      "quarter": "2023 Q2",
+      "code": "BSZ",
+      "label": 1,
+      "model": 0.7955444987721871,
+      "history": 0.9643415700696817,
+      "prior_recall_count": 2,
+      "report_count": 1258
+    },
+    {
+      "quarter": "2023 Q2",
+      "code": "FMF",
+      "label": 1,
+      "model": 0.995803827576334,
+      "history": 0.6714766446026481,
+      "prior_recall_count": 2,
+      "report_count": 1247
+    },
+    {
+      "quarter": "2023 Q2",
+      "code": "EOQ",
+      "label": 1,
+      "model": 0.9380280487475214,
+      "history": 0.7629614599859491,
+      "prior_recall_count": 1,
+      "report_count": 1222
+    },
+    {
+      "quarter": "2023 Q2",
+      "code": "EZW",
+      "label": 0,
+      "model": 0.002882268296289132,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 1204
+    },
+    {
+      "quarter": "2023 Q2",
+      "code": "JKA",
+      "label": 1,
+      "model": 0.8817540369449515,
+      "history": 0.9810142346274797,
+      "prior_recall_count": 2,
+      "report_count": 1192
+    },
+    {
+      "quarter": "2023 Q2",
+      "code": "LXH",
+      "label": 1,
+      "model": 0.9935680567774536,
+      "history": 0.8940534476898083,
+      "prior_recall_count": 1,
+      "report_count": 1167
+    },
+    {
+      "quarter": "2023 Q3",
+      "code": "DZE",
+      "label": 1,
+      "model": 0.9966900636686453,
+      "history": 0.4755284745976761,
+      "prior_recall_count": 1,
+      "report_count": 134124
+    },
+    {
+      "quarter": "2023 Q3",
+      "code": "QBJ",
+      "label": 0,
+      "model": 0.4559623990128762,
+      "history": 0.5978327380182852,
+      "prior_recall_count": 0,
+      "report_count": 68577
+    },
+    {
+      "quarter": "2023 Q3",
+      "code": "QFG",
+      "label": 1,
+      "model": 0.9019966342195684,
+      "history": 0.9523206285405613,
+      "prior_recall_count": 2,
+      "report_count": 48489
+    },
+    {
+      "quarter": "2023 Q3",
+      "code": "FRN",
+      "label": 1,
+      "model": 0.9994229099004397,
+      "history": 0.9991777027244659,
+      "prior_recall_count": 9,
+      "report_count": 47079
+    },
+    {
+      "quarter": "2023 Q3",
+      "code": "OZP",
+      "label": 0,
+      "model": 0.013124522552983235,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 33133
+    },
+    {
+      "quarter": "2023 Q3",
+      "code": "DTB",
+      "label": 0,
+      "model": 0.02210696322658769,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 13587
+    },
+    {
+      "quarter": "2023 Q3",
+      "code": "QLG",
+      "label": 1,
+      "model": 0.13424480896579713,
+      "history": 0.9368798679835172,
+      "prior_recall_count": 2,
+      "report_count": 11267
+    },
+    {
+      "quarter": "2023 Q3",
+      "code": "LWS",
+      "label": 0,
+      "model": 0.01781837336574395,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 9877
+    },
+    {
+      "quarter": "2023 Q3",
+      "code": "NVN",
+      "label": 0,
+      "model": 0.018694162946838767,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 9873
+    },
+    {
+      "quarter": "2023 Q3",
+      "code": "CBK",
+      "label": 1,
+      "model": 0.9990307452792789,
+      "history": 0.9991602217712473,
+      "prior_recall_count": 12,
+      "report_count": 8260
+    },
+    {
+      "quarter": "2023 Q3",
+      "code": "BZD",
+      "label": 1,
+      "model": 0.5329419268434339,
+      "history": 0.9035156043371986,
+      "prior_recall_count": 2,
+      "report_count": 7366
+    },
+    {
+      "quarter": "2023 Q3",
+      "code": "LGW",
+      "label": 0,
+      "model": 0.01912136141351677,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 7149
+    },
+    {
+      "quarter": "2023 Q3",
+      "code": "FTR",
+      "label": 0,
+      "model": 0.0025741524972075253,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 7047
+    },
+    {
+      "quarter": "2023 Q3",
+      "code": "OZO",
+      "label": 0,
+      "model": 0.014798682513650458,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 6175
+    },
+    {
+      "quarter": "2023 Q3",
+      "code": "LZG",
+      "label": 0,
+      "model": 0.9710160629993132,
+      "history": 0.7629614599859491,
+      "prior_recall_count": 1,
+      "report_count": 5605
+    },
+    {
+      "quarter": "2023 Q3",
+      "code": "OYC",
+      "label": 0,
+      "model": 0.01714628158368531,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 5074
+    },
+    {
+      "quarter": "2023 Q3",
+      "code": "NVY",
+      "label": 0,
+      "model": 0.009622089334927529,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 4524
+    },
+    {
+      "quarter": "2023 Q3",
+      "code": "OOK",
+      "label": 0,
+      "model": 0.06853741158503303,
+      "history": 0.4142276151477356,
+      "prior_recall_count": 0,
+      "report_count": 3771
+    },
+    {
+      "quarter": "2023 Q3",
+      "code": "DSQ",
+      "label": 0,
+      "model": 0.018257353794763884,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 3693
+    },
+    {
+      "quarter": "2023 Q3",
+      "code": "GDW",
+      "label": 1,
+      "model": 0.9926725080493586,
+      "history": 0.8045553490154609,
+      "prior_recall_count": 1,
+      "report_count": 3645
+    },
+    {
+      "quarter": "2023 Q3",
+      "code": "NIK",
+      "label": 0,
+      "model": 0.002627856122200387,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 3557
+    },
+    {
+      "quarter": "2023 Q3",
+      "code": "MGB",
+      "label": 0,
+      "model": 0.002383170453262013,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 3532
+    },
+    {
+      "quarter": "2023 Q3",
+      "code": "MKJ",
+      "label": 0,
+      "model": 0.039066201754877725,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 3321
+    },
+    {
+      "quarter": "2023 Q3",
+      "code": "LWP",
+      "label": 0,
+      "model": 0.003161744197369141,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 3166
+    },
+    {
+      "quarter": "2023 Q3",
+      "code": "MVK",
+      "label": 0,
+      "model": 0.003990801988012108,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 3123
+    },
+    {
+      "quarter": "2023 Q3",
+      "code": "FDF",
+      "label": 1,
+      "model": 0.2795181293098836,
+      "history": 0.4645297983872343,
+      "prior_recall_count": 0,
+      "report_count": 3050
+    },
+    {
+      "quarter": "2023 Q3",
+      "code": "NVZ",
+      "label": 0,
+      "model": 0.0013133898301806199,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 2766
+    },
+    {
+      "quarter": "2023 Q3",
+      "code": "FPA",
+      "label": 1,
+      "model": 0.9974109080926634,
+      "history": 0.9633498517301027,
+      "prior_recall_count": 2,
+      "report_count": 2612
+    },
+    {
+      "quarter": "2023 Q3",
+      "code": "PKU",
+      "label": 0,
+      "model": 0.07163193568793966,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 2606
+    },
+    {
+      "quarter": "2023 Q3",
+      "code": "FWM",
+      "label": 0,
+      "model": 0.0018620145418260592,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 2593
+    },
+    {
+      "quarter": "2023 Q3",
+      "code": "PZE",
+      "label": 0,
+      "model": 0.005523373004024086,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 2500
+    },
+    {
+      "quarter": "2023 Q3",
+      "code": "FET",
+      "label": 1,
+      "model": 0.737906409612758,
+      "history": 0.7478153994904193,
+      "prior_recall_count": 0,
+      "report_count": 2216
+    },
+    {
+      "quarter": "2023 Q3",
+      "code": "FDS",
+      "label": 1,
+      "model": 0.47129295285752165,
+      "history": 0.8721133167171584,
+      "prior_recall_count": 1,
+      "report_count": 2197
+    },
+    {
+      "quarter": "2023 Q3",
+      "code": "JWH",
+      "label": 1,
+      "model": 0.9990602971081796,
+      "history": 0.9992716012239478,
+      "prior_recall_count": 10,
+      "report_count": 2063
+    },
+    {
+      "quarter": "2023 Q3",
+      "code": "OJX",
+      "label": 0,
+      "model": 0.0025771563934388103,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 2006
+    },
+    {
+      "quarter": "2023 Q3",
+      "code": "NPT",
+      "label": 0,
+      "model": 0.006113937811206186,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 1937
+    },
+    {
+      "quarter": "2023 Q3",
+      "code": "NAY",
+      "label": 1,
+      "model": 0.7756754833393226,
+      "history": 0.8891743368711397,
+      "prior_recall_count": 4,
+      "report_count": 1929
+    },
+    {
+      "quarter": "2023 Q3",
+      "code": "PQF",
+      "label": 0,
+      "model": 0.2131980085783987,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 1820
+    },
+    {
+      "quarter": "2023 Q3",
+      "code": "FTL",
+      "label": 1,
+      "model": 0.5881466275061519,
+      "history": 0.664096300398246,
+      "prior_recall_count": 2,
+      "report_count": 1801
+    },
+    {
+      "quarter": "2023 Q3",
+      "code": "GEI",
+      "label": 1,
+      "model": 0.9993005861532237,
+      "history": 0.9992187493908176,
+      "prior_recall_count": 9,
+      "report_count": 1775
+    },
+    {
+      "quarter": "2023 Q3",
+      "code": "OWB",
+      "label": 1,
+      "model": 0.9983844219573274,
+      "history": 0.9992716012239478,
+      "prior_recall_count": 21,
+      "report_count": 1754
+    },
+    {
+      "quarter": "2023 Q3",
+      "code": "NBW",
+      "label": 1,
+      "model": 0.9908311034319335,
+      "history": 0.6770842494133246,
+      "prior_recall_count": 1,
+      "report_count": 1603
+    },
+    {
+      "quarter": "2023 Q3",
+      "code": "DSP",
+      "label": 1,
+      "model": 0.9983062889756881,
+      "history": 0.9991602217712473,
+      "prior_recall_count": 17,
+      "report_count": 1569
+    },
+    {
+      "quarter": "2023 Q3",
+      "code": "BSZ",
+      "label": 1,
+      "model": 0.9023412686636771,
+      "history": 0.9633498517301027,
+      "prior_recall_count": 2,
+      "report_count": 1554
+    },
+    {
+      "quarter": "2023 Q3",
+      "code": "GCJ",
+      "label": 1,
+      "model": 0.9976590262476523,
+      "history": 0.9720489948964418,
+      "prior_recall_count": 3,
+      "report_count": 1549
+    },
+    {
+      "quarter": "2023 Q3",
+      "code": "MCM",
+      "label": 0,
+      "model": 0.0024093855502968597,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 1441
+    },
+    {
+      "quarter": "2023 Q3",
+      "code": "MNT",
+      "label": 1,
+      "model": 0.9374291068526622,
+      "history": 0.9877158228934908,
+      "prior_recall_count": 2,
+      "report_count": 1408
+    },
+    {
+      "quarter": "2023 Q3",
+      "code": "LPH",
+      "label": 1,
+      "model": 0.9090726201142088,
+      "history": 0.9463078629825573,
+      "prior_recall_count": 3,
+      "report_count": 1356
+    },
+    {
+      "quarter": "2023 Q3",
+      "code": "FMI",
+      "label": 1,
+      "model": 0.9890945766043696,
+      "history": 0.9443210887711602,
+      "prior_recall_count": 1,
+      "report_count": 1354
+    },
+    {
+      "quarter": "2023 Q3",
+      "code": "EOQ",
+      "label": 1,
+      "model": 0.9902784365320247,
+      "history": 0.9365234709638012,
+      "prior_recall_count": 4,
+      "report_count": 1336
+    },
+    {
+      "quarter": "2023 Q4",
+      "code": "DZE",
+      "label": 1,
+      "model": 0.9880669054048112,
+      "history": 0.40695033373912975,
+      "prior_recall_count": 1,
+      "report_count": 136853
+    },
+    {
+      "quarter": "2023 Q4",
+      "code": "QBJ",
+      "label": 0,
+      "model": 0.744123091342963,
+      "history": 0.4462799225075788,
+      "prior_recall_count": 0,
+      "report_count": 74790
+    },
+    {
+      "quarter": "2023 Q4",
+      "code": "QFG",
+      "label": 1,
+      "model": 0.8892305894692456,
+      "history": 0.7886422285415502,
+      "prior_recall_count": 1,
+      "report_count": 50518
+    },
+    {
+      "quarter": "2023 Q4",
+      "code": "OZP",
+      "label": 0,
+      "model": 0.034724162384612546,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 29514
+    },
+    {
+      "quarter": "2023 Q4",
+      "code": "FRN",
+      "label": 1,
+      "model": 0.9995565409578239,
+      "history": 0.9992716012239478,
+      "prior_recall_count": 13,
+      "report_count": 20765
+    },
+    {
+      "quarter": "2023 Q4",
+      "code": "LGW",
+      "label": 0,
+      "model": 0.0018838979160336782,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 10686
+    },
+    {
+      "quarter": "2023 Q4",
+      "code": "BZD",
+      "label": 1,
+      "model": 0.9942323018929417,
+      "history": 0.988191655669736,
+      "prior_recall_count": 3,
+      "report_count": 10365
+    },
+    {
+      "quarter": "2023 Q4",
+      "code": "QLG",
+      "label": 1,
+      "model": 0.16936199779005617,
+      "history": 0.921008554834125,
+      "prior_recall_count": 2,
+      "report_count": 8546
+    },
+    {
+      "quarter": "2023 Q4",
+      "code": "DTB",
+      "label": 0,
+      "model": 0.0032674781644645573,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 7941
+    },
+    {
+      "quarter": "2023 Q4",
+      "code": "FTR",
+      "label": 0,
+      "model": 0.003960578292016898,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 7315
+    },
+    {
+      "quarter": "2023 Q4",
+      "code": "LWS",
+      "label": 0,
+      "model": 0.0030038827210902767,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 6663
+    },
+    {
+      "quarter": "2023 Q4",
+      "code": "CBK",
+      "label": 1,
+      "model": 0.9992583202614619,
+      "history": 0.9992187493908176,
+      "prior_recall_count": 12,
+      "report_count": 6571
+    },
+    {
+      "quarter": "2023 Q4",
+      "code": "OZO",
+      "label": 0,
+      "model": 0.038127119523261116,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 6343
+    },
+    {
+      "quarter": "2023 Q4",
+      "code": "NVN",
+      "label": 0,
+      "model": 0.0018493520734246534,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 5701
+    },
+    {
+      "quarter": "2023 Q4",
+      "code": "OYC",
+      "label": 0,
+      "model": 0.017124139105451644,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 5014
+    },
+    {
+      "quarter": "2023 Q4",
+      "code": "LZG",
+      "label": 0,
+      "model": 0.9278110042027855,
+      "history": 0.8491508234328727,
+      "prior_recall_count": 0,
+      "report_count": 4975
+    },
+    {
+      "quarter": "2023 Q4",
+      "code": "MGB",
+      "label": 0,
+      "model": 0.0019672938125859596,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 3657
+    },
+    {
+      "quarter": "2023 Q4",
+      "code": "GDW",
+      "label": 1,
+      "model": 0.9932634750836902,
+      "history": 0.7772676836306653,
+      "prior_recall_count": 1,
+      "report_count": 3619
+    },
+    {
+      "quarter": "2023 Q4",
+      "code": "MKJ",
+      "label": 0,
+      "model": 0.010161665402767346,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 3586
+    },
+    {
+      "quarter": "2023 Q4",
+      "code": "FDF",
+      "label": 1,
+      "model": 0.417229970624597,
+      "history": 0.9203256106885935,
+      "prior_recall_count": 3,
+      "report_count": 3540
+    },
+    {
+      "quarter": "2023 Q4",
+      "code": "MVK",
+      "label": 0,
+      "model": 0.0024558689314061774,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 3463
+    },
+    {
+      "quarter": "2023 Q4",
+      "code": "PKU",
+      "label": 0,
+      "model": 0.08313815247223251,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 3362
+    },
+    {
+      "quarter": "2023 Q4",
+      "code": "LWP",
+      "label": 0,
+      "model": 0.0014562488008778671,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 2865
+    },
+    {
+      "quarter": "2023 Q4",
+      "code": "NIK",
+      "label": 0,
+      "model": 0.006645644320341127,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 2852
+    },
+    {
+      "quarter": "2023 Q4",
+      "code": "DSQ",
+      "label": 0,
+      "model": 0.015637070791300743,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 2851
+    },
+    {
+      "quarter": "2023 Q4",
+      "code": "FDS",
+      "label": 1,
+      "model": 0.21740804306957345,
+      "history": 0.7084768156481064,
+      "prior_recall_count": 1,
+      "report_count": 2712
+    },
+    {
+      "quarter": "2023 Q4",
+      "code": "PQF",
+      "label": 0,
+      "model": 0.059484945111345604,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 2652
+    },
+    {
+      "quarter": "2023 Q4",
+      "code": "NAY",
+      "label": 1,
+      "model": 0.9961427029286167,
+      "history": 0.9991777027244659,
+      "prior_recall_count": 5,
+      "report_count": 2547
+    },
+    {
+      "quarter": "2023 Q4",
+      "code": "FET",
+      "label": 1,
+      "model": 0.28458342931954866,
+      "history": 0.83014991707572,
+      "prior_recall_count": 1,
+      "report_count": 2403
+    },
+    {
+      "quarter": "2023 Q4",
+      "code": "NPT",
+      "label": 0,
+      "model": 0.0024849275682912457,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 2398
+    },
+    {
+      "quarter": "2023 Q4",
+      "code": "FPA",
+      "label": 1,
+      "model": 0.9993284919302878,
+      "history": 0.9991602217712473,
+      "prior_recall_count": 5,
+      "report_count": 2354
+    },
+    {
+      "quarter": "2023 Q4",
+      "code": "FWM",
+      "label": 0,
+      "model": 0.00653866607744998,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 2297
+    },
+    {
+      "quarter": "2023 Q4",
+      "code": "JWH",
+      "label": 1,
+      "model": 0.9975661460327298,
+      "history": 0.9991602217712473,
+      "prior_recall_count": 9,
+      "report_count": 2293
+    },
+    {
+      "quarter": "2023 Q4",
+      "code": "PZE",
+      "label": 0,
+      "model": 0.014632077424378685,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 2184
+    },
+    {
+      "quarter": "2023 Q4",
+      "code": "FTL",
+      "label": 1,
+      "model": 0.4176199392571046,
+      "history": 0.8638381008601128,
+      "prior_recall_count": 2,
+      "report_count": 2118
+    },
+    {
+      "quarter": "2023 Q4",
+      "code": "OZD",
+      "label": 0,
+      "model": 0.002253611447135197,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 2094
+    },
+    {
+      "quarter": "2023 Q4",
+      "code": "NVY",
+      "label": 0,
+      "model": 0.002352710655019019,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 2053
+    },
+    {
+      "quarter": "2023 Q4",
+      "code": "NVZ",
+      "label": 0,
+      "model": 0.002653981963142712,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 1956
+    },
+    {
+      "quarter": "2023 Q4",
+      "code": "OWB",
+      "label": 1,
+      "model": 0.9975707425242475,
+      "history": 0.9992716012239478,
+      "prior_recall_count": 17,
+      "report_count": 1900
+    },
+    {
+      "quarter": "2023 Q4",
+      "code": "GEI",
+      "label": 1,
+      "model": 0.9990539416576345,
+      "history": 0.9992716012239478,
+      "prior_recall_count": 8,
+      "report_count": 1869
+    },
+    {
+      "quarter": "2023 Q4",
+      "code": "NBW",
+      "label": 1,
+      "model": 0.99069235501482,
+      "history": 0.6727075766246187,
+      "prior_recall_count": 1,
+      "report_count": 1760
+    },
+    {
+      "quarter": "2023 Q4",
+      "code": "GCJ",
+      "label": 1,
+      "model": 0.9925624615207094,
+      "history": 0.9663249665433042,
+      "prior_recall_count": 3,
+      "report_count": 1741
+    },
+    {
+      "quarter": "2023 Q4",
+      "code": "MHY",
+      "label": 0,
+      "model": 0.13201363157734539,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 1723
+    },
+    {
+      "quarter": "2023 Q4",
+      "code": "GAM",
+      "label": 1,
+      "model": 0.9490867639308456,
+      "history": 0.7329843266375521,
+      "prior_recall_count": 0,
+      "report_count": 1653
+    },
+    {
+      "quarter": "2023 Q4",
+      "code": "BSZ",
+      "label": 1,
+      "model": 0.5662012392274883,
+      "history": 0.7974472316827478,
+      "prior_recall_count": 0,
+      "report_count": 1640
+    },
+    {
+      "quarter": "2023 Q4",
+      "code": "DSP",
+      "label": 1,
+      "model": 0.9984961846453122,
+      "history": 0.9992000697656443,
+      "prior_recall_count": 15,
+      "report_count": 1596
+    },
+    {
+      "quarter": "2023 Q4",
+      "code": "EZW",
+      "label": 0,
+      "model": 0.0029821793388706244,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 1566
+    },
+    {
+      "quarter": "2023 Q4",
+      "code": "MCM",
+      "label": 0,
+      "model": 0.002735279991327882,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 1405
+    },
+    {
+      "quarter": "2023 Q4",
+      "code": "EOQ",
+      "label": 1,
+      "model": 0.9980293289225024,
+      "history": 0.9991777027244659,
+      "prior_recall_count": 8,
+      "report_count": 1392
+    },
+    {
+      "quarter": "2023 Q4",
+      "code": "LPH",
+      "label": 1,
+      "model": 0.9859304071310027,
+      "history": 0.9745756037019123,
+      "prior_recall_count": 4,
+      "report_count": 1347
+    },
+    {
+      "quarter": "2024 Q1",
+      "code": "DZE",
+      "label": 1,
+      "model": 0.9947361958787687,
+      "history": 0.275916219917718,
+      "prior_recall_count": 1,
+      "report_count": 141558
+    },
+    {
+      "quarter": "2024 Q1",
+      "code": "QBJ",
+      "label": 1,
+      "model": 0.7606167555111749,
+      "history": 0.36415836075707075,
+      "prior_recall_count": 0,
+      "report_count": 75332
+    },
+    {
+      "quarter": "2024 Q1",
+      "code": "QFG",
+      "label": 1,
+      "model": 0.8430180847710914,
+      "history": 0.627245052699687,
+      "prior_recall_count": 1,
+      "report_count": 56133
+    },
+    {
+      "quarter": "2024 Q1",
+      "code": "OZP",
+      "label": 0,
+      "model": 0.009393042489318364,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 29404
+    },
+    {
+      "quarter": "2024 Q1",
+      "code": "FRN",
+      "label": 1,
+      "model": 0.9994719224525308,
+      "history": 0.9992716012239478,
+      "prior_recall_count": 14,
+      "report_count": 16850
+    },
+    {
+      "quarter": "2024 Q1",
+      "code": "BZD",
+      "label": 0,
+      "model": 0.9558921405813349,
+      "history": 0.9755421363734557,
+      "prior_recall_count": 2,
+      "report_count": 13185
+    },
+    {
+      "quarter": "2024 Q1",
+      "code": "LGW",
+      "label": 0,
+      "model": 0.0028412851898216075,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 10836
+    },
+    {
+      "quarter": "2024 Q1",
+      "code": "FTR",
+      "label": 0,
+      "model": 0.0036208351688573246,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 7661
+    },
+    {
+      "quarter": "2024 Q1",
+      "code": "QLG",
+      "label": 1,
+      "model": 0.03850479103557647,
+      "history": 0.48670763425743946,
+      "prior_recall_count": 1,
+      "report_count": 7126
+    },
+    {
+      "quarter": "2024 Q1",
+      "code": "CBK",
+      "label": 1,
+      "model": 0.9989804124426636,
+      "history": 0.9991777027244659,
+      "prior_recall_count": 11,
+      "report_count": 6741
+    },
+    {
+      "quarter": "2024 Q1",
+      "code": "DTB",
+      "label": 0,
+      "model": 0.0028299510972087777,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 6592
+    },
+    {
+      "quarter": "2024 Q1",
+      "code": "LWS",
+      "label": 0,
+      "model": 0.0028422193113898,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 6409
+    },
+    {
+      "quarter": "2024 Q1",
+      "code": "OYC",
+      "label": 0,
+      "model": 0.0378865892893675,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 5575
+    },
+    {
+      "quarter": "2024 Q1",
+      "code": "NVN",
+      "label": 0,
+      "model": 0.002303603396532362,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 5562
+    },
+    {
+      "quarter": "2024 Q1",
+      "code": "LZG",
+      "label": 1,
+      "model": 0.9278110042027855,
+      "history": 0.4645297983872343,
+      "prior_recall_count": 0,
+      "report_count": 4622
+    },
+    {
+      "quarter": "2024 Q1",
+      "code": "OZO",
+      "label": 0,
+      "model": 0.007109830150853031,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 4562
+    },
+    {
+      "quarter": "2024 Q1",
+      "code": "PKU",
+      "label": 0,
+      "model": 0.08206962838369938,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 4266
+    },
+    {
+      "quarter": "2024 Q1",
+      "code": "PQF",
+      "label": 0,
+      "model": 0.05815586984342156,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 3769
+    },
+    {
+      "quarter": "2024 Q1",
+      "code": "MGB",
+      "label": 0,
+      "model": 0.001955157212225024,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 3583
+    },
+    {
+      "quarter": "2024 Q1",
+      "code": "MKJ",
+      "label": 0,
+      "model": 0.011140529281711234,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 3574
+    },
+    {
+      "quarter": "2024 Q1",
+      "code": "MVK",
+      "label": 0,
+      "model": 0.0023872965904603864,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 3433
+    },
+    {
+      "quarter": "2024 Q1",
+      "code": "GDW",
+      "label": 1,
+      "model": 0.9933501249437228,
+      "history": 0.6296992776897238,
+      "prior_recall_count": 1,
+      "report_count": 3414
+    },
+    {
+      "quarter": "2024 Q1",
+      "code": "FDF",
+      "label": 0,
+      "model": 0.4931354683653579,
+      "history": 0.9810055000479382,
+      "prior_recall_count": 4,
+      "report_count": 3353
+    },
+    {
+      "quarter": "2024 Q1",
+      "code": "OZD",
+      "label": 0,
+      "model": 0.0011820730739518918,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 3306
+    },
+    {
+      "quarter": "2024 Q1",
+      "code": "DSQ",
+      "label": 0,
+      "model": 0.021666800785233434,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 3086
+    },
+    {
+      "quarter": "2024 Q1",
+      "code": "FET",
+      "label": 1,
+      "model": 0.2460713334190038,
+      "history": 0.7952225875754081,
+      "prior_recall_count": 1,
+      "report_count": 2939
+    },
+    {
+      "quarter": "2024 Q1",
+      "code": "NIK",
+      "label": 0,
+      "model": 0.0021742170805662815,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 2938
+    },
+    {
+      "quarter": "2024 Q1",
+      "code": "NPT",
+      "label": 0,
+      "model": 0.0021453253289834837,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 2902
+    },
+    {
+      "quarter": "2024 Q1",
+      "code": "NAY",
+      "label": 1,
+      "model": 0.9610712512708695,
+      "history": 0.9220696236502465,
+      "prior_recall_count": 3,
+      "report_count": 2813
+    },
+    {
+      "quarter": "2024 Q1",
+      "code": "LWP",
+      "label": 0,
+      "model": 0.0014697918609989683,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 2702
+    },
+    {
+      "quarter": "2024 Q1",
+      "code": "FDS",
+      "label": 1,
+      "model": 0.3114307206023113,
+      "history": 0.8045553490154609,
+      "prior_recall_count": 1,
+      "report_count": 2562
+    },
+    {
+      "quarter": "2024 Q1",
+      "code": "FWM",
+      "label": 0,
+      "model": 0.0017529566128350815,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 2424
+    },
+    {
+      "quarter": "2024 Q1",
+      "code": "FTL",
+      "label": 1,
+      "model": 0.3847613058400113,
+      "history": 0.7772676836306653,
+      "prior_recall_count": 1,
+      "report_count": 2303
+    },
+    {
+      "quarter": "2024 Q1",
+      "code": "FPA",
+      "label": 1,
+      "model": 0.9994712780374844,
+      "history": 0.9992716012239478,
+      "prior_recall_count": 6,
+      "report_count": 2243
+    },
+    {
+      "quarter": "2024 Q1",
+      "code": "NVY",
+      "label": 0,
+      "model": 0.0027681084149445917,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 2243
+    },
+    {
+      "quarter": "2024 Q1",
+      "code": "GEI",
+      "label": 1,
+      "model": 0.9993710659748566,
+      "history": 0.9992187493908176,
+      "prior_recall_count": 8,
+      "report_count": 2197
+    },
+    {
+      "quarter": "2024 Q1",
+      "code": "JWH",
+      "label": 1,
+      "model": 0.998666945458068,
+      "history": 0.9971271279775865,
+      "prior_recall_count": 11,
+      "report_count": 2188
+    },
+    {
+      "quarter": "2024 Q1",
+      "code": "OWB",
+      "label": 1,
+      "model": 0.998127532108931,
+      "history": 0.9992716012239478,
+      "prior_recall_count": 22,
+      "report_count": 2031
+    },
+    {
+      "quarter": "2024 Q1",
+      "code": "MHY",
+      "label": 0,
+      "model": 0.03414244868460187,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 1802
+    },
+    {
+      "quarter": "2024 Q1",
+      "code": "GAM",
+      "label": 1,
+      "model": 0.5882369086416148,
+      "history": 0.4645297983872343,
+      "prior_recall_count": 0,
+      "report_count": 1763
+    },
+    {
+      "quarter": "2024 Q1",
+      "code": "DSP",
+      "label": 1,
+      "model": 0.9975146407552238,
+      "history": 0.9989850681071627,
+      "prior_recall_count": 10,
+      "report_count": 1750
+    },
+    {
+      "quarter": "2024 Q1",
+      "code": "GCJ",
+      "label": 1,
+      "model": 0.9903931594922466,
+      "history": 0.9368798679835172,
+      "prior_recall_count": 2,
+      "report_count": 1725
+    },
+    {
+      "quarter": "2024 Q1",
+      "code": "NVZ",
+      "label": 0,
+      "model": 0.0034501676526709968,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 1679
+    },
+    {
+      "quarter": "2024 Q1",
+      "code": "NBW",
+      "label": 1,
+      "model": 0.9898150886451731,
+      "history": 0.5935660902352485,
+      "prior_recall_count": 1,
+      "report_count": 1664
+    },
+    {
+      "quarter": "2024 Q1",
+      "code": "MDS",
+      "label": 0,
+      "model": 0.5309980622827659,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 1628
+    },
+    {
+      "quarter": "2024 Q1",
+      "code": "HTO",
+      "label": 0,
+      "model": 0.5877528829892924,
+      "history": 0.8721133167171584,
+      "prior_recall_count": 1,
+      "report_count": 1616
+    },
+    {
+      "quarter": "2024 Q1",
+      "code": "EOQ",
+      "label": 1,
+      "model": 0.9986410121700426,
+      "history": 0.9992187493908176,
+      "prior_recall_count": 10,
+      "report_count": 1466
+    },
+    {
+      "quarter": "2024 Q1",
+      "code": "MCM",
+      "label": 0,
+      "model": 0.002271435923132393,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 1447
+    },
+    {
+      "quarter": "2024 Q1",
+      "code": "BSZ",
+      "label": 1,
+      "model": 0.9322340753778044,
+      "history": 0.8470380382671134,
+      "prior_recall_count": 2,
+      "report_count": 1426
+    },
+    {
+      "quarter": "2024 Q1",
+      "code": "LXH",
+      "label": 1,
+      "model": 0.9990143033449581,
+      "history": 0.9992187493908176,
+      "prior_recall_count": 6,
+      "report_count": 1394
+    },
+    {
+      "quarter": "2024 Q2",
+      "code": "DZE",
+      "label": 1,
+      "model": 0.9945412661762371,
+      "history": 0.6746670201091689,
+      "prior_recall_count": 0,
+      "report_count": 157973
+    },
+    {
+      "quarter": "2024 Q2",
+      "code": "QBJ",
+      "label": 1,
+      "model": 0.7564882930654763,
+      "history": 0.6775945544697715,
+      "prior_recall_count": 0,
+      "report_count": 81773
+    },
+    {
+      "quarter": "2024 Q2",
+      "code": "QFG",
+      "label": 1,
+      "model": 0.5241494940960235,
+      "history": 0.9055950276338344,
+      "prior_recall_count": 2,
+      "report_count": 65113
+    },
+    {
+      "quarter": "2024 Q2",
+      "code": "OZP",
+      "label": 0,
+      "model": 0.06339794654308882,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 29970
+    },
+    {
+      "quarter": "2024 Q2",
+      "code": "BZD",
+      "label": 1,
+      "model": 0.5223245549994766,
+      "history": 0.9055950276338344,
+      "prior_recall_count": 2,
+      "report_count": 21662
+    },
+    {
+      "quarter": "2024 Q2",
+      "code": "FRN",
+      "label": 1,
+      "model": 0.9994485115246541,
+      "history": 0.9991602217712473,
+      "prior_recall_count": 16,
+      "report_count": 14359
+    },
+    {
+      "quarter": "2024 Q2",
+      "code": "FPA",
+      "label": 1,
+      "model": 0.999128382202358,
+      "history": 0.9991602217712473,
+      "prior_recall_count": 9,
+      "report_count": 13887
+    },
+    {
+      "quarter": "2024 Q2",
+      "code": "QLG",
+      "label": 1,
+      "model": 0.14605032152880587,
+      "history": 0.275916219917718,
+      "prior_recall_count": 1,
+      "report_count": 8490
+    },
+    {
+      "quarter": "2024 Q2",
+      "code": "LGW",
+      "label": 0,
+      "model": 0.002737709117151578,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 8330
+    },
+    {
+      "quarter": "2024 Q2",
+      "code": "FTR",
+      "label": 0,
+      "model": 0.007331292158418311,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 7502
+    },
+    {
+      "quarter": "2024 Q2",
+      "code": "LWS",
+      "label": 0,
+      "model": 0.003136982033457907,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 6474
+    },
+    {
+      "quarter": "2024 Q2",
+      "code": "DTB",
+      "label": 0,
+      "model": 0.009052203393486618,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 6309
+    },
+    {
+      "quarter": "2024 Q2",
+      "code": "NVN",
+      "label": 0,
+      "model": 0.0021766575124817474,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 5552
+    },
+    {
+      "quarter": "2024 Q2",
+      "code": "PQF",
+      "label": 0,
+      "model": 0.05597673808395112,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 4983
+    },
+    {
+      "quarter": "2024 Q2",
+      "code": "DSQ",
+      "label": 0,
+      "model": 0.0011567000804578549,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 4519
+    },
+    {
+      "quarter": "2024 Q2",
+      "code": "LZG",
+      "label": 1,
+      "model": 0.9507570125984781,
+      "history": 0.4151247569065796,
+      "prior_recall_count": 0,
+      "report_count": 4384
+    },
+    {
+      "quarter": "2024 Q2",
+      "code": "MKJ",
+      "label": 0,
+      "model": 0.015475870570506495,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 4292
+    },
+    {
+      "quarter": "2024 Q2",
+      "code": "CBK",
+      "label": 1,
+      "model": 0.9990841626544366,
+      "history": 0.9992716012239478,
+      "prior_recall_count": 10,
+      "report_count": 4219
+    },
+    {
+      "quarter": "2024 Q2",
+      "code": "FET",
+      "label": 1,
+      "model": 0.24932870527216017,
+      "history": 0.5523535109626414,
+      "prior_recall_count": 1,
+      "report_count": 3628
+    },
+    {
+      "quarter": "2024 Q2",
+      "code": "OZD",
+      "label": 0,
+      "model": 0.003745512592196383,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 3606
+    },
+    {
+      "quarter": "2024 Q2",
+      "code": "OYC",
+      "label": 0,
+      "model": 0.022577321381212715,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 3553
+    },
+    {
+      "quarter": "2024 Q2",
+      "code": "MGB",
+      "label": 0,
+      "model": 0.010890517471744089,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 3476
+    },
+    {
+      "quarter": "2024 Q2",
+      "code": "GDW",
+      "label": 1,
+      "model": 0.9739270456559652,
+      "history": 0.9203256106885935,
+      "prior_recall_count": 3,
+      "report_count": 3334
+    },
+    {
+      "quarter": "2024 Q2",
+      "code": "OZO",
+      "label": 0,
+      "model": 0.030568555467023875,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 3284
+    },
+    {
+      "quarter": "2024 Q2",
+      "code": "MVK",
+      "label": 0,
+      "model": 0.0023872965904603864,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 3229
+    },
+    {
+      "quarter": "2024 Q2",
+      "code": "FDF",
+      "label": 0,
+      "model": 0.4480818989622273,
+      "history": 0.9724125004119355,
+      "prior_recall_count": 4,
+      "report_count": 3176
+    },
+    {
+      "quarter": "2024 Q2",
+      "code": "NAY",
+      "label": 1,
+      "model": 0.9361925864574646,
+      "history": 0.9365234709638012,
+      "prior_recall_count": 4,
+      "report_count": 3097
+    },
+    {
+      "quarter": "2024 Q2",
+      "code": "NIK",
+      "label": 0,
+      "model": 0.0021742170805662815,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 3033
+    },
+    {
+      "quarter": "2024 Q2",
+      "code": "JWH",
+      "label": 1,
+      "model": 0.9967251203243533,
+      "history": 0.9991602217712473,
+      "prior_recall_count": 12,
+      "report_count": 2933
+    },
+    {
+      "quarter": "2024 Q2",
+      "code": "LWP",
+      "label": 0,
+      "model": 0.0013438381129076695,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 2676
+    },
+    {
+      "quarter": "2024 Q2",
+      "code": "NPT",
+      "label": 0,
+      "model": 0.0021802331966133117,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 2592
+    },
+    {
+      "quarter": "2024 Q2",
+      "code": "FWM",
+      "label": 0,
+      "model": 0.0018844533540759245,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 2464
+    },
+    {
+      "quarter": "2024 Q2",
+      "code": "FDS",
+      "label": 1,
+      "model": 0.28262397642557346,
+      "history": 0.7772676836306653,
+      "prior_recall_count": 1,
+      "report_count": 2372
+    },
+    {
+      "quarter": "2024 Q2",
+      "code": "FTL",
+      "label": 1,
+      "model": 0.08854448612255521,
+      "history": 0.8491508234328727,
+      "prior_recall_count": 0,
+      "report_count": 2361
+    },
+    {
+      "quarter": "2024 Q2",
+      "code": "NVY",
+      "label": 0,
+      "model": 0.0033294189476548003,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 2213
+    },
+    {
+      "quarter": "2024 Q2",
+      "code": "LXH",
+      "label": 1,
+      "model": 0.9987240528101068,
+      "history": 0.9992716012239478,
+      "prior_recall_count": 5,
+      "report_count": 2131
+    },
+    {
+      "quarter": "2024 Q2",
+      "code": "GEI",
+      "label": 1,
+      "model": 0.9995008658800879,
+      "history": 0.9992716012239478,
+      "prior_recall_count": 9,
+      "report_count": 2069
+    },
+    {
+      "quarter": "2024 Q2",
+      "code": "DSP",
+      "label": 1,
+      "model": 0.998248054524269,
+      "history": 0.9991602217712473,
+      "prior_recall_count": 6,
+      "report_count": 1797
+    },
+    {
+      "quarter": "2024 Q2",
+      "code": "OWB",
+      "label": 1,
+      "model": 0.9983844219573274,
+      "history": 0.9992716012239478,
+      "prior_recall_count": 20,
+      "report_count": 1723
+    },
+    {
+      "quarter": "2024 Q2",
+      "code": "HTO",
+      "label": 0,
+      "model": 0.5968177213040016,
+      "history": 0.6950437294033297,
+      "prior_recall_count": 1,
+      "report_count": 1715
+    },
+    {
+      "quarter": "2024 Q2",
+      "code": "GAM",
+      "label": 1,
+      "model": 0.9055789411177008,
+      "history": 0.951840936913586,
+      "prior_recall_count": 3,
+      "report_count": 1714
+    },
+    {
+      "quarter": "2024 Q2",
+      "code": "GCJ",
+      "label": 1,
+      "model": 0.9974431394047092,
+      "history": 0.9921646938879221,
+      "prior_recall_count": 4,
+      "report_count": 1637
+    },
+    {
+      "quarter": "2024 Q2",
+      "code": "PKU",
+      "label": 0,
+      "model": 0.11282635119552856,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 1632
+    },
+    {
+      "quarter": "2024 Q2",
+      "code": "NVZ",
+      "label": 0,
+      "model": 0.011398040726764863,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 1591
+    },
+    {
+      "quarter": "2024 Q2",
+      "code": "NBW",
+      "label": 1,
+      "model": 0.9709526658966592,
+      "history": 0.9443210887711602,
+      "prior_recall_count": 1,
+      "report_count": 1575
+    },
+    {
+      "quarter": "2024 Q2",
+      "code": "LPH",
+      "label": 1,
+      "model": 0.969904223717182,
+      "history": 0.9685165852903832,
+      "prior_recall_count": 4,
+      "report_count": 1540
+    },
+    {
+      "quarter": "2024 Q2",
+      "code": "BSZ",
+      "label": 1,
+      "model": 0.926632805472954,
+      "history": 0.9336381320343157,
+      "prior_recall_count": 4,
+      "report_count": 1479
+    },
+    {
+      "quarter": "2024 Q2",
+      "code": "MCM",
+      "label": 0,
+      "model": 0.002647055241591694,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 1439
+    },
+    {
+      "quarter": "2024 Q2",
+      "code": "EOQ",
+      "label": 1,
+      "model": 0.9988533179386034,
+      "history": 0.9992187493908176,
+      "prior_recall_count": 10,
+      "report_count": 1428
+    },
+    {
+      "quarter": "2024 Q2",
+      "code": "PZE",
+      "label": 0,
+      "model": 0.05046400460221934,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 1421
+    },
+    {
+      "quarter": "2024 Q3",
+      "code": "DZE",
+      "label": 1,
+      "model": 0.9945412661762371,
+      "history": 0.4645297983872343,
+      "prior_recall_count": 0,
+      "report_count": 181416
+    },
+    {
+      "quarter": "2024 Q3",
+      "code": "QBJ",
+      "label": 1,
+      "model": 0.790611997468592,
+      "history": 0.7478153994904193,
+      "prior_recall_count": 0,
+      "report_count": 99141
+    },
+    {
+      "quarter": "2024 Q3",
+      "code": "QFG",
+      "label": 1,
+      "model": 0.9138641082210501,
+      "history": 0.8336556640190104,
+      "prior_recall_count": 2,
+      "report_count": 82362
+    },
+    {
+      "quarter": "2024 Q3",
+      "code": "OZP",
+      "label": 0,
+      "model": 0.031069910499331388,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 36082
+    },
+    {
+      "quarter": "2024 Q3",
+      "code": "FPA",
+      "label": 1,
+      "model": 0.9992692329334761,
+      "history": 0.9992716012239478,
+      "prior_recall_count": 12,
+      "report_count": 19124
+    },
+    {
+      "quarter": "2024 Q3",
+      "code": "BZD",
+      "label": 1,
+      "model": 0.21361730328059605,
+      "history": 0.8036110199088002,
+      "prior_recall_count": 2,
+      "report_count": 17043
+    },
+    {
+      "quarter": "2024 Q3",
+      "code": "FRN",
+      "label": 1,
+      "model": 0.9994719224525308,
+      "history": 0.9992716012239478,
+      "prior_recall_count": 21,
+      "report_count": 12485
+    },
+    {
+      "quarter": "2024 Q3",
+      "code": "QLG",
+      "label": 1,
+      "model": 0.04122217486321643,
+      "history": 0.9178597003978843,
+      "prior_recall_count": 1,
+      "report_count": 11434
+    },
+    {
+      "quarter": "2024 Q3",
+      "code": "LGW",
+      "label": 0,
+      "model": 0.0026542254011025284,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 7866
+    },
+    {
+      "quarter": "2024 Q3",
+      "code": "FTR",
+      "label": 0,
+      "model": 0.00438295601921073,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 7504
+    },
+    {
+      "quarter": "2024 Q3",
+      "code": "DTB",
+      "label": 0,
+      "model": 0.0034213020259124503,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 6380
+    },
+    {
+      "quarter": "2024 Q3",
+      "code": "PQF",
+      "label": 0,
+      "model": 0.06774082539966476,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 6289
+    },
+    {
+      "quarter": "2024 Q3",
+      "code": "LWS",
+      "label": 0,
+      "model": 0.0028299510972087777,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 6049
+    },
+    {
+      "quarter": "2024 Q3",
+      "code": "OZD",
+      "label": 0,
+      "model": 0.0011567000804578549,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 5495
+    },
+    {
+      "quarter": "2024 Q3",
+      "code": "NVN",
+      "label": 0,
+      "model": 0.002825530477816995,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 5443
+    },
+    {
+      "quarter": "2024 Q3",
+      "code": "LZG",
+      "label": 1,
+      "model": 0.9665006994949428,
+      "history": 0.5698303793942106,
+      "prior_recall_count": 0,
+      "report_count": 5304
+    },
+    {
+      "quarter": "2024 Q3",
+      "code": "CBK",
+      "label": 1,
+      "model": 0.9984871091388341,
+      "history": 0.9991777027244659,
+      "prior_recall_count": 9,
+      "report_count": 4482
+    },
+    {
+      "quarter": "2024 Q3",
+      "code": "OYC",
+      "label": 0,
+      "model": 0.043906053191137696,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 4441
+    },
+    {
+      "quarter": "2024 Q3",
+      "code": "MKJ",
+      "label": 0,
+      "model": 0.007244568569804918,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 3691
+    },
+    {
+      "quarter": "2024 Q3",
+      "code": "FET",
+      "label": 0,
+      "model": 0.15578230533436693,
+      "history": 0.7974472316827478,
+      "prior_recall_count": 0,
+      "report_count": 3667
+    },
+    {
+      "quarter": "2024 Q3",
+      "code": "GDW",
+      "label": 1,
+      "model": 0.9722172336524565,
+      "history": 0.9514753955845491,
+      "prior_recall_count": 4,
+      "report_count": 3485
+    },
+    {
+      "quarter": "2024 Q3",
+      "code": "NAY",
+      "label": 1,
+      "model": 0.919502244205185,
+      "history": 0.7177029204907227,
+      "prior_recall_count": 3,
+      "report_count": 3291
+    },
+    {
+      "quarter": "2024 Q3",
+      "code": "MGB",
+      "label": 0,
+      "model": 0.0019154882351129913,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 3189
+    },
+    {
+      "quarter": "2024 Q3",
+      "code": "FDF",
+      "label": 0,
+      "model": 0.44054468142154035,
+      "history": 0.9298130503172615,
+      "prior_recall_count": 3,
+      "report_count": 3176
+    },
+    {
+      "quarter": "2024 Q3",
+      "code": "MVK",
+      "label": 0,
+      "model": 0.0027069391396212466,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 2979
+    },
+    {
+      "quarter": "2024 Q3",
+      "code": "DSQ",
+      "label": 0,
+      "model": 0.028826381329333278,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 2934
+    },
+    {
+      "quarter": "2024 Q3",
+      "code": "JWH",
+      "label": 1,
+      "model": 0.9988972944785346,
+      "history": 0.9991315325759693,
+      "prior_recall_count": 9,
+      "report_count": 2812
+    },
+    {
+      "quarter": "2024 Q3",
+      "code": "NIK",
+      "label": 0,
+      "model": 0.002357757018366953,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 2778
+    },
+    {
+      "quarter": "2024 Q3",
+      "code": "OZO",
+      "label": 0,
+      "model": 0.003410354263289537,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 2553
+    },
+    {
+      "quarter": "2024 Q3",
+      "code": "FTL",
+      "label": 0,
+      "model": 0.09435416161750457,
+      "history": 0.76879993438486,
+      "prior_recall_count": 1,
+      "report_count": 2551
+    },
+    {
+      "quarter": "2024 Q3",
+      "code": "LWP",
+      "label": 0,
+      "model": 0.001548752910141958,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 2456
+    },
+    {
+      "quarter": "2024 Q3",
+      "code": "NPT",
+      "label": 0,
+      "model": 0.005325570067855927,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 2449
+    },
+    {
+      "quarter": "2024 Q3",
+      "code": "FDS",
+      "label": 1,
+      "model": 0.5136045300971719,
+      "history": 0.8491508234328727,
+      "prior_recall_count": 0,
+      "report_count": 2448
+    },
+    {
+      "quarter": "2024 Q3",
+      "code": "FWM",
+      "label": 0,
+      "model": 0.002116824035927898,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 2363
+    },
+    {
+      "quarter": "2024 Q3",
+      "code": "NVY",
+      "label": 0,
+      "model": 0.0013003822476705734,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 2349
+    },
+    {
+      "quarter": "2024 Q3",
+      "code": "OWB",
+      "label": 1,
+      "model": 0.9984207441147253,
+      "history": 0.9992716012239478,
+      "prior_recall_count": 23,
+      "report_count": 2050
+    },
+    {
+      "quarter": "2024 Q3",
+      "code": "GAM",
+      "label": 0,
+      "model": 0.9723505988052692,
+      "history": 0.9480582908521006,
+      "prior_recall_count": 3,
+      "report_count": 1913
+    },
+    {
+      "quarter": "2024 Q3",
+      "code": "GEI",
+      "label": 1,
+      "model": 0.9993581243144747,
+      "history": 0.9991777027244659,
+      "prior_recall_count": 12,
+      "report_count": 1902
+    },
+    {
+      "quarter": "2024 Q3",
+      "code": "DSP",
+      "label": 1,
+      "model": 0.8890950342554812,
+      "history": 0.9789595653296254,
+      "prior_recall_count": 3,
+      "report_count": 1870
+    },
+    {
+      "quarter": "2024 Q3",
+      "code": "EZW",
+      "label": 0,
+      "model": 0.00316900569510676,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 1657
+    },
+    {
+      "quarter": "2024 Q3",
+      "code": "NVZ",
+      "label": 0,
+      "model": 0.0064538304740654985,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 1627
+    },
+    {
+      "quarter": "2024 Q3",
+      "code": "BSZ",
+      "label": 1,
+      "model": 0.9970449314380118,
+      "history": 0.9991602217712473,
+      "prior_recall_count": 5,
+      "report_count": 1605
+    },
+    {
+      "quarter": "2024 Q3",
+      "code": "NBW",
+      "label": 1,
+      "model": 0.6768876845281342,
+      "history": 0.6373056094442506,
+      "prior_recall_count": 1,
+      "report_count": 1508
+    },
+    {
+      "quarter": "2024 Q3",
+      "code": "EOQ",
+      "label": 1,
+      "model": 0.9986410121700426,
+      "history": 0.9991777027244659,
+      "prior_recall_count": 7,
+      "report_count": 1497
+    },
+    {
+      "quarter": "2024 Q3",
+      "code": "LXH",
+      "label": 1,
+      "model": 0.9994636923713022,
+      "history": 0.9992716012239478,
+      "prior_recall_count": 7,
+      "report_count": 1447
+    },
+    {
+      "quarter": "2024 Q3",
+      "code": "GCJ",
+      "label": 1,
+      "model": 0.9988196361972045,
+      "history": 0.9991777027244659,
+      "prior_recall_count": 5,
+      "report_count": 1446
+    },
+    {
+      "quarter": "2024 Q3",
+      "code": "MCM",
+      "label": 0,
+      "model": 0.002735279991327882,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 1383
+    },
+    {
+      "quarter": "2024 Q3",
+      "code": "PKU",
+      "label": 0,
+      "model": 0.1751992050307024,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 1327
+    },
+    {
+      "quarter": "2024 Q3",
+      "code": "LPH",
+      "label": 1,
+      "model": 0.8997499425232051,
+      "history": 0.9523206285405613,
+      "prior_recall_count": 2,
+      "report_count": 1301
+    },
+    {
+      "quarter": "2024 Q3",
+      "code": "PZE",
+      "label": 0,
+      "model": 0.006799172623208867,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 1243
+    },
+    {
+      "quarter": "2024 Q4",
+      "code": "DZE",
+      "label": 1,
+      "model": 0.9957536334565356,
+      "history": 0.4151247569065796,
+      "prior_recall_count": 0,
+      "report_count": 216155
+    },
+    {
+      "quarter": "2024 Q4",
+      "code": "QBJ",
+      "label": 1,
+      "model": 0.9249561538853621,
+      "history": 0.7478153994904193,
+      "prior_recall_count": 0,
+      "report_count": 90871
+    },
+    {
+      "quarter": "2024 Q4",
+      "code": "QFG",
+      "label": 1,
+      "model": 0.4356156483260044,
+      "history": 0.7886422285415502,
+      "prior_recall_count": 1,
+      "report_count": 69582
+    },
+    {
+      "quarter": "2024 Q4",
+      "code": "OZP",
+      "label": 0,
+      "model": 0.013827651714865117,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 34136
+    },
+    {
+      "quarter": "2024 Q4",
+      "code": "BZD",
+      "label": 1,
+      "model": 0.025504254986795847,
+      "history": 0.7886422285415502,
+      "prior_recall_count": 1,
+      "report_count": 16374
+    },
+    {
+      "quarter": "2024 Q4",
+      "code": "FRN",
+      "label": 1,
+      "model": 0.9994060870249951,
+      "history": 0.9992716012239478,
+      "prior_recall_count": 22,
+      "report_count": 14037
+    },
+    {
+      "quarter": "2024 Q4",
+      "code": "FPA",
+      "label": 1,
+      "model": 0.9993378974035088,
+      "history": 0.9991315325759693,
+      "prior_recall_count": 10,
+      "report_count": 11955
+    },
+    {
+      "quarter": "2024 Q4",
+      "code": "QLG",
+      "label": 1,
+      "model": 0.06611393160070793,
+      "history": 0.6990735856978567,
+      "prior_recall_count": 1,
+      "report_count": 8066
+    },
+    {
+      "quarter": "2024 Q4",
+      "code": "LGW",
+      "label": 0,
+      "model": 0.006882481874841299,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 8045
+    },
+    {
+      "quarter": "2024 Q4",
+      "code": "FTR",
+      "label": 0,
+      "model": 0.004694794439752819,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 7617
+    },
+    {
+      "quarter": "2024 Q4",
+      "code": "PQF",
+      "label": 0,
+      "model": 0.079938128305945,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 7351
+    },
+    {
+      "quarter": "2024 Q4",
+      "code": "NXC",
+      "label": 0,
+      "model": 0.2021718930227265,
+      "history": 0.9877158228934908,
+      "prior_recall_count": 2,
+      "report_count": 7317
+    },
+    {
+      "quarter": "2024 Q4",
+      "code": "DTB",
+      "label": 0,
+      "model": 0.003431116094751265,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 6408
+    },
+    {
+      "quarter": "2024 Q4",
+      "code": "LWS",
+      "label": 0,
+      "model": 0.0015762415547656433,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 6271
+    },
+    {
+      "quarter": "2024 Q4",
+      "code": "OZD",
+      "label": 0,
+      "model": 0.02160616746572349,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 6185
+    },
+    {
+      "quarter": "2024 Q4",
+      "code": "NVN",
+      "label": 0,
+      "model": 0.001852207753430509,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 5457
+    },
+    {
+      "quarter": "2024 Q4",
+      "code": "CBK",
+      "label": 1,
+      "model": 0.9969450900707296,
+      "history": 0.9991777027244659,
+      "prior_recall_count": 9,
+      "report_count": 4894
+    },
+    {
+      "quarter": "2024 Q4",
+      "code": "OYC",
+      "label": 0,
+      "model": 0.021217198713347696,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 4033
+    },
+    {
+      "quarter": "2024 Q4",
+      "code": "LZG",
+      "label": 1,
+      "model": 0.97524360957356,
+      "history": 0.9020289478609749,
+      "prior_recall_count": 0,
+      "report_count": 3918
+    },
+    {
+      "quarter": "2024 Q4",
+      "code": "NAY",
+      "label": 1,
+      "model": 0.9321229152817426,
+      "history": 0.8638381008601128,
+      "prior_recall_count": 2,
+      "report_count": 3671
+    },
+    {
+      "quarter": "2024 Q4",
+      "code": "MKJ",
+      "label": 0,
+      "model": 0.007639826969201305,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 3556
+    },
+    {
+      "quarter": "2024 Q4",
+      "code": "MGB",
+      "label": 0,
+      "model": 0.006640043051382449,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 3514
+    },
+    {
+      "quarter": "2024 Q4",
+      "code": "NPT",
+      "label": 0,
+      "model": 0.0036374301623937704,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 3100
+    },
+    {
+      "quarter": "2024 Q4",
+      "code": "GDW",
+      "label": 1,
+      "model": 0.9951147459903615,
+      "history": 0.9480582908521006,
+      "prior_recall_count": 3,
+      "report_count": 3047
+    },
+    {
+      "quarter": "2024 Q4",
+      "code": "NIK",
+      "label": 0,
+      "model": 0.0021644726730203354,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 2949
+    },
+    {
+      "quarter": "2024 Q4",
+      "code": "MVK",
+      "label": 0,
+      "model": 0.0027069391396212466,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 2944
+    },
+    {
+      "quarter": "2024 Q4",
+      "code": "FET",
+      "label": 0,
+      "model": 0.2245460822722969,
+      "history": 0.6770842494133246,
+      "prior_recall_count": 1,
+      "report_count": 2919
+    },
+    {
+      "quarter": "2024 Q4",
+      "code": "JWH",
+      "label": 1,
+      "model": 0.9971867111758033,
+      "history": 0.9992716012239478,
+      "prior_recall_count": 10,
+      "report_count": 2895
+    },
+    {
+      "quarter": "2024 Q4",
+      "code": "LWP",
+      "label": 0,
+      "model": 0.0012150989765325533,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 2661
+    },
+    {
+      "quarter": "2024 Q4",
+      "code": "NVY",
+      "label": 0,
+      "model": 0.0014222688139430882,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 2557
+    },
+    {
+      "quarter": "2024 Q4",
+      "code": "DSQ",
+      "label": 0,
+      "model": 0.02586103935203783,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 2507
+    },
+    {
+      "quarter": "2024 Q4",
+      "code": "FDF",
+      "label": 0,
+      "model": 0.3970052696491153,
+      "history": 0.275916219917718,
+      "prior_recall_count": 1,
+      "report_count": 2423
+    },
+    {
+      "quarter": "2024 Q4",
+      "code": "PKU",
+      "label": 0,
+      "model": 0.07966139858749416,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 2423
+    },
+    {
+      "quarter": "2024 Q4",
+      "code": "FWM",
+      "label": 0,
+      "model": 0.0029504893288830373,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 2202
+    },
+    {
+      "quarter": "2024 Q4",
+      "code": "OWB",
+      "label": 1,
+      "model": 0.9975707425242475,
+      "history": 0.9992716012239478,
+      "prior_recall_count": 21,
+      "report_count": 2138
+    },
+    {
+      "quarter": "2024 Q4",
+      "code": "DSP",
+      "label": 1,
+      "model": 0.9303321475111055,
+      "history": 0.8256420913332224,
+      "prior_recall_count": 4,
+      "report_count": 1902
+    },
+    {
+      "quarter": "2024 Q4",
+      "code": "FDS",
+      "label": 0,
+      "model": 0.7450972583905182,
+      "history": 0.8566816223587224,
+      "prior_recall_count": 2,
+      "report_count": 1876
+    },
+    {
+      "quarter": "2024 Q4",
+      "code": "GAM",
+      "label": 0,
+      "model": 0.9809266486121315,
+      "history": 0.9821479727898592,
+      "prior_recall_count": 4,
+      "report_count": 1836
+    },
+    {
+      "quarter": "2024 Q4",
+      "code": "GEI",
+      "label": 1,
+      "model": 0.9993790351992943,
+      "history": 0.9992716012239478,
+      "prior_recall_count": 15,
+      "report_count": 1730
+    },
+    {
+      "quarter": "2024 Q4",
+      "code": "MNT",
+      "label": 1,
+      "model": 0.605619525295366,
+      "history": 0.5523535109626414,
+      "prior_recall_count": 1,
+      "report_count": 1676
+    },
+    {
+      "quarter": "2024 Q4",
+      "code": "EOQ",
+      "label": 1,
+      "model": 0.9984744146580113,
+      "history": 0.9991602217712473,
+      "prior_recall_count": 7,
+      "report_count": 1660
+    },
+    {
+      "quarter": "2024 Q4",
+      "code": "NVZ",
+      "label": 0,
+      "model": 0.009261181940233489,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 1599
+    },
+    {
+      "quarter": "2024 Q4",
+      "code": "BSZ",
+      "label": 1,
+      "model": 0.9980796470920064,
+      "history": 0.9991777027244659,
+      "prior_recall_count": 6,
+      "report_count": 1557
+    },
+    {
+      "quarter": "2024 Q4",
+      "code": "MEA",
+      "label": 1,
+      "model": 0.9151953343948346,
+      "history": 0.9643415700696817,
+      "prior_recall_count": 2,
+      "report_count": 1484
+    },
+    {
+      "quarter": "2024 Q4",
+      "code": "NBW",
+      "label": 1,
+      "model": 0.6966818930708484,
+      "history": 0.6956978422010114,
+      "prior_recall_count": 1,
+      "report_count": 1473
+    },
+    {
+      "quarter": "2024 Q4",
+      "code": "LPH",
+      "label": 1,
+      "model": 0.8473870314212262,
+      "history": 0.93132291980092,
+      "prior_recall_count": 2,
+      "report_count": 1434
+    },
+    {
+      "quarter": "2024 Q4",
+      "code": "EZW",
+      "label": 0,
+      "model": 0.0031544625056439935,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 1430
+    },
+    {
+      "quarter": "2024 Q4",
+      "code": "OZO",
+      "label": 0,
+      "model": 0.039549270229377737,
+      "history": 0.04715771632569339,
+      "prior_recall_count": 0,
+      "report_count": 1415
+    },
+    {
+      "quarter": "2024 Q4",
+      "code": "FOZ",
+      "label": 1,
+      "model": 0.9875362362491646,
+      "history": 0.7952225875754081,
+      "prior_recall_count": 1,
+      "report_count": 1403
+    },
+    {
+      "quarter": "2024 Q4",
+      "code": "LJS",
+      "label": 1,
+      "model": 0.9881608061509317,
+      "history": 0.7158553269179974,
+      "prior_recall_count": 1,
+      "report_count": 1396
+    }
+  ]
 }
