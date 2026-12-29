@@ -12,6 +12,7 @@ import re
 import tempfile
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import zipfile
 from collections import Counter
@@ -25,16 +26,36 @@ RAW = ROOT / "data" / "raw"
 GUDID_URL = "https://accessgudid.nlm.nih.gov/release_files/download/AccessGUDID_Delimited_Full_Release_20261201.zip"
 INDEX_URL = "https://api.fda.gov/download.json"
 HEADERS = {"User-Agent": "RecallRadar/2.0 (research project)"}
+HOSTS = {"api.fda.gov", "download.open.fda.gov", "accessgudid.nlm.nih.gov"}
 TABLES = ("recall", "classification", "510k", "pma", "enforcement")
 FIRST_YEAR = 2004
 CODE = re.compile(r"^[A-Z]{3}$")
 
 
+def check_url(url: str) -> str:
+    """The file list comes from the network, so only https links to the expected FDA and NLM hosts are opened."""
+    parts = urllib.parse.urlsplit(url)
+    if parts.scheme != "https" or parts.netloc not in HOSTS:  # netloc, so a user name or a port is refused too
+        raise ValueError(f"refused to open {url!r}")
+    return url
+
+
+class CheckedRedirects(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return super().redirect_request(req, fp, code, msg, headers, check_url(newurl))
+
+
+OPENER = urllib.request.build_opener(CheckedRedirects)
+
+
+def fetch(url: str):
+    return OPENER.open(urllib.request.Request(check_url(url), headers=HEADERS), timeout=120)
+
+
 def download(url: str, path: Path) -> None:
     for attempt in range(8):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=HEADERS), timeout=120) as response, \
-                    path.open("wb") as out:
+            with fetch(url) as response, path.open("wb") as out:
                 while chunk := response.read(1 << 20):
                     out.write(chunk)
             zipfile.ZipFile(path)
@@ -119,7 +140,7 @@ def main() -> None:
     parser.add_argument("--workers", type=int, default=2)
     args = parser.parse_args()
     (RAW / "events").mkdir(parents=True, exist_ok=True)
-    with urllib.request.urlopen(urllib.request.Request(INDEX_URL, headers=HEADERS), timeout=120) as response:
+    with fetch(INDEX_URL) as response:
         index = json.load(response)["results"]["device"]
     for table in TABLES:
         path = RAW / f"{table}.zip"
