@@ -102,7 +102,7 @@ Written and committed before the new code scored any 2025, 2026 or 2014 to 2016 
 Learning rate, number of trees, leaves and damping carry over. Two settings have no direct equivalent. LightGBM picks a random part of the features for each tree, and scikit-learn for each split. LightGBM also draws new rows for each tree. These were chosen on the development years only (outcomes 2017 to 2024), by one rule set beforehand: best average precision for all device types, and within 0.002 of the best, the simpler setting (no row sampling, then more features per split).
 
 - **Model:** features per split 0.1, 0.3 or 1.0, with and without a 70% row sample. Chosen: 0.3, no row sample.
-- **Recall history alone:** features 0.3, 0.5, 0.9 or 1.0, with and without the row sample. The best, 0.264, was below its LightGBM score of 0.273. So as not to weaken this rival, it also got three seeds like the model and a second search over features (0.1, 0.3, 0.5) leaf size (30, 100, 300) and damping (5, 100). Chosen: 0.1, leaf size 30, damping 5.
+- **Recall history alone:** features 0.3, 0.5, 0.9 or 1.0, with and without the row sample. The best, 0.264, was below its LightGBM score of 0.273. So as not to weaken this rival, it also got three seeds like the model and a second search over features (0.1, 0.3, 0.5), leaf size (30, 100, 300) and damping (5, 100). Chosen: 0.1, leaf size 30, damping 5.
 - **Old method:** the same feature choices and row sample, then three seeds, features 0.1, 0.3 or 0.5, and damping of 0 or 100. Chosen: 0.1, no damping.
 
 | Development years, average precision (share caught in top 100) | LightGBM | scikit-learn |
@@ -112,3 +112,33 @@ Learning rate, number of trees, leaves and damping carry over. Two settings have
 | Old method | 0.221 (41%) | 0.242 (44%) |
 
 The old method, the rival in the primary measure, got stronger from this search. The final test and `--early` now run once each. The results are published whichever way they go, and nothing is changed after them. The 2027 forecast is remade with the same code, still before any 2027 outcome exists.
+
+### Results of the swap
+
+Settings were not changed after these runs. Before is the third run above.
+
+| Final test (outcomes in 2025 and 2026) | Before | After |
+| --- | ---: | ---: |
+| Average precision, new model | 0.422 | 0.423 |
+| Average precision, old method | 0.330 | 0.331 |
+| Gain (primary measure) | 0.092 (0.044 to 0.141) | 0.092 (0.046 to 0.141) |
+| Average precision, recall history alone | 0.383 | 0.378 |
+| Gain (second measure) | 0.038 (0.002 to 0.073) | 0.045 (0.009 to 0.080) |
+| No recent Class I, caught in top 100: new model | 44% | 44% |
+| Four numbers, and the lead in points | 31%, 13 (4 to 22) | 31%, 14 (5 to 22) |
+| Recall history alone, and the lead in points | 27%, 16 (7 to 24) | 27%, 17 (9 to 27) |
+
+Every claim about 2025 and 2026 still holds.
+
+| Older years (outcomes in 2014 to 2016) | Before | After |
+| --- | ---: | ---: |
+| No recent Class I, caught in top 100: new model | 39% | 39% |
+| Recall history alone, and the lead in points (first measure) | 25%, 15 (2 to 27) | 27%, 12 (-0.4 to 25) |
+| Four numbers, and the lead in points (second measure) | 39%, 0 (-12 to 13) | 39%, 0 (-12 to 14) |
+| All types, average precision: new model | 0.264 | 0.273 |
+| Recall history alone, and the gain | 0.219 (-0.003 to 0.091) | 0.285 (-0.068 to 0.034) |
+| Old method, and the gain | 0.204 (0.006 to 0.111) | 0.222 (-0.002 to 0.098) |
+
+**One claim no longer holds.** The lead over recall history in the older years is not proven any more, because recall history alone got better there with the new trees and smaller leaves. The README and the site now say so. In these years no lead over a simple method is proven.
+
+**Resampling companies.** Each device type with a Class I recall was grouped under the company of its first one. The gain over recall history is then 0.001 to 0.097. Joining companies that share a device type as well puts zero inside the range of every lead, because 105 of the 154 positive device types then fall into one group. An outside check before the swap gave -0.003 to 0.067 with its own grouping.

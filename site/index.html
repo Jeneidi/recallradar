@@ -187,13 +187,13 @@
 <thead>
 <tr><th>Method</th><th>Caught in top 100</th><th>Ranking score, all devices</th></tr></thead>
 <tbody>
-<tr class="winner"><td>RecallRadar</td><td>44%</td><td>0.422</td></tr>
-<tr><td>RecallRadar without incident reports</td><td>41%</td><td>0.411</td></tr>
+<tr class="winner"><td>RecallRadar</td><td>44%</td><td>0.423</td></tr>
+<tr><td>RecallRadar without incident reports</td><td>43%</td><td>0.417</td></tr>
 <tr><td>Simple model: reports, deaths, recalls, past Class I</td><td>31%</td><td>0.366</td></tr>
-<tr><td>First version of RecallRadar</td><td>31%</td><td>0.330</td></tr>
-<tr><td>Recall history alone</td><td>27%</td><td>0.383</td></tr>
+<tr><td>First version of RecallRadar</td><td>31%</td><td>0.331</td></tr>
+<tr><td>Recall history alone</td><td>27%</td><td>0.378</td></tr>
 <tr><td>Sorting by report count</td><td>17%</td><td>0.195</td></tr></tbody></table>
-<p class="prose">The lead over recall history is 16 points, with a 95% interval of 7 to 24. Over the simple four-number model it is 13 points, 4 to 22. The value of the incident reports on their own is not proven.</p>
+<p class="prose">The lead over recall history is 17 points, with a 95% interval of 9 to 27. Over the simple four-number model it is 14 points, 5 to 22. The value of the incident reports on their own is not proven.</p>
       </div>
     </section>
 
@@ -227,7 +227,7 @@
 <button type="button" id="more" class="btn btn-ghost" hidden>Show all 100</button></div>
 <div>
 <h2 id="try-title" class="h2">See the lists, and what happened.</h2>
-<p class="prose">The 2027 forecast was saved on December 29, 2026, before any of its answers existed. Past lists show which picks had a Class I recall within 12 months, and why.</p>
+<p class="prose">The 2027 forecast was saved on December 30, 2026, before any of its answers existed. Past lists show which picks had a Class I recall within 12 months, and why.</p>
 <p class="prose">Company names are the ones with the most reports for that device type. Being listed does not mean a company’s product is unsafe.</p>
 </div>
 <div>
@@ -244,16 +244,16 @@
 <p>The openFDA bulk files for device reports, recalls, enforcement reports, classifications and clearances, plus the AccessGUDID device catalogue. The final test has 11,090 rows across 2,570 device types and five quarterly dates.</p></div>
         <div class="card">
 <p class="h3">Model</p>
-<p>Three small models are averaged. One logistic model predicts a Class I recall directly. A pair multiplies the chance of any recall by the chance that it is Class I. The third is a set of shallow LightGBM trees.</p></div>
+<p>Three small models are averaged. One logistic model predicts a Class I recall directly. A pair multiplies the chance of any recall by the chance that it is Class I. The third is a set of shallow decision trees.</p></div>
         <div class="card">
 <p class="h3">Leak checks</p>
 <p>Recall numbers and makers’ follow-up notes on reports are never read, because they can be filled in later. A test adds future reports and recalls and checks that no past value changes. Training labels count only if they were public by the list’s date.</p></div>
         <div class="card">
 <p class="h3">Measures</p>
-<p>Across all device types, average precision rose from 0.330 to 0.422, a gain of 0.092 with a 95% interval of 0.044 to 0.141. Intervals resample whole device types 2,000 times. For all types, the top 100 itself is no better than recall history alone.</p></div>
+<p>Across all device types, average precision rose from 0.331 to 0.423, a gain of 0.092 with a 95% interval of 0.046 to 0.141. Intervals resample whole device types 2,000 times. For all types, the top 100 itself is no better than recall history alone.</p></div>
         <div class="card">
 <p class="h3">Limits</p>
-<p>Four of five picks are misses. In an extra check on 2014 to 2016, the list again beat recall history (39% against 25%), but only tied the simple four-number model. Late 2026 recalls can be missing, because posting takes about six weeks. Device class, implant and life-support flags are read as they stand today. The list ranks device types, not products or companies, and it is not medical advice.</p></div>
+<p>Four of five picks are misses. In an extra check on 2014 to 2016, the list caught 39%. That is no proven lead over recall history (27%) or the simple four-number model (39%). Late 2026 recalls can be missing, because posting takes about six weeks. Device class, implant and life-support flags are read as they stand today. The list ranks device types, not products or companies, and it is not medical advice.</p></div>
       </div>
     </section>
 

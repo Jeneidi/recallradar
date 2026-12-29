@@ -84,7 +84,7 @@ def test_published_numbers(results):
                 low, high = row[f"{kind}_gain_ci95"]
                 interval = f"({low * 100:+.0f} to {high * 100:+.0f})" if name == "fresh" else f"({low:+.3f} to {high:+.3f})"
                 assert interval in readme, (name, method, interval)
-    for method in ("model", "history", "old", "reports", "four_numbers"):
+    for method in ("model", "history", "old", "reports", "four_numbers", "no_reports"):
         assert f"{results['fresh'][method]['caught_top_100']:.0%}" in site
         assert f"{results['all'][method]['average_precision']:.3f}" in site
     for text in (readme, site):
