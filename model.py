@@ -2,12 +2,14 @@
 
 python model.py          final test (2025 and 2026 outcomes), forecast, site/results.json
 python model.py --dev    the development years (outcomes 2017 to 2024) used for every choice
+python model.py --early  a later check on older years (outcomes 2014 to 2016), planned in PLAN.md before scoring
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import warnings
 from pathlib import Path
 
 import lightgbm as lgb
@@ -17,16 +19,20 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
+# NumPy on Apple chips raises false overflow warnings here. Real ones would fail the NaN check in main().
+warnings.filterwarnings("ignore", message=".* encountered in matmul", category=RuntimeWarning)
+
 ROOT = Path(__file__).resolve().parent
 TABLE = ROOT / "data" / "processed" / "features.parquet"
 CONTEXT = ROOT / "data" / "processed" / "context.json"
 RESULTS = ROOT / "site" / "results.json"
 FIRST_LABEL_END = pd.Timestamp("2012-12-31")  # FDA enforcement reports, which carry the class, start in 2012
+EARLY = list(pd.date_range("2013-12-31", "2015-12-31", freq="QE"))
 DEV = [pd.Timestamp(f"{y}-12-31") for y in range(2016, 2024)]
 FINAL = list(pd.date_range("2024-12-31", "2025-12-31", freq="QE"))
 FORECAST = pd.Timestamp("2026-12-31")
 TOP = 100
-NOT_FEATURES = ["snapshot", "code", "label", "label_known", "label_any", "end", "y"]
+NOT_FEATURES = ["snapshot", "code", "label", "label_known", "label_any", "any_known", "end"]
 
 # The method this repo shipped before: seven features, one LightGBM model, the same settings.
 OLD = ["reports_12m", "injury_share", "death_share", "rise_3m", "makers_12m", "recalls_1y", "years_since_recalls"]
@@ -62,6 +68,7 @@ def split(table: pd.DataFrame, snapshot: pd.Timestamp) -> tuple[pd.DataFrame, pd
     """Train on windows that closed by the snapshot, with only the labels that were public by then."""
     train = table[(table.end <= snapshot) & (table.end > FIRST_LABEL_END)].copy()
     train["y"] = (train.label.eq(1) & (train.label_known <= snapshot)).astype(int)
+    train["y_any"] = (train.label_any.eq(1) & (train.any_known <= snapshot)).astype(int)
     if (train.snapshot >= snapshot).any():
         raise AssertionError("a training row starts on or after the test snapshot")
     return train, table[table.snapshot == snapshot].reset_index(drop=True)
@@ -90,8 +97,8 @@ def ensemble(train: pd.DataFrame, test: pd.DataFrame, columns: list[str]) -> tup
     x, z = train[columns], test[columns]
     direct = logistic(x, train.y)
     # Second view: chance of any recall, times the chance that a recall is Class I. It learns from far more recalls.
-    recalled = train[train.label_any == 1]
-    any_recall, severe = logistic(x, train.label_any), logistic(recalled[columns], recalled.y)
+    recalled = train[train.y_any == 1]
+    any_recall, severe = logistic(x, train.y_any), logistic(recalled[columns], recalled.y)
     trees = np.mean([boost(x, train.y, {**TREES, "seed": seed}, 400).predict(z) for seed in range(3)], axis=0)
     prob = lambda model: model.predict_proba(squash(z))[:, 1]
     return (odds(prob(direct)) + odds(prob(any_recall) * prob(severe)) + odds(trees)) / 3, direct
@@ -219,14 +226,16 @@ def show(result: dict) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dev", action="store_true")
+    parser.add_argument("--early", action="store_true")
     args = parser.parse_args()
     table = load_table()
-    if args.dev:
+    if args.dev or args.early:
         table = table[table.end <= "2024-12-31"]  # nothing from the final test years can be read here
-        scores = pd.concat([score_all(table, t)[0] for t in DEV])
-        show(evaluate(scores, 500))
+        scores = pd.concat([score_all(table, t)[0] for t in (EARLY if args.early else DEV)])
+        draws = 2000 if args.early else 500
+        show(evaluate(scores, draws))
         print("No Class I recall in the last 3 years:")
-        show(evaluate(scores[scores.class1_3y == 0], 500))
+        show(evaluate(scores[scores.class1_3y == 0], draws))
         return
     context = json.loads(CONTEXT.read_text())
     parts, lists = [], {}
@@ -261,7 +270,8 @@ def main() -> None:
     print("No Class I recall in the last 3 years:")
     show(result["fresh"])
     RESULTS.write_text(json.dumps(result, separators=(",", ":"), allow_nan=False) + "\n")
-    scores.to_csv(ROOT / "data" / "processed" / "test_scores.csv.gz", index=False)
+    scores.to_csv(ROOT / "data" / "processed" / "test_scores.csv.gz", index=False,
+                  compression={"method": "gzip", "mtime": 0})  # no timestamp, so a rerun leaves Git clean
 
 
 if __name__ == "__main__":

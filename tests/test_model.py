@@ -23,8 +23,22 @@ def test_training_uses_closed_windows_and_public_labels():
     table = model.load_table()
     train, test = model.split(table, model.FINAL[0])
     assert (train.end <= model.FINAL[0]).all() and (test.snapshot == model.FINAL[0]).all()
-    late = train.label.eq(1) & (train.label_known > model.FINAL[0])
-    assert late.any() and not train.y[late].any()
+    for y, label, known in (("y", "label", "label_known"), ("y_any", "label_any", "any_known")):
+        late = train[label].eq(1) & (train[known] > model.FINAL[0])
+        assert late.any() and not train[y][late].any()
+        assert (train[y][~late] == train[label][~late]).all()
+
+
+def test_recalls_posted_after_the_snapshot_cannot_change_a_score(monkeypatch):
+    monkeypatch.setitem(model.TREES, "num_threads", 2)
+    table, t = model.load_table(), model.FINAL[0]
+    edited = table.copy()
+    for label, known in (("label", "label_known"), ("label_any", "any_known")):
+        late = edited[known] > t
+        assert late.any()
+        edited.loc[late, label], edited.loc[late, known] = 0, pd.NaT
+    before, after = (model.score_all(x, t)[0].drop(columns="label") for x in (table, edited))
+    pd.testing.assert_frame_equal(before, after)
 
 
 def test_measures():

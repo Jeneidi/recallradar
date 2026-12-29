@@ -65,3 +65,20 @@ The first run, on the code committed with this plan, scored 0.422 against 0.335 
 While reading the results I found a bug. Reports and recalls with no registration number were credited to one real company. I fixed it, kept every other choice, and ran the test again. The scores barely moved: 0.422 against 0.330, a gain of 0.092 (0.044 to 0.141), and the same 0.038 against recall history. The README shows the second run, because that is what the code reproduces. In the harder group the top 100 share went from 43% to 44%.
 
 These outcomes are now used. The 2027 forecast in `site/results.json` is the next clean test. It was made on 2026-12-29 and can be scored once 2027 recalls are posted.
+
+## Leak fix after an outside review
+
+An independent review found a real leak. One of the three small models learns from recalls of any class. Its training labels had no public date, so 40 to 80 of about 100,000 training rows per list were marked positive from recalls that had started but were not posted yet. That broke the rule above. No outcome after a list's date was used, and the 2027 forecast had no affected rows.
+
+The fix saves the date each label became public and uses it for every training label. A new test removes all later postings and checks that no score changes. It fails on the old code. No other choice changed. The final test is run a third time, only to replace the published numbers with leak-free ones. It is not a new test.
+
+The development table above predates both fixes. On the current code the new model is still at 0.336 and 54%, and the old method is at 0.221 and 41% (it was 0.229 and 44%). In the group with no Class I recall in three years, the new model and the four-number model tied in development on average precision (0.120 each). In the top 100 it was 40% against 33%, not proven (interval -2 to +13 points).
+
+## Extra check on older years
+
+Written and committed before scoring. The 2025 and 2026 outcomes are used up, and no newer ones exist. So the frozen method is also scored on older years: nine quarterly lists from 2013-12-31 to 2015-12-31 (outcomes in 2014 to 2016), each trained only on earlier windows. Run it with `model.py --early`.
+
+- These Class I outcomes were never scored. They are not fully untouched: the dropped "any recall" question was explored on year-end lists from 2013 on, and these years were training data in development.
+- Conditions are harder: one to three years of training data, because recall classes are public only from 2012.
+- **First measure:** in the group with no Class I recall in three years, the share caught in the top 100, against recall history alone. **Second:** the same against the four-number model. Same intervals as the final test.
+- The result is published whichever way it goes, and nothing is changed after it.

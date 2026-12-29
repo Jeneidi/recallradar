@@ -18,7 +18,6 @@ from collections import Counter
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 
-import orjson
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent
@@ -52,7 +51,7 @@ def download(url: str, path: Path) -> None:
 
 def load_zip(path: Path) -> list[dict]:
     with zipfile.ZipFile(path) as archive:
-        return orjson.loads(archive.read(archive.namelist()[0]))["results"]
+        return json.loads(archive.read(archive.namelist()[0]))["results"]
 
 
 def reduce_events(records: list[dict]) -> tuple[pd.DataFrame, ...]:

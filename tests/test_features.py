@@ -53,6 +53,8 @@ def test_values_and_label(monkeypatch):
     assert (abc.recalls_ever, abc.class1_ever, abc.recalls_1y) == (1, 1, 0)  # event 2 was not posted yet
     assert (abc.label, abc.label_known) == (1, pd.Timestamp("2021-06-05"))
     assert (rows.loc["XYZ"].label, rows.loc["XYZ"].label_any) == (0, 1)
+    assert rows.loc["XYZ"].any_known == pd.Timestamp("2021-08-01")
+    assert abc.any_known == pd.Timestamp("2021-06-01")
 
 
 def test_the_future_cannot_change_the_past(monkeypatch):

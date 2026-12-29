@@ -28,7 +28,7 @@ SNAPSHOTS = list(pd.date_range("2008-12-31", "2026-12-31", freq="QE"))
 START = pd.Period("2004-01", "M")
 SUMS = ["reports", "events", "death", "injury", "malfunction", "voluntary", "facility"]
 ID = ["snapshot", "code"]
-LABELS = ["label", "label_known", "label_any"]
+LABELS = ["label", "label_known", "label_any", "any_known"]
 # Device problem terms chosen by the reporter, grouped into themes a reviewer would recognise.
 THEMES = {
     "power": r"battery|power|charg|circuit|voltage",
@@ -319,9 +319,11 @@ def label_rows(rows: pd.DataFrame, recalls: pd.DataFrame, snapshot: pd.Timestamp
     window = recalls[(recalls.start > snapshot) & (recalls.start <= snapshot + pd.DateOffset(years=1))]
     severe = window.dropna(subset=["class1_known"]).groupby("code").class1_known.min()
     rows["label"] = rows.code.isin(severe.index).astype(int)
-    # When the label was first public. Training for a snapshot uses only labels public by that date.
+    # When each label was first public. Training for a snapshot uses only labels public by that date.
     rows["label_known"] = rows.code.map(severe)
-    rows["label_any"] = rows.code.isin(window.code).astype(int)
+    posted = window.groupby("code").known.min()
+    rows["label_any"] = rows.code.isin(posted.index).astype(int)
+    rows["any_known"] = rows.code.map(posted)
     return rows
 
 
