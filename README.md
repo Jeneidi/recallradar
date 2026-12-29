@@ -4,7 +4,7 @@
 
 RecallRadar reads 26 million FDA incident reports and every recall since 2002, then ranks about 2,200 device types. Scored on 2025 and 2026, years it had never seen:
 
-- Among device types with **no Class I recall in the past three years**, its top 100 list held **44%** of the ones that got one. Recall history alone held 27%. Sorting by report count held 17%.
+- Among device types with **no Class I recall in the past three years**, its top 100 list held **44%** of the ones that got one. A simple four-number model held 31%, recall history alone 27%, and sorting by report count 17%.
 - Across all device types it scored **0.422 average precision**, against 0.330 for the first version of this project. The gain is 0.092 (95% interval 0.044 to 0.141).
 
 [See the lists and the 2027 forecast](https://recallradar.mjeneidi.com)
@@ -18,7 +18,7 @@ Five quarterly lists, from December 2024 to December 2025. Each looks 12 months 
 | Method | Average precision | Caught in top 100 | RecallRadar's lead in the top 100, 95% interval |
 | --- | ---: | ---: | --- |
 | **RecallRadar** | 0.183 | 44% | |
-| Same model without incident reports | 0.174 | 41% | +3 points (-5 to +10) |
+| Same model without incident reports | 0.174 | 41% | +3 points (-6 to +10) |
 | Old RecallRadar, 7 features | 0.123 | 31% | +13 (+5 to +22) |
 | Four numbers: reports, deaths, recalls, past Class I | 0.123 | 31% | +13 (+4 to +22) |
 | Sort by past Class I count | 0.118 | 29% | +15 (+5 to +23) |
@@ -34,15 +34,29 @@ Five quarterly lists, from December 2024 to December 2025. Each looks 12 months 
 | Same model without incident reports | 0.411 | 46% | +0.010 (-0.011 to +0.033) |
 | Recall history alone | 0.383 | 44% | +0.038 (+0.002 to +0.073) |
 | Four numbers: reports, deaths, recalls, past Class I | 0.366 | 41% | +0.056 (+0.023 to +0.086) |
-| Sort by past Class I count | 0.357 | 42% | +0.064 (+0.026 to +0.101) |
+| Sort by past Class I count | 0.357 | 42% | +0.064 (+0.025 to +0.101) |
 | Old RecallRadar, 7 features | 0.330 | 37% | +0.092 (+0.044 to +0.141) |
 | Sort by deaths reported | 0.199 | 26% | +0.222 (+0.153 to +0.296) |
-| Sort by report count | 0.195 | 24% | +0.227 (+0.155 to +0.291) |
+| Sort by report count | 0.195 | 24% | +0.227 (+0.154 to +0.291) |
 
 [Average precision](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html) rewards lists that put the right types near the top. "Caught" is the share of the device types with a Class I recall that made the top 100. Intervals come from 2,000 resamples of whole device types. "Old RecallRadar" is the earlier seven features and settings, retrained on this question.
 
+### Older years, as an extra check
+
+The same method, unchanged, on nine lists from 2013 to 2015 (outcomes in 2014 to 2016), with only one to three years of training data. The check was planned before these outcomes were scored. For device types with no Class I recall in the past three years:
+
+| Method | Caught in top 100 | RecallRadar's lead, 95% interval |
+| --- | ---: | --- |
+| **RecallRadar** | 39% | |
+| Four numbers | 39% | 0 points (-12 to +13) |
+| Recall history alone | 25% | +15 (+2 to +27) |
+
+The lead over recall history held. The lead over the four-number model did not.
+
 ### What this does not show
 
+- **The lead over the four-number model is proven only for 2025 and 2026.** In the older years, and in the development years (40% against 33%, interval -2 to +13 points), it was not.
+- The plan's main measure was average precision for all device types. The group with no recent Class I recall was a second result, named in the plan before scoring.
 - **The incident reports alone are not proven to help.** Without them the model scores almost the same. The lead over recall history comes mainly from other signals: related devices, the makers' other recalls, clearances and products on the market.
 - For all device types, the top 100 list is no better than recall history alone. The lead there is in the order of the list.
 - Most picks are misses. In the harder group, 19 of every 100 picks had a Class I recall, against 2 in 100 by chance.
@@ -57,7 +71,7 @@ Five quarterly lists, from December 2024 to December 2025. Each looks 12 months 
 2. `features.py` builds 81 numbers per device type and quarter: report volume and sudden rises, death and injury mix, seven groups of device problems, how many makers and how often they are recalled, recalls of related devices, clearances, and products on the market.
 3. `model.py` averages three small models. One predicts a Class I recall directly. One multiplies the chance of any recall by the chance that it is Class I, which lets it learn from far more recalls. One is a set of shallow LightGBM trees.
 
-**Guarding against leaks.** Reports count from the month they were added to the public file, plus three months, because that is how far openFDA runs behind. Recalls count from their posting date, and their class from the FDA enforcement report. The fields most likely to give the answer away (recall numbers, remedial actions, makers' follow-up notes) are never read. A test adds future reports and recalls and checks that a past snapshot does not change by a single value.
+**Guarding against leaks.** Reports count from the month they were added to the public file, plus three months, because that is how far openFDA runs behind. Recalls count from their posting date, and their class from the FDA enforcement report. The fields most likely to give the answer away (recall numbers, remedial actions, makers' follow-up notes) are never read. A test adds future reports and recalls and checks that a past snapshot does not change by a single value. Another removes every recall posted after a list's date and checks that no score changes.
 
 ## Run it
 
@@ -69,6 +83,7 @@ uv pip install --python .venv/bin/python -r requirements.txt
 .venv/bin/python -m pytest -q
 .venv/bin/python model.py          # final test and the 2027 forecast, about 1 minute
 .venv/bin/python model.py --dev    # the development years, 2017 to 2024
+.venv/bin/python model.py --early  # the extra check, 2014 to 2016
 python3 -m http.server 8000 --bind 127.0.0.1 --directory site
 ```
 

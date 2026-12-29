@@ -82,3 +82,13 @@ Written and committed before scoring. The 2025 and 2026 outcomes are used up, an
 - Conditions are harder: one to three years of training data, because recall classes are public only from 2012.
 - **First measure:** in the group with no Class I recall in three years, the share caught in the top 100, against recall history alone. **Second:** the same against the four-number model. Same intervals as the final test.
 - The result is published whichever way it goes, and nothing is changed after it.
+
+## Results of the third run and the extra check
+
+**Final test, leak-free:** 0.422 against 0.330 for the old method, a gain of 0.092 (0.044 to 0.141), and 0.038 against recall history (0.002 to 0.073). In the group with no recent Class I recall, the top 100 share stayed at 44%, against 31% for four numbers and 27% for recall history. The leak had not lifted any published result.
+
+**Older years, first measure:** 39% against 25% for recall history alone, a lead of 15 points (2 to 27). It held.
+
+**Older years, second measure:** 39% against 39% for the four-number model (interval -12 to +13 points). No lead.
+
+For all device types in the older years, average precision was 0.264, against 0.219 for recall history (gain interval -0.003 to 0.091), 0.277 for four numbers and 0.204 for the old method (gain interval 0.006 to 0.111). So the lead over a good simple model is shown only in 2025 and 2026.
