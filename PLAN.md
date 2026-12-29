@@ -1,0 +1,59 @@
+# Test plan
+
+Written and committed before any 2025 or 2026 outcome was scored.
+
+## What was weak
+
+The first version scored 0.965 average precision, against 0.950 for recall history alone, with an interval that included zero.
+It covered only the 50 most reported device types per quarter, and 47% of the rows were positive. The test was too easy, and the reports added nothing proven.
+
+## New question
+
+**Which device types will have a Class I recall start in the next 12 months?** Class I is the FDA's most serious recall class.
+The list covers every FDA product code with at least one incident report in the past year: about 2,000 types, of which 2% to 4% are positive.
+
+## What the model may see on a snapshot date
+
+- Reports: by the later of the received and added dates, held back three more months. On 2026-12-29 the newest full month in openFDA was September 2026, so a live run would have the same gap.
+- Recalls: from the posting date. Recall class: from the date of the FDA enforcement report.
+- Clearances: by decision date. Device ID entries: by publish date.
+- Not used, because they can be filled in later: recall numbers and remedial actions on reports, and makers' follow-up notes.
+- Training labels: only windows that have closed, with only the recalls public by the snapshot.
+
+## Split
+
+- **Development:** year-end snapshots 2016 to 2023 (outcomes 2017 to 2024). Every choice was made here.
+- **Final test:** five quarterly snapshots from 2024-12-31 to 2025-12-31 (outcomes in 2025 and 2026). The model is refit for each snapshot. `model.py --dev` drops these outcomes before doing anything.
+- The last window closes on 2026-12-31 and the recall file was exported on 2026-12-28. Recalls take about six weeks to be posted, so some late 2026 recalls are missing. This affects every method equally.
+
+## Measure
+
+- **Primary:** average precision, averaged over the five snapshots, new method against the old seven-feature method on the same rows.
+- **Second:** the same measure against recall history alone.
+- **For readers:** share of the Class I device types caught in the top 100 of each list.
+- Intervals: 95%, from 2,000 paired resamples of whole device types, keeping all snapshots of a type together.
+- **A win** means both primary and second intervals sit above zero. Otherwise the result is reported as unproven.
+
+Also reported, win or lose: the same model without incident reports, a four-number logistic model, a rule that sorts by past Class I count, death counts, report counts, and the subset with no Class I recall in the past three years.
+
+## Development result (mean of eight years)
+
+| Method | Average precision | Caught in top 100 |
+| --- | ---: | ---: |
+| New model | 0.336 | 54% |
+| Same model without incident reports | 0.317 | 51% |
+| Four-number logistic model | 0.321 | 50% |
+| Past Class I count rule | 0.300 | 48% |
+| Recall history alone | 0.273 | 49% |
+| Old RecallRadar | 0.229 | 44% |
+| Report count | 0.141 | 38% |
+
+The gap to the four-number model was not proven in development (interval -0.005 to 0.043).
+
+## Tried in development and dropped
+
+- Any recall for device types with no recall in three years: average precision 0.26 against 0.24 for two numbers.
+- Company and device type pairs with no recall in three years: 0.142 against 0.122 for four numbers, with no gain in the top 100. Mostly noise.
+- FDA inspection records: the bulk file was not reachable.
+
+No language model calls. Spend cap: $5. Planned spend: $0.
