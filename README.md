@@ -11,7 +11,7 @@ RecallRadar reads 26 million FDA incident reports and every recall since 2002, t
 
 ## Results
 
-Five quarterly lists, from December 2024 to December 2025. Each looks 12 months ahead and is trained only on what was public that day. [PLAN.md](PLAN.md) was committed before these years were scored.
+Five quarterly lists, from December 2024 to December 2025. Each looks 12 months ahead and is trained only on what was public that day. [PLAN.md](PLAN.md) was committed before these years were scored. The test was run again twice after bug fixes, and the scores barely moved. All three runs are in the plan.
 
 **No Class I recall in the past three years** (2.1% of rows are positive)
 
@@ -39,7 +39,7 @@ Five quarterly lists, from December 2024 to December 2025. Each looks 12 months 
 | Sort by deaths reported | 0.199 | 26% | +0.222 (+0.153 to +0.296) |
 | Sort by report count | 0.195 | 24% | +0.227 (+0.154 to +0.291) |
 
-[Average precision](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html) rewards lists that put the right types near the top. "Caught" is the share of the device types with a Class I recall that made the top 100. Intervals come from 2,000 resamples of whole device types. "Old RecallRadar" is the earlier seven features and settings, retrained on this question.
+[Average precision](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html) rewards lists that put the right types near the top. "Caught" is the share of the device types with a Class I recall that made the top 100. Intervals come from 2,000 resamples of whole device types. One recall can cover many device types. An independent check that resampled whole companies instead put the average precision gain over recall history at -0.003 to +0.067, so that gain is not certain. "Old RecallRadar" is the earlier seven features and settings, retrained on this question.
 
 ### Older years, as an extra check
 
