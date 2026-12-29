@@ -57,3 +57,11 @@ The gap to the four-number model was not proven in development (interval -0.005 
 - FDA inspection records: the bulk file was not reachable.
 
 No language model calls. Spend cap: $5. Planned spend: $0.
+
+## After the final test
+
+The first run, on the code committed with this plan, scored 0.422 against 0.335 for the old method: a gain of 0.087 (interval 0.040 to 0.138). Against recall history alone the gain was 0.038 (0.002 to 0.073). Both met the rule for a win.
+
+While reading the results I found a bug. Reports and recalls with no registration number were credited to one real company. I fixed it, kept every other choice, and ran the test again. The scores barely moved: 0.422 against 0.330, a gain of 0.092 (0.044 to 0.141), and the same 0.038 against recall history. The README shows the second run, because that is what the code reproduces. In the harder group the top 100 share went from 43% to 44%.
+
+These outcomes are now used. The 2027 forecast in `site/results.json` is the next clean test. It was made on 2026-12-29 and can be scored once 2027 recalls are posted.

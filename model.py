@@ -163,51 +163,51 @@ def evaluate(scores: pd.DataFrame, draws: int = 2000) -> dict:
 
 
 PHRASES = [  # first match wins
-    ("death", "deaths in the reports"), ("harm_rise", "injuries and deaths rising"), ("injury", "injuries in the reports"),
-    ("class1", "past Class I recalls here or in related devices"), ("linked", "recalls in related devices"),
-    ("sister", "recalls in related devices"), ("maker_", "makers with many recent recalls"),
-    ("cleared_", "makers with many recent recalls"), ("years_since_recalls", "a recent recall"),
-    ("recalls", "past recalls"), ("panel", "a specialty with many recalls"),
-    ("leak_flow", "leak, flow or pump problems"), ("power", "battery or power problems"),
-    ("heat_shock", "heat, burn or shock problems"), ("software", "software, alarm or signal problems"),
-    ("breakage", "breakage problems"), ("wrong_reading", "wrong readings"), ("contamination", "contamination or label problems"),
-    ("problem_kinds", "many different kinds of problem"), ("facility", "reports sent by hospitals"),
+    ("maker_", "makers with many recent recalls"), ("cleared_", "makers with many recent recalls"),
+    ("linked", "recalls in related devices"), ("sister", "recalls in related devices"),
+    ("panel", "a specialty with many recalls"), ("class1", "past Class I recalls"), ("recalls", "past recalls"),
+    ("death", "deaths in the reports"), ("harm_rise", "injuries and deaths rising"),
+    ("injury", "injuries in the reports"), ("leak_flow", "leak, flow or pump problems"),
+    ("power", "battery or power problems"), ("heat_shock", "heat, burn or shock problems"),
+    ("software", "software, alarm or signal problems"), ("breakage", "breakage problems"),
+    ("wrong_reading", "wrong readings"), ("contamination", "contamination or label problems"),
+    ("problem_kinds", "many kinds of problem"), ("facility", "reports sent by hospitals"),
     ("voluntary", "reports sent by patients and staff"), ("clearance", "many cleared products"),
-    ("product", "many products on the market"), ("life_support", "life-support use"), ("implant", "implanted in the body"),
-    ("reports", "many reports"), ("malfunction", "many malfunctions"), ("rise", "reports rising"), ("peak", "a report spike"),
+    ("product", "many products on the market"), ("life_support", "life-support use"),
+    ("implant", "implanted in the body"), ("reports", "many reports"), ("malfunction", "many malfunctions"),
+    ("rise", "reports rising"), ("peak", "a report spike"),
 ]
 
 
-def reasons(direct, columns: list[str], row: pd.DataFrame, count: int = 3) -> list[str]:
-    """Largest positive pushes in the logistic part of the model, in plain words."""
-    push = direct[0].transform(squash(row[columns]))[0] * direct[1].coef_[0]
-    totals: dict[str, float] = {}
-    for column, value in zip(columns, push):
-        phrase = next((text for key, text in PHRASES if key in column), None)
-        if phrase:
-            totals[phrase] = totals.get(phrase, 0) + value
-    return [p for p, v in sorted(totals.items(), key=lambda kv: -kv[1])[:count] if v > 0]
+def reasons(direct, columns: list[str], rows: pd.DataFrame, count: int = 3) -> list[list[str]]:
+    """What sets each row apart from the rest of its list, from the logistic part of the model."""
+    push = direct[0].transform(squash(rows[columns])) * direct[1].coef_[0]
+    phrase = [next((text for key, text in PHRASES if key in c), "") for c in columns]
+    total = pd.DataFrame(push - push.mean(axis=0)).T.groupby(phrase).sum().drop(index="", errors="ignore")
+    return [list(total[i][total[i] > 0].nlargest(count).index) for i in total]
 
 
-def top_list(table: pd.DataFrame, scores: pd.DataFrame, direct, columns: list[str], context: dict,
-             count: int = TOP) -> list[dict]:
+def top_list(table: pd.DataFrame, scores: pd.DataFrame, direct, columns: list[str], context: dict) -> list[dict]:
     t = scores.snapshot.iloc[0]
-    rows = table[table.snapshot == t].set_index("code")
+    codes = scores.nlargest(TOP, "model").code
+    rows = table[table.snapshot == t].set_index("code").loc[codes]
     severe = pd.DataFrame(context["class1"], columns=["code", "start", "public", "firm", "reason"])
     severe = severe[(severe.start > str(t.date())) & (severe.start <= str((t + pd.DateOffset(years=1)).date()))]
     out = []
-    for place, code in enumerate(scores.nlargest(count, "model").code, 1):
-        row = rows.loc[[code]]
+    for (code, row), why in zip(rows.iterrows(), reasons(direct, columns, rows)):
         found = severe[severe.code == code]
         out.append({
-            "place": place, "code": code, "name": context["names"].get(code, code),
-            "reports": int(row.reports_12m.iloc[0]), "deaths": int(row.death_12m.iloc[0]),
-            "class1_3y": int(row.class1_3y.iloc[0]), "makers": context["makers"][str(t.date())].get(code, []),
-            "why": reasons(direct, columns, row),
-            "recall": None if found.empty else {"start": found.start.iloc[0], "firm": found.firm.iloc[0],
-                                                "reason": found.reason.iloc[0], "count": len(found)},
+            "code": code, "name": context["names"].get(code, code), "reports": int(row.reports_12m),
+            "deaths": int(row.death_12m), "makers": [m for m, _ in context["makers"][str(t.date())].get(code, [])],
+            "why": why, "recall": None if found.empty else {
+                "start": found.start.iloc[0], "firm": found.firm.iloc[0], "reason": found.reason.iloc[0][:180]},
         })
     return out
+
+
+def both_lists(table: pd.DataFrame, scores: pd.DataFrame, direct, columns: list[str], context: dict) -> dict:
+    return {"all": top_list(table, scores, direct, columns, context),
+            "fresh": top_list(table, scores[scores.class1_3y == 0], direct, columns, context)}
 
 
 def show(result: dict) -> None:
@@ -233,7 +233,7 @@ def main() -> None:
     for t in FINAL:
         scores, direct, columns = score_all(table, t)
         parts.append(scores)
-        lists[str(t.date())] = top_list(table, scores, direct, columns, context)
+        lists[str(t.date())] = both_lists(table, scores, direct, columns, context)
         print("scored", t.date(), flush=True)
     scores = pd.concat(parts, ignore_index=True)
     forecast, direct, columns = score_all(table, FORECAST)
@@ -250,16 +250,18 @@ def main() -> None:
         "by_snapshot": [{
             "snapshot": str(t.date()), "positives": int(g.label.sum()), "types": len(g),
             "hits": {m: int(g.nlargest(TOP, m).label.sum()) for m in METHODS},
+            "fresh_positives": int(g[g.class1_3y == 0].label.sum()),
+            "fresh_hits": {m: int(g[g.class1_3y == 0].nlargest(TOP, m).label.sum()) for m in METHODS},
         } for t, g in scores.groupby("snapshot")],
         "lists": lists,
         "forecast": {"snapshot": str(FORECAST.date()), "until": "2027-12-31",
-                     "list": top_list(table, forecast, direct, columns, context)},
+                     "list": both_lists(table, forecast, direct, columns, context)},
     }
     show(result["all"])
     print("No Class I recall in the last 3 years:")
     show(result["fresh"])
-    RESULTS.write_text(json.dumps(result, indent=1, allow_nan=False) + "\n")
-    scores.round(6).to_csv(ROOT / "data" / "processed" / "test_scores.csv.gz", index=False)
+    RESULTS.write_text(json.dumps(result, separators=(",", ":"), allow_nan=False) + "\n")
+    scores.to_csv(ROOT / "data" / "processed" / "test_scores.csv.gz", index=False)
 
 
 if __name__ == "__main__":

@@ -1,50 +1,80 @@
 # RecallRadar
 
-Which medical device types should a reviewer check first for a possible recall in the next year?
-RecallRadar ranks them each quarter using FDA incident reports and past recalls. On 2023 and 2024 data, it scored **0.965 average precision** versus **0.950** for the same model using recall history alone.
-Only the 50 most reported types each quarter were tested. The difference could be due to chance.
+**Which medical devices are most likely to have a Class I recall in the next year?** Class I is the FDA's most serious recall class: the device could cause serious injury or death.
 
-[Try the saved rankings](https://recallradar.mjeneidi.com)
+RecallRadar reads 26 million FDA incident reports and every recall since 2002, then ranks about 2,200 device types. Scored on 2025 and 2026, years it had never seen:
 
-## What the test measured
+- Among device types with **no Class I recall in the past three years**, its top 100 list held **44%** of the ones that got one. Recall history alone held 27%. Sorting by report count held 17%.
+- Across all device types it scored **0.422 average precision**, against 0.330 for the first version of this project. The gain is 0.092 (95% interval 0.044 to 0.141).
 
-Each row pairs an FDA product code with a quarter. A positive label means a recall in the selected records began for that code in the following 12 months. The query filters on **device class I or II**. [Device class](https://www.fda.gov/about-fda/cdrh-transparency/overview-medical-device-classification-and-reclassification) describes the device. It does not measure [recall severity](https://www.fda.gov/medical-devices/postmarket-requirements-devices/recalls-corrections-and-removals-devices). The report list includes all classes, so a zero can mean a recall fell outside the filter.
+[See the lists and the 2027 forecast](https://recallradar.mjeneidi.com)
 
-The test pooled 400 rows from 66 codes. Of those rows, 187 (47%) had a matching recall. A code can appear in several quarters and one recall can count toward several labels.
+## Results
 
-| Ranking method | Average precision | Matches in the top 50 |
-| --- | ---: | ---: |
-| Reports and recall history | 0.965102 | 50 |
-| Recall history alone | 0.949522 | 50 |
-| Prior 12 months' recall count | 0.889084 | 50 |
-| Quarterly report count | 0.491496 | 35 |
+Five quarterly lists, from December 2024 to December 2025. Each looks 12 months ahead and is trained only on what was public that day. [PLAN.md](PLAN.md) was committed before these years were scored.
 
-[Average precision](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html) rewards rankings that put matches near the top. It averages precision at each score threshold, weighted by the share of positives newly found there. The top 50 alone could not separate the first three methods. Ties keep the original row order for fixed cutoffs.
+**No Class I recall in the past three years** (2.1% of rows are positive)
 
-The gain over the history model was 0.015580. Its 95% bootstrap interval ran from -0.006310 to 0.043710. The pipeline resamples codes 1,000 times, keeping each code's quarters together and using the same draw for both models. The interval includes zero. This is one time split with a fixed seed. It does not measure variation across training runs or future years.
+| Method | Average precision | Caught in top 100 | RecallRadar's lead in the top 100, 95% interval |
+| --- | ---: | ---: | --- |
+| **RecallRadar** | 0.183 | 44% | |
+| Same model without incident reports | 0.174 | 41% | +3 points (-5 to +10) |
+| Old RecallRadar, 7 features | 0.123 | 31% | +13 (+5 to +22) |
+| Four numbers: reports, deaths, recalls, past Class I | 0.123 | 31% | +13 (+4 to +22) |
+| Sort by past Class I count | 0.118 | 29% | +15 (+5 to +23) |
+| Recall history alone | 0.120 | 27% | +16 (+7 to +24) |
+| Sort by deaths reported | 0.080 | 26% | +18 (+8 to +30) |
+| Sort by report count | 0.072 | 17% | +26 (+16 to +37) |
+
+**All device types** (4.4% of rows are positive)
+
+| Method | Average precision | Caught in top 100 | RecallRadar's lead in average precision, 95% interval |
+| --- | ---: | ---: | --- |
+| **RecallRadar** | 0.422 | 45% | |
+| Same model without incident reports | 0.411 | 46% | +0.010 (-0.011 to +0.033) |
+| Recall history alone | 0.383 | 44% | +0.038 (+0.002 to +0.073) |
+| Four numbers: reports, deaths, recalls, past Class I | 0.366 | 41% | +0.056 (+0.023 to +0.086) |
+| Sort by past Class I count | 0.357 | 42% | +0.064 (+0.026 to +0.101) |
+| Old RecallRadar, 7 features | 0.330 | 37% | +0.092 (+0.044 to +0.141) |
+| Sort by deaths reported | 0.199 | 26% | +0.222 (+0.153 to +0.296) |
+| Sort by report count | 0.195 | 24% | +0.227 (+0.155 to +0.291) |
+
+[Average precision](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html) rewards lists that put the right types near the top. "Caught" is the share of the device types with a Class I recall that made the top 100. Intervals come from 2,000 resamples of whole device types.
+
+### What this does not show
+
+- **The incident reports alone are not proven to help.** Without them the model scores almost the same. The lead over recall history comes mainly from other signals: related devices, the makers' other recalls, clearances and products on the market.
+- For all device types, the top 100 list is no better than recall history alone. The lead there is in the order of the list.
+- Most picks are misses. In the harder group, 19 of every 100 picks had a Class I recall, against 2 in 100 by chance.
+- Late 2026 recalls can still be missing, because the FDA posts them about six weeks after they start.
+- Device class, implant and life-support flags are read as they stand today, not as of each past date.
+- This ranks device types, not single products or companies. It does not show cause and is not medical advice.
 
 ## How it works
 
-1. The pipeline fetches quarterly [FDA MAUDE report counts](https://open.fda.gov/apis/device/event/) and [device recall records](https://open.fda.gov/apis/device/recall/). The table covers 40 quarters from 2015 through 2024, with 2,000 rows and 127 codes. Recall follow-up extends through 2025.
-2. Both LightGBM models use the number of distinct recall events in the previous 12 months and days since the last one. History starts in 2015. A value of -1 means there is no earlier eligible event.
-3. The full model also uses report volume, injury and death shares, growth since the previous quarter and the number of manufacturer names returned (up to 100). A code missing from a top 100 list has an unknown share or growth rate. LightGBM handles those blanks as missing values.
-4. Both models use the same settings and 1,400 training rows through 2021. The 200 rows in 2022 are set aside so the training outcomes can arrive. There was no tuning on 2022. The pipeline checks dates and evaluates both models on the same 2023 and 2024 rows.
-5. The dashboard shows the top 10 per test quarter. Each reason names the largest positive SHAP contribution to the model score. The score orders rows. Its accuracy as a probability was never tested.
+1. `fetch.py` downloads the openFDA bulk files (19 GB) and reduces each report to counts by device type, maker and month.
+2. `features.py` builds 81 numbers per device type and quarter: report volume and sudden rises, death and injury mix, seven groups of device problems, how many makers and how often they are recalled, recalls of related devices, clearances, and products on the market.
+3. `model.py` averages three small models. One predicts a Class I recall directly. One multiplies the chance of any recall by the chance that it is Class I, which lets it learn from far more recalls. One is a set of shallow LightGBM trees.
 
-History uses initiation dates only after the record's posting date, or its creation date when posting is missing. Training labels use records known by the end of 2022 under that rule. Creation and report receipt dates are proxies. The data cannot reconstruct exactly what was public each quarter. This retrospective test does not establish cause, performance on new codes or suitability for clinical decisions.
+**Guarding against leaks.** Reports count from the month they were added to the public file, plus three months, because that is how far openFDA runs behind. Recalls count from their posting date, and their class from the FDA enforcement report. Fields that makers can fill in years later (recall numbers, remedial actions, follow-up notes) are never read. A test adds future reports and recalls and checks that a past snapshot does not change by a single value.
 
-## Reproduce the results
+## Run it
 
-With Python 3.11 and the listed packages installed, the tests and model run need no network or API key.
+Python 3.11. The tests and the full evaluation need no network or key.
 
 ```bash
 uv venv .venv --python 3.11
 uv pip install --python .venv/bin/python -r requirements.txt
 .venv/bin/python -m pytest -q
-.venv/bin/python pipeline.py --offline
+.venv/bin/python model.py          # final test and the 2027 forecast, about 1 minute
+.venv/bin/python model.py --dev    # the development years, 2017 to 2024
 python3 -m http.server 8000 --bind 127.0.0.1 --directory site
 ```
 
-The offline run fits both models from [the feature table](data/processed/features.csv) and writes [all test predictions and metrics](site/results.json). Tests recompute scores from those predictions without training. To rebuild the table from openFDA, omit `--offline`. Add `--refresh` to bypass the local cache. Raw responses are excluded from Git and live data can change. The tests do not check the live API.
+To rebuild the table from the FDA files, run `fetch.py` and then `features.py`. Allow about an hour: openFDA limits how fast the files can be downloaded.
 
-Built by Mohammad Jeneidi.
+## Data
+
+[openFDA](https://open.fda.gov/data/downloads/) device reports, recalls, enforcement reports, classifications, 510(k) and PMA clearances (public domain, CC0), and the [AccessGUDID](https://accessgudid.nlm.nih.gov/download/delimited) device ID release of 2026-12-01 (public, from the US National Library of Medicine). Exported on 2026-12-25 to 2026-12-28. The reports are incomplete and can contain errors, as the FDA itself warns.
+
+Built by Mohammad Jeneidi. MIT license.

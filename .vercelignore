@@ -4,8 +4,7 @@ data/cache
 __pycache__
 .pytest_cache
 tests
-pipeline.py
-recallradar.py
+*.py
 requirements.txt
 .git
 .gitignore

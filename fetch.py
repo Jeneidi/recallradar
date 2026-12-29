@@ -7,7 +7,6 @@ Finished files are skipped on a rerun.
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import re
 import tempfile
@@ -24,11 +23,11 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent
 RAW = ROOT / "data" / "raw"
+GUDID_URL = "https://accessgudid.nlm.nih.gov/release_files/download/AccessGUDID_Delimited_Full_Release_20261201.zip"
 INDEX_URL = "https://api.fda.gov/download.json"
 HEADERS = {"User-Agent": "RecallRadar/2.0 (research project)"}
 TABLES = ("recall", "classification", "510k", "pma", "enforcement")
 FIRST_YEAR = 2004
-SAMPLE_PER_MONTH = 6  # report texts kept per device type and month
 CODE = re.compile(r"^[A-Z]{3}$")
 
 
@@ -65,21 +64,17 @@ def reduce_events(records: list[dict]) -> tuple[pd.DataFrame, ...]:
     counts: dict[tuple, Counter] = {}
     problems: Counter = Counter()
     names: Counter = Counter()
-    samples: dict[tuple, list] = {}
     for record in records:
         received, added = record.get("date_received") or "", record.get("date_added") or ""
         month = max(received, added)[:6]  # a report received earlier but added later was not visible yet
         if len(month) != 6:
             continue
-        key = record.get("mdr_report_key") or ""
         maker = (record.get("report_number") or "").split("-")[0]
         if record.get("report_source_code") != "Manufacturer report" or not maker.isdigit():
             maker = ""
         noe = record.get("noe_summarized") or "1"
         noe = int(noe) if noe.isdigit() else 1
         kind = record.get("event_type") or ""
-        text = next((t.get("text") or "" for t in record.get("mdr_text") or []
-                     if (t.get("text_type_code") or "").startswith("Desc")), "")
         patient = {p for person in record.get("patient") or [] for p in person.get("patient_problems") or [] if p}
         codes = {d.get("device_report_product_code") or "" for d in record.get("device") or []}
         first = (record.get("device") or [{}])[0]
@@ -100,21 +95,12 @@ def reduce_events(records: list[dict]) -> tuple[pd.DataFrame, ...]:
                 problems[(code, month, maker, "device", problem)] += 1
             for problem in patient:
                 problems[(code, month, maker, "patient", problem)] += 1
-            if text:
-                rank = hashlib.md5(key.encode()).hexdigest()[:8]
-                bucket = samples.setdefault((code, month), [])
-                bucket.append((rank, maker, kind, text[:600]))
-                if len(bucket) > 50 * SAMPLE_PER_MONTH:
-                    bucket.sort()
-                    del bucket[SAMPLE_PER_MONTH:]
     fields = ["reports", "events", "death", "injury", "malfunction", "voluntary", "facility"]
     a = pd.DataFrame([(*k, *(v[f] for f in fields)) for k, v in counts.items()],
                      columns=["code", "month", "maker", *fields])
     p = pd.DataFrame([(*k, v) for k, v in problems.items()], columns=["code", "month", "maker", "side", "problem", "reports"])
-    t = pd.DataFrame([(*k, *row) for k, rows in samples.items() for row in sorted(rows)[:SAMPLE_PER_MONTH]],
-                     columns=["code", "month", "rank", "maker", "kind", "text"])
     n = pd.DataFrame([(*k, v) for k, v in names.items()], columns=["code", "maker", "name", "brand", "reports"])
-    return a, p, t, n
+    return a, p, n
 
 
 def process(url: str, name: str) -> str:
@@ -123,7 +109,7 @@ def process(url: str, name: str) -> str:
         download(url, path)
         records = load_zip(path)
     tables = reduce_events(records)
-    for kind, table in zip(("counts", "problems", "texts", "names"), tables):
+    for kind, table in zip(("counts", "problems", "names"), tables):
         table.to_parquet(RAW / "events" / f"{name}.{kind}.parquet", index=False)
     (RAW / "events" / f"{name}.done").write_text(str(len(records)))
     return f"{name}: {len(records)} reports"
@@ -140,6 +126,8 @@ def main() -> None:
         path = RAW / f"{table}.zip"
         if not path.exists():
             download(index[table]["partitions"][0]["file"], path)
+    if not (RAW / "gudid.zip").exists():  # the site keeps only recent releases: update the date in GUDID_URL
+        download(GUDID_URL, RAW / "gudid.zip")
     (RAW / "export.json").write_text(json.dumps({t: index[t]["export_date"] for t in (*TABLES, "event")}))
     jobs = []
     for part in index["event"]["partitions"]:

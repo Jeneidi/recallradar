@@ -21,6 +21,7 @@ from fetch import RAW, load_zip
 ROOT = Path(__file__).resolve().parent
 TABLE = ROOT / "data" / "processed" / "features.parquet"
 RECENT_YEARS = 3
+NO_MAKER = "?"  # patients, hospitals and reports without a registration number count as one extra source
 REPORT_LAG = 3  # months. On 2026-12-29 the newest full month of reports in openFDA was September.
 CONTEXT = ROOT / "data" / "processed" / "context.json"
 SNAPSHOTS = list(pd.date_range("2008-12-31", "2026-12-31", freq="QE"))
@@ -119,8 +120,8 @@ def month_index(month: pd.Series) -> pd.Series:
 def load_makers() -> pd.Series:
     """Company name for each manufacturer registration number, taken from the reports themselves."""
     names = load_events("names")
-    names = names[(names.maker != "") & (names.name != "")]
     names["maker"] = names.maker.str.lstrip("0")
+    names = names[(names.maker != "") & (names.name != "")]
     names["firm"] = names.name.map({n: firm_key(n) for n in names.name.unique()})
     totals = names[names.firm != ""].groupby(["maker", "firm"], as_index=False).reports.sum()
     return totals.sort_values("reports").drop_duplicates("maker", keep="last").set_index("maker").firm
@@ -153,7 +154,7 @@ class Builder:
                 terms[terms.str.contains(pattern, case=False)])
 
     def _tag(self, frame: pd.DataFrame) -> pd.DataFrame:
-        firm = frame.maker.str.lstrip("0").map(self.makers).fillna("")
+        firm = frame.maker.str.lstrip("0").map(self.makers).fillna(NO_MAKER)
         frame = frame.assign(m=month_index(frame.month), firm=firm)
         return frame[frame.m >= 0]
 
@@ -166,7 +167,7 @@ class Builder:
         for step in (self._problems, self._products, self._clearances):
             rows = step(rows, last, t)
         rows = self._history(rows, t)
-        rows = self._firms(rows, seen[(seen.m >= last - 36) & (seen.firm != "")], last, t)
+        rows = self._firms(rows, seen[seen.m >= last - 36], last, t)
         info = self.codes.reindex(rows.code)
         for column in ("device_class", "implant", "life_support", "exempt"):
             rows[column] = info[column].to_numpy()
@@ -177,7 +178,7 @@ class Builder:
         makers = {}
         for t in [s for s in SNAPSHOTS if s >= since]:
             last = visible_months(t)
-            year = self.counts[(self.counts.m < last) & (self.counts.m >= last - 12) & (self.counts.firm != "")]
+            year = self.counts[(self.counts.m < last) & (self.counts.m >= last - 12) & (self.counts.firm != NO_MAKER)]
             total = year.groupby(["code", "firm"]).reports.sum().sort_values(ascending=False).reset_index()
             makers[str(t.date())] = {code: [[f, int(n)] for f, n in zip(g.firm[:3], g.reports[:3])]
                                      for code, g in total.groupby("code")}
