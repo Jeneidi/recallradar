@@ -58,8 +58,8 @@ def load_zip(path: Path) -> list[dict]:
 def reduce_events(records: list[dict]) -> tuple[pd.DataFrame, ...]:
     """Count reports by device type, maker and the month the report was in the public file.
 
-    Only fields present in the first version of a report are used. The recall number, the remedial action
-    and the maker's follow-up notes can be filled in years later, so they would leak the answer.
+    The recall number, the remedial action and the maker's follow-up notes are skipped: they can be filled in
+    years later and would leak the answer. Follow-ups can also change event type and problem terms.
     """
     counts: dict[tuple, Counter] = {}
     problems: Counter = Counter()

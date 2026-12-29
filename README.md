@@ -39,7 +39,7 @@ Five quarterly lists, from December 2024 to December 2025. Each looks 12 months 
 | Sort by deaths reported | 0.199 | 26% | +0.222 (+0.153 to +0.296) |
 | Sort by report count | 0.195 | 24% | +0.227 (+0.155 to +0.291) |
 
-[Average precision](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html) rewards lists that put the right types near the top. "Caught" is the share of the device types with a Class I recall that made the top 100. Intervals come from 2,000 resamples of whole device types.
+[Average precision](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html) rewards lists that put the right types near the top. "Caught" is the share of the device types with a Class I recall that made the top 100. Intervals come from 2,000 resamples of whole device types. "Old RecallRadar" is the earlier seven features and settings, retrained on this question.
 
 ### What this does not show
 
@@ -47,6 +47,7 @@ Five quarterly lists, from December 2024 to December 2025. Each looks 12 months 
 - For all device types, the top 100 list is no better than recall history alone. The lead there is in the order of the list.
 - Most picks are misses. In the harder group, 19 of every 100 picks had a Class I recall, against 2 in 100 by chance.
 - Late 2026 recalls can still be missing, because the FDA posts them about six weeks after they start.
+- openFDA shows each report in its latest form. A maker's follow-up can change its event type or problem terms after the list's date. The version without incident reports does not have this risk and scores almost the same.
 - Device class, implant and life-support flags are read as they stand today, not as of each past date.
 - This ranks device types, not single products or companies. It does not show cause and is not medical advice.
 
@@ -56,7 +57,7 @@ Five quarterly lists, from December 2024 to December 2025. Each looks 12 months 
 2. `features.py` builds 81 numbers per device type and quarter: report volume and sudden rises, death and injury mix, seven groups of device problems, how many makers and how often they are recalled, recalls of related devices, clearances, and products on the market.
 3. `model.py` averages three small models. One predicts a Class I recall directly. One multiplies the chance of any recall by the chance that it is Class I, which lets it learn from far more recalls. One is a set of shallow LightGBM trees.
 
-**Guarding against leaks.** Reports count from the month they were added to the public file, plus three months, because that is how far openFDA runs behind. Recalls count from their posting date, and their class from the FDA enforcement report. Fields that makers can fill in years later (recall numbers, remedial actions, follow-up notes) are never read. A test adds future reports and recalls and checks that a past snapshot does not change by a single value.
+**Guarding against leaks.** Reports count from the month they were added to the public file, plus three months, because that is how far openFDA runs behind. Recalls count from their posting date, and their class from the FDA enforcement report. The fields most likely to give the answer away (recall numbers, remedial actions, makers' follow-up notes) are never read. A test adds future reports and recalls and checks that a past snapshot does not change by a single value.
 
 ## Run it
 
