@@ -92,3 +92,23 @@ Written and committed before scoring. The 2025 and 2026 outcomes are used up, an
 **Older years, second measure:** 39% against 39% for the four-number model (interval -12 to +13 points). No lead.
 
 For all device types in the older years, average precision was 0.264, against 0.219 for recall history (gain interval -0.003 to 0.091), 0.277 for four numbers and 0.204 for the old method (gain interval 0.006 to 0.111). So the lead over a good simple model is shown only in 2025 and 2026.
+
+## Package swap for security, 2026-12-30
+
+Written and committed before the new code scored any 2025, 2026 or 2014 to 2016 outcome.
+
+**Reason: the security of a package, not the score.** The tree part of the model used LightGBM. It has a high severity advisory with no fixed release (CVE-2026-92786). It is replaced by scikit-learn's `HistGradientBoostingClassifier` in all three places: the model, recall history alone, and the old seven-feature method. The test years were already used, so this run is a replacement of the published numbers, not a new test.
+
+Learning rate, number of trees, leaves and damping carry over. Two settings have no direct equivalent. LightGBM picks a random part of the features for each tree, and scikit-learn for each split. LightGBM also draws new rows for each tree. These were chosen on the development years only (outcomes 2017 to 2024), by one rule set beforehand: best average precision for all device types, and within 0.002 of the best, the simpler setting (no row sampling, then more features per split).
+
+- **Model:** features per split 0.1, 0.3 or 1.0, with and without a 70% row sample. Chosen: 0.3, no row sample.
+- **Recall history alone:** features 0.3, 0.5, 0.9 or 1.0, with and without the row sample. The best, 0.264, was below its LightGBM score of 0.273. So as not to weaken this rival, it also got three seeds like the model and a second search over features (0.1, 0.3, 0.5) leaf size (30, 100, 300) and damping (5, 100). Chosen: 0.1, leaf size 30, damping 5.
+- **Old method:** the same feature choices and row sample, then three seeds, features 0.1, 0.3 or 0.5, and damping of 0 or 100. Chosen: 0.1, no damping.
+
+| Development years, average precision (share caught in top 100) | LightGBM | scikit-learn |
+| --- | ---: | ---: |
+| New model | 0.336 (54%) | 0.338 (55%) |
+| Recall history alone | 0.273 (49%) | 0.273 (49%) |
+| Old method | 0.221 (41%) | 0.242 (44%) |
+
+The old method, the rival in the primary measure, got stronger from this search. The final test and `--early` now run once each. The results are published whichever way they go, and nothing is changed after them. The 2027 forecast is remade with the same code, still before any 2027 outcome exists.

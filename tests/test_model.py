@@ -30,7 +30,9 @@ def test_training_uses_closed_windows_and_public_labels():
 
 
 def test_recalls_posted_after_the_snapshot_cannot_change_a_score(monkeypatch):
-    monkeypatch.setitem(model.TREES, "num_threads", 2)
+    # Fewer trees keep this quick. The labels and the path they take are the same as in the full model.
+    for settings in (model.TREES, model.HISTORY_TREES, model.OLD_TREES):
+        monkeypatch.setitem(settings, "max_iter", 40)
     table, t = model.load_table(), model.FINAL[0]
     edited = table.copy()
     for label, known in (("label", "label_known"), ("label_any", "any_known")):

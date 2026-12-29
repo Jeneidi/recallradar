@@ -10,14 +10,17 @@ from __future__ import annotations
 import argparse
 import json
 import warnings
+from concurrent.futures import ProcessPoolExecutor
+from functools import partial
 from pathlib import Path
 
-import lightgbm as lgb
 import numpy as np
 import pandas as pd
+from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
+from threadpoolctl import threadpool_limits
 
 # NumPy on Apple chips raises false overflow warnings here. Real ones would fail the NaN check in main().
 warnings.filterwarnings("ignore", message=".* encountered in matmul", category=RuntimeWarning)
@@ -34,18 +37,17 @@ FORECAST = pd.Timestamp("2026-12-31")
 TOP = 100
 NOT_FEATURES = ["snapshot", "code", "label", "label_known", "label_any", "any_known", "end"]
 
-# The method this repo shipped before: seven features, one LightGBM model, the same settings.
+# The method this repo shipped before: seven features and one set of trees, with the nearest settings scikit-learn has.
 OLD = ["reports_12m", "injury_share", "death_share", "rise_3m", "makers_12m", "recalls_1y", "years_since_recalls"]
-OLD_PARAMS = dict(objective="binary", learning_rate=0.05, num_leaves=15, min_child_samples=10, colsample_bytree=0.9,
-                  seed=42, num_threads=4, verbosity=-1, deterministic=True, force_row_wise=True)
+OLD_TREES = dict(learning_rate=0.05, max_iter=150, max_leaf_nodes=15, min_samples_leaf=10, max_features=0.1)
 HISTORY = ["recalls_1y", "recalls_3y", "recalls_ever", "years_since_recalls",
            "class1_1y", "class1_3y", "class1_ever", "years_since_class1"]
 FOUR = ["reports_12m", "death_12m", "recalls_3y", "class1_ever"]
 NO_REPORT_PREFIX = ("recalls_", "class1_", "years_since_", "sister_", "panel_", "cleared_", "clearances_", "linked_",
                     "product", "device_class", "implant", "life_support", "exempt")
-TREES = dict(objective="binary", learning_rate=0.02, num_leaves=8, min_child_samples=300, colsample_bytree=0.1,
-             subsample=0.7, subsample_freq=1, reg_lambda=100, num_threads=4, verbosity=-1, deterministic=True,
-             force_row_wise=True)
+TREES = dict(learning_rate=0.02, max_iter=400, max_leaf_nodes=8, min_samples_leaf=300, l2_regularization=100,
+             max_features=0.3)
+HISTORY_TREES = {**TREES, "max_iter": 300, "min_samples_leaf": 30, "l2_regularization": 5, "max_features": 0.1}
 METHODS = {
     "model": "RecallRadar",
     "no_reports": "Same model without incident reports",
@@ -83,8 +85,11 @@ def logistic(x: pd.DataFrame, y: pd.Series, c: float = 0.003):
     return make_pipeline(StandardScaler(), LogisticRegression(C=c, max_iter=500)).fit(squash(x), y)
 
 
-def boost(x: pd.DataFrame, y: pd.Series, params: dict, rounds: int) -> lgb.Booster:
-    return lgb.train(params, lgb.Dataset(x.astype("float32"), label=y), num_boost_round=rounds)
+def boost(x: pd.DataFrame, y: pd.Series, z: pd.DataFrame, settings: dict) -> np.ndarray:
+    """Mean chance over three seeds. The seed picks which features each split may look at."""
+    x, z = x.astype("float32"), z.astype("float32")
+    return np.mean([HistGradientBoostingClassifier(early_stopping=False, random_state=seed, **settings).fit(x, y)
+                    .predict_proba(z)[:, 1] for seed in range(3)], axis=0)
 
 
 def odds(p: np.ndarray) -> np.ndarray:
@@ -99,11 +104,12 @@ def ensemble(train: pd.DataFrame, test: pd.DataFrame, columns: list[str]) -> tup
     # Second view: chance of any recall, times the chance that a recall is Class I. It learns from far more recalls.
     recalled = train[train.y_any == 1]
     any_recall, severe = logistic(x, train.y_any), logistic(recalled[columns], recalled.y)
-    trees = np.mean([boost(x, train.y, {**TREES, "seed": seed}, 400).predict(z) for seed in range(3)], axis=0)
+    trees = boost(x, train.y, z, TREES)
     prob = lambda model: model.predict_proba(squash(z))[:, 1]
     return (odds(prob(direct)) + odds(prob(any_recall) * prob(severe)) + odds(trees)) / 3, direct
 
 
+@threadpool_limits.wrap(limits=1)  # sums over several threads differ in the last digits from run to run
 def score_all(table: pd.DataFrame, snapshot: pd.Timestamp) -> tuple[pd.DataFrame, object, list[str]]:
     train, test = split(table, snapshot)
     columns = [c for c in table.columns if c not in NOT_FEATURES]
@@ -113,12 +119,16 @@ def score_all(table: pd.DataFrame, snapshot: pd.Timestamp) -> tuple[pd.DataFrame
     out["no_reports"], _ = ensemble(train, test, no_reports)
     out["four_numbers"] = logistic(train[FOUR], train.y, 0.1).predict_proba(squash(test[FOUR]))[:, 1]
     out["past_class1"] = test.class1_ever + test.recalls_3y / 1e3 + test.reports_12m / 1e10
-    out["history"] = boost(train[HISTORY], train.y, {**TREES, "colsample_bytree": 0.5, "reg_lambda": 5, "seed": 0},
-                           300).predict(test[HISTORY])
-    out["old"] = boost(train[OLD], train.y, OLD_PARAMS, 150).predict(test[OLD])
+    out["history"] = boost(train[HISTORY], train.y, test[HISTORY], HISTORY_TREES)
+    out["old"] = boost(train[OLD], train.y, test[OLD], OLD_TREES)
     out["deaths"] = test.death_12m + test.reports_12m / 1e8
     out["reports"] = test.reports_12m
     return out, direct, columns
+
+
+def score_each(table: pd.DataFrame, snapshots: list[pd.Timestamp], workers: int) -> list[tuple]:
+    with ProcessPoolExecutor(workers) as pool:
+        return list(pool.map(partial(score_all, table), snapshots))
 
 
 def average_precision(y: np.ndarray, s: np.ndarray, w: np.ndarray) -> float:
@@ -227,11 +237,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dev", action="store_true")
     parser.add_argument("--early", action="store_true")
+    parser.add_argument("--workers", type=int, default=4)
     args = parser.parse_args()
     table = load_table()
     if args.dev or args.early:
         table = table[table.end <= "2024-12-31"]  # nothing from the final test years can be read here
-        scores = pd.concat([score_all(table, t)[0] for t in (EARLY if args.early else DEV)])
+        scores = pd.concat([scored[0] for scored in score_each(table, EARLY if args.early else DEV, args.workers)])
         draws = 2000 if args.early else 500
         show(evaluate(scores, draws))
         print("No Class I recall in the last 3 years:")
@@ -239,13 +250,11 @@ def main() -> None:
         return
     context = json.loads(CONTEXT.read_text())
     parts, lists = [], {}
-    for t in FINAL:
-        scores, direct, columns = score_all(table, t)
+    *final, (forecast, direct_2027, _) = score_each(table, [*FINAL, FORECAST], args.workers)
+    for t, (scores, direct, columns) in zip(FINAL, final):
         parts.append(scores)
         lists[str(t.date())] = both_lists(table, scores, direct, columns, context)
-        print("scored", t.date(), flush=True)
     scores = pd.concat(parts, ignore_index=True)
-    forecast, direct, columns = score_all(table, FORECAST)
     fresh = scores[scores.class1_3y == 0]
     result = {
         "question": "Which device types will have a Class I recall start in the next 12 months?",
@@ -264,7 +273,7 @@ def main() -> None:
         } for t, g in scores.groupby("snapshot")],
         "lists": lists,
         "forecast": {"snapshot": str(FORECAST.date()), "until": "2027-12-31",
-                     "list": both_lists(table, forecast, direct, columns, context)},
+                     "list": both_lists(table, forecast, direct_2027, columns, context)},
     }
     show(result["all"])
     print("No Class I recall in the last 3 years:")
