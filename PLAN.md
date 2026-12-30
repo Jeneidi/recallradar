@@ -93,7 +93,7 @@ Written and committed before scoring. The 2025 and 2026 outcomes are used up, an
 
 For all device types in the older years, average precision was 0.264, against 0.219 for recall history (gain interval -0.003 to 0.091), 0.277 for four numbers and 0.204 for the old method (gain interval 0.006 to 0.111). So the lead over a good simple model is shown only in 2025 and 2026.
 
-## Package swap for security, 2026-12-30
+## Package swap for security, 2026-12-29
 
 Written and committed before the new code scored any 2025, 2026 or 2014 to 2016 outcome.
 
